@@ -1,0 +1,755 @@
+/* Reset básico */
+/* Variables CSS: Definición de colores y valores reutilizables para modo claro/oscuro */
+:root {
+    /* Dark Mode (Default) */
+    --bg-color: #0f172a;
+    --text-color: #f1f5f9;
+    --text-muted: #94a3b8;
+    --heading-color: #f8fafc;
+    --primary-color: #38bdf8;
+    --secondary-color: #a855f7;
+    --accent-gradient: linear-gradient(135deg, #0ea5e9, #6366f1, #a855f7);
+    --card-bg: rgba(30, 41, 59, 0.4);
+    --card-border: rgba(255, 255, 255, 0.05);
+    --nav-bg: rgba(15, 23, 42, 0.7);
+    --overlay-bg: linear-gradient(to bottom, rgba(15, 23, 42, 0.6), #0f172a);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --input-bg: rgba(15, 23, 42, 0.6);
+    --icon-bg: rgba(56, 189, 248, 0.1);
+    --icon-color: #38bdf8;
+    --link-color: #cbd5f5;
+    --btn-text: #ffffff;
+}
+
+body.light-mode {
+    /* Light Mode */
+    --bg-color: #f0f9ff;
+    --text-color: #334155;
+    --text-muted: #64748b;
+    --heading-color: #1e293b;
+    --primary-color: #0284c7;
+    --secondary-color: #7c3aed;
+    --accent-gradient: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc);
+    --card-bg: rgba(255, 255, 255, 0.7);
+    --card-border: rgba(0, 0, 0, 0.05);
+    --nav-bg: rgba(255, 255, 255, 0.8);
+    --overlay-bg: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), #f0f9ff);
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.9);
+    --icon-bg: rgba(2, 132, 199, 0.1);
+    --icon-color: #0284c7;
+    --link-color: #475569;
+    --btn-text: #ffffff;
+}
+
+/* Estilos base y reset para consistencia entre navegadores */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.7;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Hero y header */
+/* Estilos del Hero y la barra de navegación fija */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.fondo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.35);
+    z-index: -2;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay-bg);
+    z-index: -1;
+}
+
+/* Navbar fija */
+
+.main-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 5vw;
+    backdrop-filter: blur(16px);
+    background: var(--nav-bg);
+    border-bottom: 4px solid var(--primary-color);
+    transition: transform 0.3s ease, background 0.3s, border-color 0.3s;
+    transform: translateY(calc(-100% + 6px));
+    /* Oculto salvo la tira */
+}
+
+.main-nav:hover,
+.main-nav.nav-visible {
+    transform: translateY(0);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    color: var(--heading-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--link-color);
+    font-size: 0.95rem;
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: width .3s;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.theme-toggle,
+.lang-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background 0.3s;
+    margin-left: 0.5rem;
+}
+
+.lang-toggle {
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 0.3rem 0.6rem;
+    margin-right: 1rem;
+    margin-left: 0;
+}
+
+.theme-toggle:hover,
+.lang-toggle:hover {
+    background: var(--card-bg);
+}
+
+/* Banner */
+
+.banner {
+    padding: 6rem 5vw 4rem;
+    text-align: left;
+    max-width: 800px;
+}
+
+.banner h1 {
+    font-size: clamp(2.7rem, 5vw, 3.5rem);
+    margin-bottom: .5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(to right, var(--heading-color), var(--text-muted));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* Botones */
+/* Estilos de botones y componentes interactivos */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: .7rem 1.4rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: .95rem;
+    cursor: pointer;
+    text-decoration: none;
+    border: none;
+    transition: transform .2s, box-shadow .2s, background .2s, color .2s;
+}
+
+.btn-primary {
+    background: var(--accent-gradient);
+    color: var(--btn-text);
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(56, 189, 248, 0.5);
+}
+
+.btn-outline {
+    border: 1px solid var(--text-muted);
+    color: var(--text-color);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--card-bg);
+}
+
+.btn-small {
+    padding: .4rem .8rem;
+    font-size: 0.8rem;
+}
+
+/* Cookies */
+/* Aviso de cookies fijo en la parte inferior */
+.cookies {
+    position: fixed;
+    bottom: 1rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-color);
+    color: var(--text-color);
+    padding: .75rem 1.25rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    font-size: .85rem;
+    z-index: 30;
+    border: 1px solid var(--card-border);
+}
+
+.cookies.hidden {
+    display: none;
+}
+
+/* Secciones generales */
+/* Estilos comunes para las secciones principales */
+main {
+    background: var(--bg-color);
+    background-image:
+        radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.05) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.05) 0px, transparent 50%);
+    transition: background 0.3s;
+}
+
+.section {
+    padding: 4rem 5vw;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.section-alt {
+    background: var(--card-bg);
+    border-radius: 24px;
+    margin-top: 3rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 0 0 transparent;
+}
+
+.section h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--heading-color);
+}
+
+.section-intro {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* Sobre mí */
+/* Estilos específicos para la tarjeta de biografía */
+.bio-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 2.5rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 40px -10px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.bio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.bio-focus {
+    background: rgba(15, 23, 42, 0.4);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 3px solid var(--primary-color);
+}
+
+body.light-mode .bio-focus {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.bio-focus h3 {
+    font-size: 1.1rem;
+    margin-bottom: .5rem;
+    color: var(--heading-color);
+}
+
+.bio-focus ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.bio-focus ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--link-color);
+}
+
+.bio-focus ul li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+}
+
+/* Redes (Social Buttons Large) */
+/* Botones grandes para redes sociales */
+.social-icons-large {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.social-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    color: var(--btn-text);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-color);
+}
+
+.social-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px var(--shadow-color);
+}
+
+.social-btn.linkedin:hover {
+    background: #0077b5;
+    border-color: #0077b5;
+    color: white;
+}
+
+.social-btn.github:hover {
+    background: #333;
+    border-color: #333;
+    color: white;
+}
+
+.social-btn.email:hover {
+    background: #ea4335;
+    border-color: #ea4335;
+    color: white;
+}
+
+.social-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Proyectos */
+/* Estilos para las tarjetas de proyectos y efectos hover */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.8rem;
+}
+
+.project-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    padding: 1.2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 10px 30px -10px var(--shadow-color);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px var(--shadow-color);
+    border-color: var(--primary-color);
+}
+
+.project-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    display: block;
+}
+
+.project-card h3 {
+    color: var(--heading-color);
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.project-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.project-tags span {
+    background: var(--icon-bg);
+    color: var(--icon-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* Habilidades (Skills) */
+/* Estilos para la sección de habilidades con iconos */
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.skill-card {
+    display: flex;
+    gap: 1.2rem;
+    align-items: center;
+    background: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--card-border);
+    transition: transform .18s, box-shadow .18s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 30px var(--shadow-color);
+}
+
+.skill-icon {
+    width: 64px;
+    height: 64px;
+    position: relative;
+    border-radius: 8px;
+    background: var(--icon-bg);
+    box-shadow:
+        0 8px 18px var(--shadow-color),
+        inset 0 2px 6px rgba(255, 255, 255, 0.02);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateZ(0) rotateX(8deg) rotateY(-8deg);
+    color: var(--icon-color);
+}
+
+/* Pseudo-cara superior para efecto 3D */
+.skill-icon::before {
+    content: "";
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    top: -8%;
+    height: 18%;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    transform: skewX(-18deg);
+    filter: blur(.2px);
+}
+
+.skill-icon svg {
+    width: 36px;
+    height: 36px;
+    color: currentColor;
+}
+
+.skill-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--heading-color);
+    margin: 0;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin: 0;
+}
+
+/* Sección Contacto */
+/* Estilos para el formulario de contacto y grid de opciones */
+.contact-section {
+    padding: 4rem 5vw;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Layout principal de contacto */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: start;
+    margin-top: 2rem;
+}
+
+/* Ajuste de la rejilla de opciones cuando está al lado del formulario */
+.contact-options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    /* Una columna para que se apilen verticalmente */
+    gap: 1.5rem;
+    margin-top: 0;
+}
+
+/* Formulario */
+.contact-form-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid var(--card-border);
+    box-shadow: 0 20px 40px -10px var(--shadow-color);
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text-color);
+    font-size: 0.95rem;
+    outline: none;
+    transition: box-shadow 0.2s, border-color 0.2s;
+    font-family: inherit;
+}
+
+.contact-form textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 0.85rem;
+    min-height: 1.2em;
+}
+
+.form-success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+/* Media Queries */
+/* Ajustes para dispositivos móviles y tablets */
+@media (max-width: 768px) {
+    .main-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1rem 3vw;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-toggle {
+        display: block;
+        position: absolute;
+        right: 1rem;
+        top: 1.5rem;
+    }
+
+    .theme-toggle {
+        position: absolute;
+        right: 4rem;
+        top: 1.5rem;
+        margin-left: 0;
+    }
+
+    .hero {
+        min-height: 80vh;
+    }
+
+    .banner {
+        padding: 4rem 3vw 3rem;
+        text-align: center;
+    }
+
+    .banner h1 {
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+
+    .bio-card {
+        padding: 1.5rem;
+    }
+
+    .section {
+        padding: 3rem 3vw;
+    }
+
+    .project-card {
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .skill-card {
+        padding: .75rem;
+    }
+
+    .skill-icon {
+        width: 56px;
+        height: 56px;
+    }
+
+    .contact-options-grid {
+        gap: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .btn {
+        font-size: 0.9rem;
+        padding: .6rem 1.2rem;
+    }
+
+    .bio-card {
+        padding: 1.2rem;
+    }
+
+    .section {
+        padding: 2.5rem 3vw;
+    }
+
+    .project-card {
+        padding: .8rem;
+    }
+}
