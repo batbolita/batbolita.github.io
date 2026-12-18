@@ -74,7 +74,7 @@ a { color: inherit }
 /* Cifras */
 .cifras { background: var(--amarillo); color: var(--negro); border-block: 2px solid var(--negro); padding: 36px 0 }
 .rejilla-cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 24px 32px }
-.rejilla-cifras b { display: block; font-size: clamp(40px, 5vw, 60px); font-stretch: 120%; font-weight: 900; line-height: 1 }
+.rejilla-cifras b { display: block; font-size: clamp(30px, 3.4vw, 42px); font-stretch: 120%; font-weight: 900; line-height: 1 }
 .rejilla-cifras span { display: block; margin-top: 8px; font-size: 15px; font-weight: 500; max-width: 28ch }
 
 /* Proyecto destacado */

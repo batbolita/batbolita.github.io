@@ -1,4 +1,4 @@
-/* Portfolio msoria.es: red viva, panel de parcheo por módulos y contenido */
+/* Portfolio msoria.es: red viva, panel de parcheo por áreas y contenido */
 {
   const $ = (s) => document.querySelector(s);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,87 +7,67 @@
 
   /* ---------- Datos ---------- */
 
-  // Módulos del ciclo (panel de parcheo)
-  const modulos = [
-    { nombre: 'ASGBD', color: '#1f5eff', curso: '2º ASIR · Administración de sistemas gestores de bases de datos',
-      titulo: 'Administrar un SGBD en producción',
-      texto: 'Instalación y puesta a punto de MariaDB Server y todo lo que viene después: red, diagnóstico, copias y control de acceso.',
-      tareas: ['Instalación de MariaDB Server', 'Configuración de red del servidor de bases de datos', 'Logs, procesos y diagnóstico', 'Copias de seguridad y restauración', 'Usuarios, autenticación y roles', 'Comparativa de SGBD, licencias y coste total (TCO)'],
-      tags: ['MariaDB', 'Linux', 'Backups', 'Seguridad'] },
-    { nombre: 'IAW', color: '#7a3cff', curso: '2º ASIR · Implantación de aplicaciones web',
-      titulo: 'Del modelo cliente-servidor a PHP con PDO',
-      texto: 'Funcionamiento de HTTP, implantación del entorno de servidor y programación en PHP hasta el acceso a bases de datos.',
-      tareas: ['Modelo cliente-servidor y protocolo HTTP', 'Implantación del sistema web', 'PHP: condicionales, switch y match, bucles, arrays y funciones', 'Acceso a datos con PDO'],
-      tags: ['PHP', 'PDO', 'HTTP', 'Servidor web'] },
-    { nombre: 'GBD', color: '#18a058', curso: '1º ASIR · Gestión de bases de datos',
-      titulo: 'Diseñar y consultar bases de datos',
-      texto: 'Del modelo conceptual al SQL: diseño entidad-relación, paso a tablas, normalización y consultas.',
-      tareas: ['Modelo entidad-relación extendido (tienda online)', 'Transformación al modelo relacional', 'Normalización de tablas', 'SQL DDL: creación de estructuras', 'SQL DML: inserciones, JOIN, combinaciones y subconsultas'],
-      tags: ['MySQL', 'SQL', 'Modelo E-R', 'Normalización'] },
-    { nombre: 'LM', color: '#ff8a00', curso: '1º ASIR · Lenguajes de marcas',
-      titulo: 'Web, datos estructurados y APIs',
-      texto: 'HTML y CSS desde cero hasta un portfolio propio, lenguajes de intercambio de datos y JavaScript contra una API real.',
-      tareas: ['HTML y CSS: listas, tablas, imágenes, fondos y proyecto avanzado', 'Proyecto web: portfolio personal', 'XML validado con DTD y XSD', 'JSON y JavaScript', 'PHP con MySQL', 'Pokédex que consume una API REST', 'Programación asistida con GitHub Copilot y depuración con IA'],
-      tags: ['HTML', 'CSS', 'XML', 'JSON', 'JavaScript', 'API REST'] },
-    { nombre: 'ABP', color: '#e8341c', curso: '1º y 2º ASIR · Proyectos intermodulares',
-      titulo: 'Proyectos en equipo como una empresa',
-      texto: 'Cada evaluación, un encargo real resuelto en equipo que junta todos los módulos: redes, sistemas, bases de datos, hardware y presupuesto.',
-      tareas: ['Sorolla Arcade: plataforma en producción en AWS (2º, rol de SRE y sistemas)', 'Infraestructura para un centro educativo con dominio Windows, red y presupuesto (1º)', 'Cooperativa: web, servidor, base de datos y red (1º)'],
-      tags: ['Trabajo en equipo', 'Documentación', 'Presentación'] },
-    { nombre: 'PCT', color: '#9aa0a6', curso: '2º ASIR · Servidores y servicios',
-      titulo: 'Prácticas de servidores y servicios',
-      texto: 'El módulo con más horas de laboratorio: más de 50 prácticas de instalación y configuración de servidores y servicios, en Linux, Windows, Docker y AWS.',
-      tareas: ['Samba AD DC, DHCP, DNS y VLAN', 'Más de 15 servicios en Docker', 'Servidores en AWS con dominio propio', 'pfSense: NAT, proxy, VPN y Suricata', 'SIEM con Wazuh'],
-      tags: ['Servidores', 'Servicios', 'Laboratorio'], enlace: '#pct' },
+  // Áreas técnicas (panel de parcheo)
+  const areas = [
+    { nombre: 'Sistemas', color: '#1f5eff', sub: 'Linux y Windows Server',
+      titulo: 'Sistemas y servicios de directorio',
+      texto: 'Servidores Linux y Windows Server, dominios Active Directory y los servicios básicos de cualquier red de empresa.',
+      tareas: ['Controlador de dominio Active Directory con Samba y con Windows Server', 'Windows Server Core administrado con PowerShell y RSAT', 'Clientes Windows y Ubuntu unidos al dominio, usuarios y GPO', 'LDAP y LDAP Account Manager', 'DHCP, DNS y DDNS', 'RAID, Storage Pool y NAS', 'Copias con Duplicity y clonado con Clonezilla'],
+      tags: ['Linux', 'Windows Server', 'Active Directory', 'PowerShell'] },
+    { nombre: 'Redes', color: '#18a058', sub: 'Perímetro y VPN',
+      titulo: 'Redes y seguridad perimetral',
+      texto: 'Segmentación, cortafuegos y acceso remoto seguro, en laboratorio y sobre diseños de red completos.',
+      tareas: ['Cortafuegos pfSense con LAN y DMZ', 'SNAT y DNAT, también con nftables y RRAS', 'Proxy transparente con Squid y filtrado con SquidGuard', 'VPN con OpenVPN (con RADIUS) y WireGuard', 'Subredes y VLAN, diseñadas en Packet Tracer', 'Filtrado DNS con Pi-hole'],
+      tags: ['pfSense', 'VLAN', 'NAT', 'OpenVPN', 'WireGuard', 'Cisco Packet Tracer'] },
+    { nombre: 'Seguridad', color: '#e8341c', sub: 'SIEM y detección',
+      titulo: 'Monitorización y detección',
+      texto: 'Visibilidad sobre lo que pasa en los equipos y en la red para detectar ataques a tiempo.',
+      tareas: ['SIEM Wazuh con agentes en Linux y Windows', 'Detección de intrusiones con Suricata', 'Integridad de ficheros (FIM), reglas YARA y VirusTotal', 'Gestor de contraseñas Vaultwarden y bastión Teleport con MFA', 'Almacenamiento antiransomware con MinIO'],
+      tags: ['Wazuh', 'Suricata', 'YARA', 'Teleport', 'MFA'] },
+    { nombre: 'Cloud', color: '#ff8a00', sub: 'AWS y Docker',
+      titulo: 'Cloud y contenedores',
+      texto: 'Servicios desplegados con Docker Compose, en local y en instancias de AWS, publicados detrás de un proxy inverso con HTTPS.',
+      tareas: ['Instancias Ubuntu Server en AWS con acceso SSH seguro', 'Nginx Proxy Manager y Nginx como proxy inverso', 'WordPress, Moodle y pila LAMP', 'Nextcloud y OnlyOffice', 'Odoo y GLPI', 'Correo con Mailcow y Carbonio'],
+      tags: ['AWS', 'Docker', 'Docker Compose', 'Nginx', 'HTTPS'] },
+    { nombre: 'Bases de datos', color: '#7a3cff', sub: 'MariaDB y MySQL',
+      titulo: 'Bases de datos',
+      texto: 'Desde el diseño del modelo hasta la administración del servidor en producción.',
+      tareas: ['Instalación y configuración de MariaDB Server', 'Usuarios, autenticación y roles', 'Logs, procesos y diagnóstico', 'Copias de seguridad y restauración', 'Modelado entidad-relación y normalización', 'Consultas SQL: JOIN, combinaciones y subconsultas', 'PostgreSQL en contenedores'],
+      tags: ['MariaDB', 'MySQL', 'PostgreSQL', 'SQL'] },
+    { nombre: 'Web', color: '#9aa0a6', sub: 'Servidores y desarrollo',
+      titulo: 'Servidores web y desarrollo',
+      texto: 'Servidores web y de ficheros, y desarrollo de páginas y aplicaciones sencillas.',
+      tareas: ['Apache y Nginx con HTTPS', 'FTP, SFTP y FTPS', 'Escritorio remoto web con Apache Guacamole', 'PHP con acceso a datos mediante PDO', 'HTML, CSS y JavaScript', 'XML, JSON y consumo de APIs REST'],
+      tags: ['Apache', 'Nginx', 'PHP', 'HTML', 'CSS', 'JavaScript'] },
   ];
 
-  // Proyectos intermodulares de 1º
   const proyectos = [
-    { tipo: '1º ASIR · 2ª evaluación', titulo: 'Infraestructura para un centro educativo',
-      texto: 'Diseño completo para un centro: base de datos académica con roles, dominio Windows Server con DNS, DHCP, GPO y unidades organizativas, recursos compartidos, SNAT, FTPS y HTTPS con balanceo de carga (NLB), RAID 10, virtualización con controlador de dominio adicional y conmutación por error, subredes y VLAN en Packet Tracer, presupuesto de hardware y TCO a 5 años.',
-      tags: ['Windows Server', 'Active Directory', 'Packet Tracer', 'MySQL', 'RAID 10', 'TCO'] },
-    { tipo: '1º ASIR · 1ª evaluación', titulo: 'Proyecto ABP: Cooperativa',
-      texto: 'Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red en Packet Tracer con selección de hardware.',
+    { tipo: 'Proyecto en equipo', titulo: 'Infraestructura para un centro educativo',
+      texto: 'Diseño completo de la infraestructura de un centro: dominio Windows Server con DNS, DHCP y GPO, recursos compartidos, publicación de servicios con balanceo de carga, RAID 10, virtualización con controlador de dominio de respaldo, VLAN, base de datos académica y presupuesto de hardware.',
+      tags: ['Windows Server', 'Active Directory', 'Packet Tracer', 'MySQL', 'RAID 10'] },
+    { tipo: 'Proyecto en equipo', titulo: 'Cooperativa',
+      texto: 'Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red con selección de hardware.',
       tags: ['Infraestructura', 'Redes', 'Desarrollo web', 'Presupuesto'] },
     { tipo: 'Ciberseguridad · 2025', titulo: 'Ganador del Hackathon INCIBE 2025',
       texto: 'Creación de una empresa de protección contra ransomware. Proyecto ganador del hackathon organizado por INCIBE, enfocado en ciberseguridad y defensa proactiva.',
       tags: ['Ciberseguridad', 'Ransomware', 'INCIBE'] },
   ];
 
-  // Prácticas de PCT por bloques (hasta diciembre de 2026)
-  const practicas = [
-    { cod: 'PCT.01', titulo: 'Servicios de red e Internet', texto: 'Servicios básicos de red sobre Linux y servidores de comunicación.',
-      lista: ['DDNS + DHCP', 'Cortafuegos con nftables', 'Servidor de correo electrónico', 'Mensajería instantánea', 'Streaming de audio', 'Streaming de vídeo'] },
-    { cod: 'PCT.02', titulo: 'Samba AD DC y servicios de dominio', texto: 'Controlador de dominio Active Directory sobre Samba, con clientes Windows y Ubuntu, y los servicios que lo rodean.',
-      lista: ['Samba AD DC con clientes Windows', 'Ubuntu Desktop unido al dominio', 'Administración con RSAT', 'DHCP para 2 VLAN', 'Administración de usuarios', 'NAS', 'Dominios web', 'RAID 1 en Debian', 'Proxy inverso', 'Nginx con HTTPS', 'Clonezilla', 'Correo con Carbonio', 'Copias con Duplicity'] },
-    { cod: 'PCT.03', titulo: 'Docker y servicios en contenedores', texto: 'Despliegue de servicios con Docker Compose, publicados detrás de un proxy inverso y con la DMZ separada por DNAT.',
-      lista: ['Instalación de Docker y Docker Compose', 'Apache, LAMP y WordPress', 'Nginx como proxy inverso', 'FTPS y PostgreSQL', 'Mailcow', 'Nextcloud y OnlyOffice', 'Teleport', 'Vaultwarden', 'Odoo', 'GLPI', 'MinIO antiransomware', 'DNAT y DMZ'] },
-    { cod: 'PCT.04', titulo: 'Servidores en la nube con AWS', texto: 'Instancias Ubuntu Server en AWS con acceso seguro y servicios publicados con mi propio dominio.',
-      lista: ['Ubuntu Server con SSH', 'Usuarios SSH', 'Apache con HTTPS', 'SFTP y FTPS', 'MySQL', 'Docker en AWS', 'WordPress', 'Nginx Proxy Manager', 'Moodle'] },
-    { cod: 'PCT.05', titulo: 'Cortafuegos perimetral con pfSense', texto: 'Segmentación de red, NAT, filtrado web, VPN y detección de intrusiones con pfSense.',
-      lista: ['Instalación de pfSense', 'LAN y DMZ', 'SNAT y DNAT', 'Squid como proxy transparente', 'SquidGuard', 'OpenVPN', 'OpenVPN con RADIUS', 'Suricata (IDS/IPS)', 'WireGuard'] },
-    { cod: 'PCT.06', titulo: 'SIEM con Wazuh', texto: 'Monitorización de seguridad centralizada con Wazuh sobre equipos Linux y Windows. En curso.',
-      lista: ['Wazuh Manager', 'Agente en Ubuntu Desktop', 'Suricata integrado', 'Integridad de ficheros (FIM) y YARA', 'Agente en Windows', 'Suricata en Windows', 'FIM y VirusTotal'] },
-    { cod: 'ISO · 1º ASIR', titulo: 'Implantación de sistemas operativos', texto: 'Servicios sobre Linux y administración de Windows Server 2025 Server Core desde PowerShell.',
-      lista: ['Proxy', 'Apache, HTTPS y LAMP', 'FTP', 'Copias de Samba', 'LDAP y LDAP Account Manager', 'Apache Guacamole', 'Pi-hole', 'Windows Server 2025 Server Core', 'Dominio Active Directory', 'SSH en Windows', 'SNAT con RRAS', 'Storage Pool', 'Copias de seguridad', 'DHCP y DNS en Windows'] },
-  ];
-
   const trayecto = [
-    { t: '2026 – 2027', b: '2º CFGS ASIR', s: 'Administración de Sistemas Informáticos en Red. Proyecto Sorolla Arcade como SRE y sistemas.' },
-    { t: '2025 – 2026', b: '1º CFGS ASIR', s: 'Bases de datos, lenguajes de marcas, hardware y proyectos intermodulares.' },
+    { t: 'En curso', b: 'CFGS en Administración de Sistemas Informáticos en Red (ASIR)', s: 'Sistemas, redes, seguridad, bases de datos y servicios en la nube.' },
     { t: 'Junio 2025', b: 'Soporte IT en empresa', s: 'Resolución de incidencias técnicas y atención a usuarios que necesitaban ayuda.' },
-    { t: 'Logros', b: 'Cisco Computer Hardware Basics, 1.º en el Hackathon INCIBE 2025 y 2.º premio Girls4STEM', s: 'Certificación Computer Hardware Basics de Cisco Networking Academy, empresa de protección contra ransomware y vídeo de concienciación sobre la presencia de mujeres en STEM.' },
-    { t: 'Antes', b: 'Colegio La Purísima, Valencia', s: 'Donde empezó todo.' },
+    { t: 'Certificación', b: 'Cisco Computer Hardware Basics', s: 'Cisco Networking Academy.' },
+    { t: 'Logros', b: 'Hackathon INCIBE 2025 y premio Girls4STEM', s: 'Primer puesto con una empresa de protección contra ransomware y segundo premio con un vídeo de concienciación sobre las mujeres en STEM.' },
   ];
 
-  const habilidades = ['Linux', 'Windows Server', 'Active Directory', 'AWS', 'Docker', 'WireGuard', 'Redes y VLAN', 'Packet Tracer', 'MariaDB y MySQL', 'Copias y restauración', 'PHP', 'HTML y CSS', 'JavaScript', 'Soporte IT'];
+  const habilidades = ['Linux', 'Windows Server', 'Active Directory', 'AWS', 'Docker', 'WireGuard', 'pfSense', 'Redes y VLAN', 'Wazuh', 'MariaDB y MySQL', 'Copias y restauración', 'PHP', 'HTML y CSS', 'Soporte IT'];
 
   /* ---------- Render ---------- */
   const cable = (c, i) => `<svg class="cable" viewBox="0 0 92 74" aria-hidden="true">
       <rect x="32" y="0" width="28" height="18" rx="3" fill="${c}"/>
       <path d="M46 16 C46 44 ${i % 2 ? 70 : 22} 50 ${i % 2 ? 64 : 28} 80" stroke="${c}"/></svg>`;
 
-  $('#puertos').innerHTML = modulos.map((m, i) => `
+  $('#puertos').innerHTML = areas.map((m, i) => `
     <button class="puerto" role="tab" id="puerto-${i}" aria-selected="false" aria-controls="detalle">
       <span class="led"></span>
       <span class="num">P${i + 1}</span>
@@ -99,17 +79,13 @@
   $('#tarjetas').innerHTML = proyectos.map((p) => `
     <article><p class="tipo">${esc(p.tipo)}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${chips(p.tags)}</article>`).join('');
 
-  $('#practicas').innerHTML = practicas.map((p) => `
-    <article><p class="cod">${esc(p.cod)}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>
-    <ul class="lista-pct">${p.lista.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></article>`).join('');
-
   $('#trayecto').innerHTML = trayecto.map((e) => `<li><time>${esc(e.t)}</time><b>${esc(e.b)}</b><span>${esc(e.s)}</span></li>`).join('');
   $('#habilidades').innerHTML = habilidades.map((h) => `<li>${esc(h)}</li>`).join('');
 
   const puertos = [...document.querySelectorAll('.puerto')];
   const detalle = $('#detalle');
   function conectar(i) {
-    const m = modulos[i];
+    const m = areas[i];
     puertos.forEach((b, j) => {
       b.setAttribute('aria-selected', j === i);
       b.tabIndex = j === i ? 0 : -1;
@@ -119,10 +95,9 @@
     });
     detalle.setAttribute('aria-labelledby', 'puerto-' + i);
     detalle.innerHTML = `<span class="franja" style="background:${m.color}"></span>
-      <p class="tipo">${esc(m.curso)}</p>
+      <p class="tipo">${esc(m.sub)}</p>
       <h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>
-      ${m.tareas.length ? `<ul class="tareas">${m.tareas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
-      ${m.enlace ? `<p><a class="enlace" href="${m.enlace}">Ir a las prácticas</a></p>` : ''}
+      <ul class="tareas">${m.tareas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
       ${chips(m.tags)}`;
     if (window.gsap && !quieto) gsap.from(detalle.children, { y: 12, opacity: 0, stagger: .04, duration: .3 });
   }
