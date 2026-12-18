@@ -5,25 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcos Soria · Sistemas y redes</title>
 <meta name="claude:search" content="Portfolio de un técnico de sistemas y redes. Una red viva en la cabecera responde al ratón y a los clics con un ping. Incluye un proyecto destacado de infraestructura en AWS con su esquema, un panel de parcheo para recorrer la experiencia técnica por áreas, más proyectos, logros y contacto. Estilo editorial blanco y negro con amarillo señal.">
-<meta name="description" content="Marcos Soria, técnico de sistemas y redes. Infraestructura, servidores, bases de datos y web.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<meta name="description" content="Marcos Soria, estudiante de 2.º de ASIR en Valencia. Sistemas, redes, cloud y seguridad. Busca prácticas en sistemas o soporte IT.">
+<meta name="theme-color" content="#ffd23f">
+<link rel="canonical" href="https://msoria.es/">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:url" content="https://msoria.es/">
+<meta property="og:title" content="Marcos Soria · Sistemas y redes">
+<meta property="og:description" content="Estudiante de 2.º de ASIR. Sistemas, redes, cloud y seguridad. Busco prácticas en sistemas o soporte IT.">
+<meta property="og:image" content="https://msoria.es/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/portada.css">
 </head>
 <body>
 
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="Inicio">ms<span>.</span>es</a>
-  <nav aria-label="Secciones">
+  <nav id="menu" aria-label="Secciones">
     <a href="#experiencia">Experiencia</a>
     <a href="#destacado">Proyectos</a>
-    <a href="#montajes">Montajes</a>
+    <a href="#laboratorio">Laboratorio</a>
     <a href="#sobre-mi">Sobre mí</a>
     <a href="#credenciales">Credenciales</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <button class="pausa" id="pausa" type="button" aria-pressed="false">Pausar animaciones</button>
+  <div class="barra-acciones">
+    <button class="icono pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
+      <svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+    </button>
+    <a class="cv-mini" href="cv/marcos-soria-cv.pdf" download>CV</a>
+    <button class="icono hamburguesa" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
 </header>
 
 <main>
@@ -31,11 +51,12 @@
   <section id="inicio" class="hero">
     <canvas id="red" aria-hidden="true"></canvas>
     <div class="hero-texto">
-      <p class="saludo">Técnico de sistemas y redes</p>
+      <p class="saludo">Técnico en SMR · Estudiante de 2.º de ASIR</p>
       <h1><span class="linea">Marcos</span><span class="linea">Soria</span></h1>
-      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. Busco mi siguiente paso en sistemas o soporte IT.</p>
+      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. <strong>Busco prácticas en sistemas o soporte IT.</strong></p>
       <div class="acciones">
-        <a class="boton" href="#destacado">Ver proyecto destacado</a>
+        <a class="boton" href="cv/marcos-soria-cv.pdf" download>Descargar CV</a>
+        <a class="boton hueco" href="#destacado">Ver proyectos</a>
         <a class="boton hueco" href="#contacto">Contactar</a>
       </div>
     </div>
@@ -56,6 +77,14 @@ haz clic en la red para lanzar un ping</pre>
     </div>
   </section>
 
+  <!-- Premio -->
+  <section class="premio" aria-label="Premio">
+    <div class="envoltura premio-in">
+      <span class="copa" aria-hidden="true">1.º</span>
+      <p><b>Ganador del Hackathon de Ciberseguridad de INCIBE (2025).</b> En equipo, con una propuesta de empresa de protección contra ransomware.</p>
+    </div>
+  </section>
+
   <!-- Experiencia profesional -->
   <section id="experiencia" class="experiencia">
     <div class="envoltura">
@@ -69,10 +98,10 @@ haz clic en la red para lanzar un ping</pre>
   <section id="destacado" class="destacado">
     <div class="envoltura">
       <p class="etiqueta">Proyecto destacado · trabajo en equipo</p>
-      <h2>Sorolla Arcade: una plataforma web en producción sobre AWS</h2>
+      <h2>Sorolla Arcade: una plataforma web desplegada en AWS</h2>
       <div class="dos">
         <div>
-          <p>Plataforma de retos diarios con formato de calendario de adviento, con registro, doble factor, puntuación auditable y ranking. La desarrollamos en un equipo pequeño organizado como una empresa con un encargo real; yo llevé el rol de <strong>SRE y sistemas</strong>.</p>
+          <p>Plataforma de retos diarios con formato de calendario de adviento, con registro, doble factor, puntuación auditable y ranking. La desarrollamos y la pusimos en marcha en un equipo pequeño organizado como una empresa, con usuarios reales durante el proyecto. Yo llevé el rol de <strong>SRE y sistemas</strong>.</p>
           <p>Me encargué de diseñar y desplegar la infraestructura, del estudio de prevención de pérdida de datos y del plan de copias de seguridad, y comprobé que cada servicio se podía restaurar de verdad.</p>
         </div>
         <ul class="logros-lista">
@@ -110,26 +139,14 @@ haz clic en la red para lanzar un ping</pre>
     </div>
   </section>
 
-  <!-- Montajes -->
-  <section id="montajes" class="montajes">
+  <!-- Laboratorio -->
+  <section id="laboratorio" class="montajes">
     <div class="envoltura">
-      <p class="etiqueta">Lo que sé montar y defender</p>
-      <h2>Seis montajes completos</h2>
-      <p class="intro">Cada uno es una infraestructura que he levantado de principio a fin, con lo que hice y lo que se consigue.</p>
+      <p class="etiqueta">Laboratorio</p>
+      <h2>Seis infraestructuras montadas de principio a fin</h2>
+      <p class="intro">Qué hice en cada una y qué se consigue con ella.</p>
       <div class="rejilla-montajes" id="rejilla-montajes"></div>
       <p class="nota">Las prácticas de seguridad se han hecho siempre en entornos controlados y de laboratorio.</p>
-    </div>
-  </section>
-
-  <!-- Experiencia técnica: panel de parcheo por áreas -->
-  <section id="areas" class="proyectos">
-    <div class="envoltura">
-      <h2>Caja de herramientas por área</h2>
-      <p class="intro">Servicios que he instalado y configurado en laboratorio y en la nube. Cada puerto es un área: conecta uno para verla.</p>
-      <div class="rack">
-        <div class="panel" role="tablist" aria-label="Áreas" id="puertos"></div>
-        <article class="detalle" id="detalle" role="tabpanel" aria-live="polite"></article>
-      </div>
     </div>
   </section>
 
@@ -147,16 +164,22 @@ haz clic en la red para lanzar un ping</pre>
       <div>
         <p class="etiqueta">Sobre mí</p>
         <h2>Entre servidores, redes y personas</h2>
-        <p>Empecé en el colegio La Purísima de Valencia y hoy me formo como técnico superior en Administración de Sistemas Informáticos en Red. Mis prácticas como auxiliar de TI me enseñaron que la parte técnica es solo la mitad: la otra es ayudar a quien tiene menos experiencia y explicarle qué ha pasado.</p>
+        <p>Soy técnico en Sistemas Microinformáticos y Redes y estudio 2.º de Administración de Sistemas Informáticos en Red en Valencia. Mis prácticas como auxiliar de TI me enseñaron que la parte técnica es solo la mitad: la otra es ayudar a quien tiene menos experiencia y explicarle qué ha pasado.</p>
         <p>Me interesa la infraestructura que no se cae: redes bien segmentadas, accesos controlados y copias que de verdad se pueden restaurar. Ahí es donde quiero seguir creciendo.</p>
-        <ol class="linea-tiempo" id="trayecto"></ol>
       </div>
       <div class="ficha">
         <h3>Lo que busco</h3>
         <ul>
-          <li>Primeras oportunidades en soporte IT o sistemas</li>
-          <li>Prácticas en empresas con buen ambiente técnico</li>
+          <li>Prácticas en sistemas, redes o soporte IT</li>
+          <li>Un equipo técnico del que aprender</li>
+          <li>Presencial en Valencia, híbrido o remoto</li>
           <li>Proyectos donde pueda seguir mejorando</li>
+        </ul>
+        <h3>Idiomas</h3>
+        <ul class="idiomas">
+          <li><b>Español</b> nativo</li>
+          <li><b>Valenciano</b> alto</li>
+          <li><b>Inglés</b> intermedio</li>
         </ul>
         <h3>Herramientas según dónde las he usado</h3>
         <div id="stack"></div>

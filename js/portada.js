@@ -1,4 +1,4 @@
-/* Portfolio msoria.es: red viva, panel de parcheo por áreas y contenido */
+/* Portfolio msoria.es: red viva en la cabecera y contenido */
 {
   const $ = (s) => document.querySelector(s);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -7,40 +7,6 @@
 
   /* ---------- Datos ---------- */
 
-  // Áreas técnicas (panel de parcheo)
-  const areas = [
-    { nombre: 'Sistemas', color: '#1f5eff', sub: 'Linux y Windows Server',
-      titulo: 'Sistemas y servicios de directorio',
-      texto: 'Servidores Linux y Windows Server, dominios Active Directory y los servicios básicos de cualquier red de empresa.',
-      tareas: ['Controlador de dominio Active Directory con Samba y con Windows Server', 'Windows Server Core administrado con PowerShell y RSAT', 'Clientes Windows y Ubuntu unidos al dominio, usuarios y GPO', 'LDAP y LDAP Account Manager', 'DHCP, DNS y DDNS', 'RAID, Storage Pool y NAS', 'Copias con Duplicity y clonado con Clonezilla'],
-      tags: ['Linux', 'Windows Server', 'Active Directory', 'PowerShell'] },
-    { nombre: 'Redes', color: '#18a058', sub: 'Perímetro y VPN',
-      titulo: 'Redes y seguridad perimetral',
-      texto: 'Segmentación, cortafuegos y acceso remoto seguro, en laboratorio y sobre diseños de red completos.',
-      tareas: ['Cortafuegos pfSense con LAN y DMZ', 'SNAT y DNAT, también con nftables y RRAS', 'Proxy transparente con Squid y filtrado con SquidGuard', 'VPN con OpenVPN (con RADIUS) y WireGuard', 'Subredes y VLAN, diseñadas en Packet Tracer', 'Filtrado DNS con Pi-hole'],
-      tags: ['pfSense', 'VLAN', 'NAT', 'OpenVPN', 'WireGuard', 'Cisco Packet Tracer'] },
-    { nombre: 'Seguridad', color: '#e8341c', sub: 'SIEM y detección',
-      titulo: 'Monitorización y detección',
-      texto: 'Visibilidad sobre lo que pasa en los equipos y en la red para detectar ataques a tiempo.',
-      tareas: ['SIEM Wazuh con agentes en Linux y Windows', 'Detección de intrusiones con Suricata', 'Integridad de ficheros (FIM), reglas YARA y VirusTotal', 'Gestor de contraseñas Vaultwarden y bastión Teleport con MFA', 'Almacenamiento antiransomware con MinIO'],
-      tags: ['Wazuh', 'Suricata', 'YARA', 'Teleport', 'MFA'] },
-    { nombre: 'Cloud', color: '#ff8a00', sub: 'AWS y Docker',
-      titulo: 'Cloud y contenedores',
-      texto: 'Servicios desplegados con Docker Compose, en local y en instancias de AWS, publicados detrás de un proxy inverso con HTTPS.',
-      tareas: ['Instancias Ubuntu Server en AWS con acceso SSH seguro', 'Nginx Proxy Manager y Nginx como proxy inverso', 'WordPress, Moodle y pila LAMP', 'Nextcloud y OnlyOffice', 'Odoo y GLPI', 'Correo con Mailcow y Carbonio'],
-      tags: ['AWS', 'Docker', 'Docker Compose', 'Nginx', 'HTTPS'] },
-    { nombre: 'Bases de datos', color: '#7a3cff', sub: 'MariaDB y MySQL',
-      titulo: 'Bases de datos',
-      texto: 'Desde el diseño del modelo hasta la administración del servidor en producción.',
-      tareas: ['Instalación y configuración de MariaDB Server', 'Usuarios, autenticación y roles', 'Logs, procesos y diagnóstico', 'Copias de seguridad y restauración', 'Modelado entidad-relación y normalización', 'Consultas SQL: JOIN, combinaciones y subconsultas', 'PostgreSQL en contenedores'],
-      tags: ['MariaDB', 'MySQL', 'PostgreSQL', 'SQL'] },
-    { nombre: 'Web', color: '#9aa0a6', sub: 'Servidores y desarrollo',
-      titulo: 'Servidores web y desarrollo',
-      texto: 'Servidores web y de ficheros, y desarrollo de páginas y aplicaciones sencillas.',
-      tareas: ['Apache y Nginx con HTTPS', 'FTP, SFTP y FTPS', 'Escritorio remoto web con Apache Guacamole', 'PHP con acceso a datos mediante PDO', 'HTML, CSS y JavaScript', 'XML, JSON y consumo de APIs REST'],
-      tags: ['Apache', 'Nginx', 'PHP', 'HTML', 'CSS', 'JavaScript'] },
-  ];
-
   const proyectos = [
     { tipo: 'Proyecto en equipo', titulo: 'Infraestructura para un centro educativo',
       texto: 'Diseño completo de la infraestructura de un centro: dominio Windows Server con DNS, DHCP y GPO, recursos compartidos, publicación de servicios con balanceo de carga, RAID 10, virtualización con controlador de dominio de respaldo, VLAN, base de datos académica y presupuesto de hardware.',
@@ -48,11 +14,6 @@
     { tipo: 'Proyecto en equipo', titulo: 'Cooperativa',
       texto: 'Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red con selección de hardware.',
       tags: ['Infraestructura', 'Redes', 'Desarrollo web', 'Presupuesto'] },
-  ];
-
-  const trayecto = [
-    { t: 'En formación', b: 'Técnico superior en Administración de Sistemas Informáticos en Red', s: 'Servidores, redes, seguridad, bases de datos y servicios en la nube.' },
-    { t: 'Base', b: 'Colegio La Purísima, Valencia', s: 'Donde empezó el interés por la informática.' },
   ];
 
   const puestos = [
@@ -95,29 +56,15 @@
   ];
 
   const stack = [
-    { donde: 'En proyectos en producción', l: ['AWS EC2', 'Docker Compose', 'WireGuard', 'Teleport', 'Nginx Proxy Manager', 'Kopia', 'S3 Object Lock', 'MariaDB', 'Odoo', 'Vaultwarden', 'Uptime Kuma'] },
-    { donde: 'En el laboratorio', l: ['Windows Server', 'Active Directory', 'Samba', 'PowerShell', 'Ubuntu Server', 'Debian', 'pfSense', 'OpenVPN', 'Wazuh', 'Suricata', 'Apache', 'Nginx', 'MySQL', 'LDAP'] },
+    { donde: 'En un proyecto real en AWS', l: ['AWS EC2', 'Docker Compose', 'WireGuard', 'Teleport', 'Nginx Proxy Manager', 'Kopia', 'rclone', 'S3 Object Lock', 'MariaDB', 'Odoo', 'Vaultwarden', 'Uptime Kuma'] },
+    { donde: 'En el laboratorio', l: ['Windows Server', 'Active Directory', 'Samba', 'PowerShell', 'Ubuntu Server', 'Debian', 'pfSense', 'OpenVPN', 'Wazuh', 'Suricata', 'Apache', 'Nginx', 'MySQL', 'PostgreSQL', 'Nextcloud', 'GLPI', 'Cisco Packet Tracer'] },
     { donde: 'En soporte', l: ['Atención al usuario', 'Windows', 'Diagnóstico de hardware', 'Montaje y reparación de equipos'] },
   ];
 
   /* ---------- Render ---------- */
-  const cable = (c, i) => `<svg class="cable" viewBox="0 0 92 74" aria-hidden="true">
-      <rect x="32" y="0" width="28" height="18" rx="3" fill="${c}"/>
-      <path d="M46 16 C46 44 ${i % 2 ? 70 : 22} 50 ${i % 2 ? 64 : 28} 80" stroke="${c}"/></svg>`;
-
-  $('#puertos').innerHTML = areas.map((m, i) => `
-    <button class="puerto" role="tab" id="puerto-${i}" aria-selected="false" aria-controls="detalle">
-      <span class="led"></span>
-      <span class="num">P${i + 1}</span>
-      <span class="rj45"></span>
-      ${cable(m.color, i)}
-      <span class="nombre">${esc(m.nombre)}</span>
-    </button>`).join('');
-
   $('#tarjetas').innerHTML = proyectos.map((p) => `
     <article><p class="tipo">${esc(p.tipo)}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${chips(p.tags)}</article>`).join('');
 
-  $('#trayecto').innerHTML = trayecto.map((e) => `<li><time>${esc(e.t)}</time><b>${esc(e.b)}</b><span>${esc(e.s)}</span></li>`).join('');
   $('#stack').innerHTML = stack.map((g) => `<p class="donde">${esc(g.donde)}</p>${chips(g.l)}`).join('');
   $('#puestos').innerHTML = puestos.map((p) => `
     <article class="puesto"><time>${esc(p.fecha)}</time><div><h3>${esc(p.puesto)}</h3><p class="empresa">${esc(p.empresa)}</p><p>${esc(p.texto)}</p>${chips(p.tags)}</div></article>`).join('');
@@ -127,47 +74,33 @@
     <article><p class="tipo">${esc(c.tipo)}</p><h3>${esc(c.titulo)}</h3><p class="org">${esc(c.org)}</p><p>${esc(c.texto)}</p></article>`).join('');
 
   /* ---------- Pausar animaciones ---------- */
+  // Con «reducir movimiento» activado en el sistema, la web arranca en pausa sola.
   const raiz = document.documentElement;
   const botonPausa = $('#pausa');
-  const ponerPausa = (on) => {
+  const ponerPausa = (on, guardar = true) => {
     raiz.classList.toggle('pausado', on);
     botonPausa.setAttribute('aria-pressed', on);
-    botonPausa.textContent = on ? 'Reanudar animaciones' : 'Pausar animaciones';
-    try { localStorage.setItem('ms-pausa', on ? '1' : '0'); } catch {}
+    const txt = on ? 'Reanudar animaciones' : 'Pausar animaciones';
+    botonPausa.setAttribute('aria-label', txt); botonPausa.title = txt;
+    if (guardar) try { localStorage.setItem('ms-pausa', on ? '1' : '0'); } catch {}
   };
   botonPausa.addEventListener('click', () => ponerPausa(!raiz.classList.contains('pausado')));
-  try { if (localStorage.getItem('ms-pausa') === '1') ponerPausa(true); } catch {}
+  let guardada = null;
+  try { guardada = localStorage.getItem('ms-pausa'); } catch {}
+  if (guardada === '1' || (guardada === null && quieto)) ponerPausa(true, false);
 
-  const puertos = [...document.querySelectorAll('.puerto')];
-  const detalle = $('#detalle');
-  function conectar(i) {
-    const m = areas[i];
-    puertos.forEach((b, j) => {
-      b.setAttribute('aria-selected', j === i);
-      b.tabIndex = j === i ? 0 : -1;
-      const svg = b.querySelector('.cable');
-      if (window.gsap && !quieto) gsap.to(svg, { y: j === i ? -16 : 0, duration: .35, ease: 'back.out(3)' });
-      else svg.style.transform = j === i ? 'translateY(-16px)' : '';
-    });
-    detalle.setAttribute('aria-labelledby', 'puerto-' + i);
-    detalle.innerHTML = `<span class="franja" style="background:${m.color}"></span>
-      <p class="tipo">${esc(m.sub)}</p>
-      <h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p>
-      <ul class="tareas">${m.tareas.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-      ${chips(m.tags)}`;
-    if (window.gsap && !quieto) gsap.from(detalle.children, { y: 12, opacity: 0, stagger: .04, duration: .3 });
-  }
-  puertos.forEach((b, i) => {
-    b.addEventListener('click', () => conectar(i));
-    b.addEventListener('keydown', (e) => {
-      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      const n = (i + d + puertos.length) % puertos.length;
-      conectar(n); puertos[n].focus();
-    });
-  });
-  conectar(0);
+  /* ---------- Menú en móvil ---------- */
+  const botonMenu = $('#abrir-menu');
+  const menu = $('#menu');
+  const abrirMenu = (on) => {
+    botonMenu.setAttribute('aria-expanded', on);
+    botonMenu.setAttribute('aria-label', on ? 'Cerrar menú' : 'Abrir menú');
+    menu.classList.toggle('abierto', on);
+  };
+  botonMenu.addEventListener('click', () => abrirMenu(botonMenu.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) abrirMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); } });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.barra')) abrirMenu(false); });
 
   /* ---------- Copiar email ---------- */
   $('#copiar').addEventListener('click', async () => {
@@ -342,13 +275,13 @@
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
     raton.x = e.clientX - r.left; raton.y = e.clientY - r.top; raton.activo = e.pointerType === 'mouse';
-    if (quieto) dibujar();
+    if (raiz.classList.contains('pausado')) dibujar();
   });
-  hero.addEventListener('pointerleave', () => { raton.activo = false; if (quieto) dibujar(); });
+  hero.addEventListener('pointerleave', () => { raton.activo = false; if (raiz.classList.contains('pausado')) dibujar(); });
   lienzo.addEventListener('click', (e) => {
     const r = hero.getBoundingClientRect();
     ping(e.clientX - r.left, e.clientY - r.top);
-    if (quieto) { nodos.forEach((n) => (n.brillo = 0)); dibujar(); }
+    if (raiz.classList.contains('pausado')) { nodos.forEach((n) => (n.brillo = 0)); dibujar(); }
   });
 
   let espera;
@@ -358,13 +291,11 @@
   new MutationObserver(() => { tinta = getComputedStyle(hero).color; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   montar();
-  if (quieto) dibujar();
-  else {
-    for (let k = 0; k < 6; k++) nuevoPaquete();
-    bucle();
-    if (window.gsap) {
-      gsap.from('.hero h1 .linea', { yPercent: 60, opacity: 0, duration: .8, stagger: .12, ease: 'power3.out' });
-      gsap.from(['.saludo', '.rol', '.acciones', '.terminal'], { y: 20, opacity: 0, duration: .6, stagger: .1, delay: .35 });
-    }
+  dibujar();
+  for (let k = 0; k < 6; k++) nuevoPaquete();
+  bucle();
+  if (window.gsap && !raiz.classList.contains('pausado')) {
+    gsap.from('.hero h1 .linea', { yPercent: 40, duration: .7, stagger: .1, ease: 'power3.out' });
+    gsap.from('.terminal', { y: 20, opacity: 0, duration: .6, delay: .35 });
   }
 }
