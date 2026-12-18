@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcos Soria · Sistemas y redes</title>
-<meta name="claude:search" content="Portada del portfolio personal de un técnico de sistemas y redes. Una red viva ocupa la cabecera: paquetes viajan entre nodos y al hacer clic se lanza un ping que se registra en una terminal. Los proyectos se muestran como un panel de parcheo con cables de colores que se conectan al pulsar cada puerto. Estilo cartel amarillo señal con tinta negra.">
-<meta name="description" content="Marcos Soria, técnico en sistemas informáticos y redes. Proyectos, habilidades y contacto.">
+<meta name="claude:search" content="Portfolio de un técnico de sistemas y redes que cursa 2º de ASIR. Una red viva en la cabecera responde al ratón y a los clics con un ping. Incluye un proyecto destacado de infraestructura en AWS con su esquema, un panel de parcheo para recorrer los trabajos por módulo, proyectos intermodulares, logros y contacto. Estilo editorial blanco y negro con amarillo señal.">
+<meta name="description" content="Marcos Soria, técnico de sistemas y redes (2º ASIR). Infraestructura, servidores, bases de datos y web.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -16,22 +16,24 @@
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="Inicio">ms<span>.</span>es</a>
   <nav aria-label="Secciones">
-    <a href="#sobre-mi">Sobre mí</a>
-    <a href="#proyectos">Proyectos</a>
-    <a href="#habilidades">Habilidades</a>
+    <a href="#destacado">Proyecto</a>
+    <a href="#pct">Servidores</a>
+    <a href="#modulos">Módulos</a>
+    <a href="#trayectoria">Trayectoria</a>
     <a href="#contacto">Contacto</a>
   </nav>
 </header>
 
 <main>
+  <!-- Cabecera -->
   <section id="inicio" class="hero">
     <canvas id="red" aria-hidden="true"></canvas>
     <div class="hero-texto">
-      <p class="saludo">Hola, soy</p>
+      <p class="saludo">Técnico de sistemas y redes · 2º ASIR</p>
       <h1><span class="linea">Marcos</span><span class="linea">Soria</span></h1>
-      <p class="rol">Técnico en sistemas informáticos y redes. Monto, conecto y arreglo cosas para que todo lo demás funcione.</p>
+      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. Busco mis primeras prácticas en sistemas o soporte IT.</p>
       <div class="acciones">
-        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a class="boton" href="#destacado">Ver proyecto destacado</a>
         <a class="boton hueco" href="#contacto">Contactar</a>
       </div>
     </div>
@@ -40,15 +42,99 @@
       <pre id="log">$ ping msoria.es
 haz clic en la red para lanzar un ping</pre>
     </aside>
-    <p class="pista">Mueve el ratón: tú también eres un nodo.</p>
   </section>
 
-  <section id="sobre-mi" class="sobre">
+  <!-- Cifras -->
+  <section class="cifras" aria-label="En cifras">
+    <div class="envoltura rejilla-cifras">
+      <div><b>4</b><span>servidores en AWS unidos por WireGuard en el proyecto Sorolla Arcade</span></div>
+      <div><b>70+</b><span>prácticas de servidores y servicios entre PCT e ISO</span></div>
+      <div><b>8 s</b><span>para restaurar la base de datos del juego desde la copia</span></div>
+      <div><b>1.º</b><span>puesto en el Hackathon INCIBE 2025</span></div>
+    </div>
+  </section>
+
+  <!-- Proyecto destacado -->
+  <section id="destacado" class="destacado">
+    <div class="envoltura">
+      <p class="etiqueta">Proyecto intermódulos · 2º ASIR · noviembre 2026</p>
+      <h2>Sorolla Arcade: una plataforma en producción montada como en una empresa</h2>
+      <div class="dos">
+        <div>
+          <p>Plataforma de retos diarios con formato de calendario de adviento para el alumnado del grupo Sorolla: cada día, tres preguntas y un minijuego 3D competitivo, con registro, MFA, puntuación auditable y ranking. Equipo de tres personas; yo llevé el rol de <strong>SRE y sistemas</strong>.</p>
+          <p>Diseñé la infraestructura, el estudio de prevención de pérdida de datos y el plan de copias, y medí los tiempos de restauración de cada servicio en lugar de estimarlos.</p>
+        </div>
+        <ul class="logros-lista">
+          <li><b>3-2-1-1-0</b> Copias cada noche con Kopia a S3 con Object Lock (modo COMPLIANCE) y una copia cifrada con rclone en Google Drive.</li>
+          <li><b>6 min 20 s</b> Restauración real de Vaultwarden desde S3. Odoo, en unos 5 minutos.</li>
+          <li><b>Puerto 22 cerrado</b> Toda la administración entra por Teleport con MFA, roles y grabación de sesiones.</li>
+          <li><b>130 jugadores</b> Prueba de carga con inicio de sesión simultáneo, que marcó dónde estaba el límite real del servicio.</li>
+        </ul>
+      </div>
+
+      <figure class="esquema" aria-label="Esquema de la infraestructura de Sorolla Arcade">
+        <div class="es-fila es-entradas">
+          <div class="es-caja suave"><b>Jugadores y profesorado</b><span>navegador o móvil · HTTPS 443</span></div>
+          <div class="es-caja suave"><b>Administración</b><span>equipo con MFA · Teleport 443</span></div>
+        </div>
+        <div class="es-fila">
+          <div class="es-caja publica"><b>sac-web</b><span>Nginx Proxy Manager con HTTPS para todas las webs</span><span>Juego (PHP) y su MariaDB en red interna</span></div>
+          <div class="es-caja publica"><b>sac-bastion</b><span>Teleport: único acceso de administración</span><span>MFA, roles y grabación de sesiones</span></div>
+        </div>
+        <div class="es-tunel">Túnel WireGuard en malla entre los cuatro servidores</div>
+        <div class="es-fila">
+          <div class="es-caja"><b>sac-gestion</b><span>Odoo, Vaultwarden, Uptime Kuma y portal</span><span>Sin puertos abiertos a Internet</span></div>
+          <div class="es-caja"><b>sac-copias</b><span>Kopia y rclone: recoge las copias cada noche</span><span>Sin puertos abiertos a Internet</span></div>
+        </div>
+        <div class="es-fila es-destinos">
+          <div class="es-caja suave"><b>Amazon S3</b><span>Object Lock, 14 días</span></div>
+          <div class="es-caja suave"><b>Google Drive</b><span>cifrado con rclone crypt, 7 días</span></div>
+        </div>
+        <figcaption>Cuatro servidores Amazon Linux 2023 con Docker en AWS (Estocolmo). Solo dos dan la cara a Internet.</figcaption>
+      </figure>
+
+      <ul class="chips" aria-label="Tecnologías">
+        <li>AWS EC2</li><li>WireGuard</li><li>Docker Compose</li><li>Nginx Proxy Manager</li><li>Teleport</li><li>Vaultwarden</li><li>Uptime Kuma</li><li>Odoo</li><li>Kopia</li><li>rclone</li><li>S3 Object Lock</li><li>MariaDB</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PCT: hueco preparado -->
+  <section id="pct" class="pct">
+    <div class="envoltura">
+      <p class="etiqueta">PCT (2º) e ISO (1º) · Prácticas de servidores y servicios</p>
+      <h2>Servidores y servicios que he instalado</h2>
+      <p class="intro">Más de 50 prácticas de laboratorio en el módulo de PCT de 2º ASIR, y antes, en ISO de 1º: de los servicios básicos de red a un SIEM, pasando por Active Directory, Docker, AWS y cortafuegos perimetrales. Las prácticas siguen las guías del profesor, publicadas en el canal <a href="https://www.youtube.com/@ClockworkComputerIP" target="_blank" rel="noopener">Clockwork Computer</a>.</p>
+      <div class="rejilla-pct" id="practicas"></div>
+    </div>
+  </section>
+
+  <!-- Módulos: panel de parcheo -->
+  <section id="modulos" class="proyectos">
+    <div class="envoltura">
+      <h2>Trabajo por módulos</h2>
+      <p class="intro">Cada puerto es un módulo del ciclo. Conecta uno para ver lo que he hecho en él.</p>
+      <div class="rack">
+        <div class="panel" role="tablist" aria-label="Módulos" id="puertos"></div>
+        <article class="detalle" id="detalle" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Otros proyectos -->
+  <section class="abp">
+    <div class="envoltura">
+      <h2>Otros proyectos y logros</h2>
+      <div class="tarjetas" id="tarjetas"></div>
+    </div>
+  </section>
+
+  <!-- Trayectoria -->
+  <section id="trayectoria" class="sobre">
     <div class="envoltura dos">
       <div>
-        <h2>Soporte, sistemas y ganas de aprender</h2>
-        <p>Estudié en el colegio La Purísima de Valencia y ahora curso el grado superior de <strong>ASIR</strong> (Administración de Sistemas Informáticos en Red).</p>
-        <p>En junio de 2025 trabajé en una empresa de soporte IT, resolviendo problemas técnicos y ayudando a personas que necesitaban una mano. Me apasiona la informática y, sobre todo, explicarla a quien tiene menos experiencia.</p>
+        <h2>Trayectoria</h2>
+        <ol class="linea-tiempo" id="trayecto"></ol>
       </div>
       <div class="ficha">
         <h3>Lo que busco</h3>
@@ -57,38 +143,9 @@ haz clic en la red para lanzar un ping</pre>
           <li>Prácticas en empresas con buen ambiente técnico</li>
           <li>Proyectos donde pueda seguir mejorando</li>
         </ul>
-        <dl>
-          <div><dt>Formación</dt><dd>CFGS ASIR, en curso</dd></div>
-          <div><dt>Experiencia</dt><dd>Soporte IT, junio 2025</dd></div>
-          <div><dt>Base</dt><dd>Valencia</dd></div>
-        </dl>
+        <h3>Habilidades</h3>
+        <ul class="chips oscuras" id="habilidades"></ul>
       </div>
-    </div>
-  </section>
-
-  <section id="proyectos" class="proyectos">
-    <div class="envoltura">
-      <h2>Proyectos y logros</h2>
-      <p class="intro">Cada puerto es un trabajo del grado. Conecta uno para ver de qué va.</p>
-      <div class="rack">
-        <div class="panel" role="tablist" aria-label="Proyectos" id="puertos"></div>
-        <article class="detalle" id="detalle" role="tabpanel" aria-live="polite"></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="habilidades" class="habilidades">
-    <div class="envoltura">
-      <h2>Habilidades</h2>
-      <ul class="capas" id="capas"></ul>
-    </div>
-  </section>
-
-  <section class="subredes">
-    <div class="envoltura">
-      <h2>Subredes en construcción</h2>
-      <p class="intro">Aquí irán los experimentos, juegos y pruebas que vaya montando.</p>
-      <ul class="lista-sub" id="subredes"></ul>
     </div>
   </section>
 </main>
