@@ -48,19 +48,57 @@
     { tipo: 'Proyecto en equipo', titulo: 'Cooperativa',
       texto: 'Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red con selección de hardware.',
       tags: ['Infraestructura', 'Redes', 'Desarrollo web', 'Presupuesto'] },
-    { tipo: 'Ciberseguridad · 2025', titulo: 'Ganador del Hackathon INCIBE 2025',
-      texto: 'Creación de una empresa de protección contra ransomware. Proyecto ganador del hackathon organizado por INCIBE, enfocado en ciberseguridad y defensa proactiva.',
-      tags: ['Ciberseguridad', 'Ransomware', 'INCIBE'] },
   ];
 
   const trayecto = [
-    { t: 'En curso', b: 'CFGS en Administración de Sistemas Informáticos en Red (ASIR)', s: 'Sistemas, redes, seguridad, bases de datos y servicios en la nube.' },
-    { t: 'Junio 2025', b: 'Soporte IT en empresa', s: 'Resolución de incidencias técnicas y atención a usuarios que necesitaban ayuda.' },
-    { t: 'Certificación', b: 'Cisco Computer Hardware Basics', s: 'Cisco Networking Academy.' },
-    { t: 'Logros', b: 'Hackathon INCIBE 2025 y premio Girls4STEM', s: 'Primer puesto con una empresa de protección contra ransomware y segundo premio con un vídeo de concienciación sobre las mujeres en STEM.' },
+    { t: 'En formación', b: 'Técnico superior en Administración de Sistemas Informáticos en Red', s: 'Servidores, redes, seguridad, bases de datos y servicios en la nube.' },
+    { t: 'Base', b: 'Colegio La Purísima, Valencia', s: 'Donde empezó el interés por la informática.' },
   ];
 
-  const habilidades = ['Linux', 'Windows Server', 'Active Directory', 'AWS', 'Docker', 'WireGuard', 'pfSense', 'Redes y VLAN', 'Wazuh', 'MariaDB y MySQL', 'Copias y restauración', 'PHP', 'HTML y CSS', 'Soporte IT'];
+  const puestos = [
+    { fecha: 'Abril a junio de 2025', empresa: 'ATI Valencia · Prácticas · Híbrido', puesto: 'Auxiliar de TI',
+      texto: 'Soporte técnico a usuarios, diagnóstico de averías de hardware, instalación de equipos y componentes y reparación de ordenadores. Aprendí a explicar cada incidencia a quien tiene menos experiencia en informática.',
+      tags: ['Soporte técnico', 'Diagnóstico de hardware', 'Instalación de hardware', 'Reparación de equipos'] },
+  ];
+
+  const montajes = [
+    { area: 'Redes y seguridad', color: '#18a058', titulo: 'Red de empresa segmentada con pfSense',
+      texto: 'Separé la red en LAN y DMZ, publiqué servicios con NAT, filtré la navegación con un proxy transparente y monté acceso remoto con OpenVPN autenticado por RADIUS y con WireGuard.',
+      resultado: 'La DMZ no llega a la red interna y Suricata avisa de los intentos de intrusión.',
+      tags: ['pfSense', 'Suricata', 'OpenVPN', 'RADIUS'] },
+    { area: 'Detección', color: '#e8341c', titulo: 'Vigilancia centralizada con Wazuh',
+      texto: 'Instalé el servidor de Wazuh y agentes en equipos Ubuntu y Windows, con Suricata integrado, control de integridad de ficheros, reglas YARA y consulta a VirusTotal.',
+      resultado: 'Las alertas de red, archivos y malware llegan a una sola consola.',
+      tags: ['Wazuh', 'Suricata', 'YARA', 'VirusTotal'] },
+    { area: 'Continuidad', color: '#ff8a00', titulo: 'Copias que resisten un ransomware',
+      texto: 'Copias nocturnas con Kopia hacia almacenamiento con bloqueo de objetos (S3 Object Lock y MinIO) y una segunda copia cifrada fuera, con restauraciones probadas de verdad.',
+      resultado: 'Ni siquiera un administrador puede borrar las copias antes de tiempo.',
+      tags: ['Kopia', 'S3 Object Lock', 'MinIO', 'rclone'] },
+    { area: 'Sistemas', color: '#1f5eff', titulo: 'Dominio Active Directory desde cero',
+      texto: 'Controlador de dominio con Samba y con Windows Server Core administrado por PowerShell, clientes Windows y Ubuntu unidos, usuarios, GPO, DHCP y DNS.',
+      resultado: 'Las identidades de toda la red se gestionan desde un único sitio.',
+      tags: ['Active Directory', 'Samba', 'PowerShell', 'GPO'] },
+    { area: 'Accesos', color: '#7a3cff', titulo: 'Bastión de administración con Teleport',
+      texto: 'Un único punto de entrada a los servidores, con doble factor, roles y grabación de sesiones, y el puerto SSH cerrado a Internet.',
+      resultado: 'Cada acceso a un servidor queda identificado y registrado.',
+      tags: ['Teleport', 'MFA', 'SSH'] },
+    { area: 'Cloud', color: '#9aa0a6', titulo: 'Aplicaciones web en AWS',
+      texto: 'Instancias Ubuntu Server en AWS con WordPress, Moodle y otros servicios en Docker, publicados detrás de Nginx Proxy Manager con mi propio dominio.',
+      resultado: 'Todo se sirve por HTTPS con certificados válidos.',
+      tags: ['AWS EC2', 'Docker', 'Nginx Proxy Manager', 'HTTPS'] },
+  ];
+
+  const credenciales = [
+    { tipo: 'Certificación', org: 'Cisco Networking Academy', titulo: 'Computer Hardware Basics', texto: 'Hardware, mantenimiento preventivo y trabajo seguro con equipos.' },
+    { tipo: 'Ganador · 2025', org: 'INCIBE', titulo: 'Hackathon de Ciberseguridad', texto: 'Propuesta ganadora en equipo: una empresa de protección contra ransomware.' },
+    { tipo: '2.º premio', org: 'Girls4STEM', titulo: 'Concurso Girls4STEM', texto: 'Vídeo de concienciación sobre la poca presencia de mujeres en STEM.' },
+  ];
+
+  const stack = [
+    { donde: 'En proyectos en producción', l: ['AWS EC2', 'Docker Compose', 'WireGuard', 'Teleport', 'Nginx Proxy Manager', 'Kopia', 'S3 Object Lock', 'MariaDB', 'Odoo', 'Vaultwarden', 'Uptime Kuma'] },
+    { donde: 'En el laboratorio', l: ['Windows Server', 'Active Directory', 'Samba', 'PowerShell', 'Ubuntu Server', 'Debian', 'pfSense', 'OpenVPN', 'Wazuh', 'Suricata', 'Apache', 'Nginx', 'MySQL', 'LDAP'] },
+    { donde: 'En soporte', l: ['Atención al usuario', 'Windows', 'Diagnóstico de hardware', 'Montaje y reparación de equipos'] },
+  ];
 
   /* ---------- Render ---------- */
   const cable = (c, i) => `<svg class="cable" viewBox="0 0 92 74" aria-hidden="true">
@@ -80,7 +118,25 @@
     <article><p class="tipo">${esc(p.tipo)}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${chips(p.tags)}</article>`).join('');
 
   $('#trayecto').innerHTML = trayecto.map((e) => `<li><time>${esc(e.t)}</time><b>${esc(e.b)}</b><span>${esc(e.s)}</span></li>`).join('');
-  $('#habilidades').innerHTML = habilidades.map((h) => `<li>${esc(h)}</li>`).join('');
+  $('#stack').innerHTML = stack.map((g) => `<p class="donde">${esc(g.donde)}</p>${chips(g.l)}`).join('');
+  $('#puestos').innerHTML = puestos.map((p) => `
+    <article class="puesto"><time>${esc(p.fecha)}</time><div><h3>${esc(p.puesto)}</h3><p class="empresa">${esc(p.empresa)}</p><p>${esc(p.texto)}</p>${chips(p.tags)}</div></article>`).join('');
+  $('#rejilla-montajes').innerHTML = montajes.map((m) => `
+    <article><span class="franja" style="background:${m.color}"></span><p class="tipo">${esc(m.area)}</p><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p><p class="resultado">${esc(m.resultado)}</p>${chips(m.tags)}</article>`).join('');
+  $('#rejilla-cred').innerHTML = credenciales.map((c) => `
+    <article><p class="tipo">${esc(c.tipo)}</p><h3>${esc(c.titulo)}</h3><p class="org">${esc(c.org)}</p><p>${esc(c.texto)}</p></article>`).join('');
+
+  /* ---------- Pausar animaciones ---------- */
+  const raiz = document.documentElement;
+  const botonPausa = $('#pausa');
+  const ponerPausa = (on) => {
+    raiz.classList.toggle('pausado', on);
+    botonPausa.setAttribute('aria-pressed', on);
+    botonPausa.textContent = on ? 'Reanudar animaciones' : 'Pausar animaciones';
+    try { localStorage.setItem('ms-pausa', on ? '1' : '0'); } catch {}
+  };
+  botonPausa.addEventListener('click', () => ponerPausa(!raiz.classList.contains('pausado')));
+  try { if (localStorage.getItem('ms-pausa') === '1') ponerPausa(true); } catch {}
 
   const puertos = [...document.querySelectorAll('.puerto')];
   const detalle = $('#detalle');
@@ -276,7 +332,7 @@
 
   let visible = true;
   function bucle() {
-    if (visible) { paso(); dibujar(); }
+    if (visible && !document.documentElement.classList.contains('pausado')) { paso(); dibujar(); }
     requestAnimationFrame(bucle);
   }
 

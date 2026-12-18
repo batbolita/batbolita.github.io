@@ -16,12 +16,14 @@
 <header class="barra">
   <a class="marca" href="#inicio" aria-label="Inicio">ms<span>.</span>es</a>
   <nav aria-label="Secciones">
-    <a href="#destacado">Proyecto</a>
-    <a href="#areas">Experiencia técnica</a>
-    <a href="#proyectos">Más proyectos</a>
-    <a href="#trayectoria">Trayectoria</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#destacado">Proyectos</a>
+    <a href="#montajes">Montajes</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#credenciales">Credenciales</a>
     <a href="#contacto">Contacto</a>
   </nav>
+  <button class="pausa" id="pausa" type="button" aria-pressed="false">Pausar animaciones</button>
 </header>
 
 <main>
@@ -31,7 +33,7 @@
     <div class="hero-texto">
       <p class="saludo">Técnico de sistemas y redes</p>
       <h1><span class="linea">Marcos</span><span class="linea">Soria</span></h1>
-      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. Busco mis primeras prácticas en sistemas o soporte IT.</p>
+      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. Busco mi siguiente paso en sistemas o soporte IT.</p>
       <div class="acciones">
         <a class="boton" href="#destacado">Ver proyecto destacado</a>
         <a class="boton hueco" href="#contacto">Contactar</a>
@@ -51,6 +53,15 @@ haz clic en la red para lanzar un ping</pre>
       <div><b>Redes</b><span>VLAN, cortafuegos, NAT y VPN</span></div>
       <div><b>Cloud</b><span>AWS y servicios en Docker</span></div>
       <div><b>Seguridad</b><span>Copias inmutables, SIEM y control de acceso</span></div>
+    </div>
+  </section>
+
+  <!-- Experiencia profesional -->
+  <section id="experiencia" class="experiencia">
+    <div class="envoltura">
+      <p class="etiqueta">Experiencia profesional</p>
+      <h2>También fuera del laboratorio</h2>
+      <div class="puestos" id="puestos"></div>
     </div>
   </section>
 
@@ -99,10 +110,21 @@ haz clic en la red para lanzar un ping</pre>
     </div>
   </section>
 
+  <!-- Montajes -->
+  <section id="montajes" class="montajes">
+    <div class="envoltura">
+      <p class="etiqueta">Lo que sé montar y defender</p>
+      <h2>Seis montajes completos</h2>
+      <p class="intro">Cada uno es una infraestructura que he levantado de principio a fin, con lo que hice y lo que se consigue.</p>
+      <div class="rejilla-montajes" id="rejilla-montajes"></div>
+      <p class="nota">Las prácticas de seguridad se han hecho siempre en entornos controlados y de laboratorio.</p>
+    </div>
+  </section>
+
   <!-- Experiencia técnica: panel de parcheo por áreas -->
   <section id="areas" class="proyectos">
     <div class="envoltura">
-      <h2>Experiencia técnica</h2>
+      <h2>Caja de herramientas por área</h2>
       <p class="intro">Servicios que he instalado y configurado en laboratorio y en la nube. Cada puerto es un área: conecta uno para verla.</p>
       <div class="rack">
         <div class="panel" role="tablist" aria-label="Áreas" id="puertos"></div>
@@ -114,16 +136,19 @@ haz clic en la red para lanzar un ping</pre>
   <!-- Más proyectos -->
   <section id="proyectos" class="abp">
     <div class="envoltura">
-      <h2>Más proyectos y logros</h2>
+      <h2>Más proyectos</h2>
       <div class="tarjetas" id="tarjetas"></div>
     </div>
   </section>
 
-  <!-- Trayectoria -->
-  <section id="trayectoria" class="sobre">
+  <!-- Sobre mí -->
+  <section id="sobre-mi" class="sobre">
     <div class="envoltura dos">
       <div>
-        <h2>Trayectoria</h2>
+        <p class="etiqueta">Sobre mí</p>
+        <h2>Entre servidores, redes y personas</h2>
+        <p>Empecé en el colegio La Purísima de Valencia y hoy me formo como técnico superior en Administración de Sistemas Informáticos en Red. Mis prácticas como auxiliar de TI me enseñaron que la parte técnica es solo la mitad: la otra es ayudar a quien tiene menos experiencia y explicarle qué ha pasado.</p>
+        <p>Me interesa la infraestructura que no se cae: redes bien segmentadas, accesos controlados y copias que de verdad se pueden restaurar. Ahí es donde quiero seguir creciendo.</p>
         <ol class="linea-tiempo" id="trayecto"></ol>
       </div>
       <div class="ficha">
@@ -133,9 +158,18 @@ haz clic en la red para lanzar un ping</pre>
           <li>Prácticas en empresas con buen ambiente técnico</li>
           <li>Proyectos donde pueda seguir mejorando</li>
         </ul>
-        <h3>Habilidades</h3>
-        <ul class="chips oscuras" id="habilidades"></ul>
+        <h3>Herramientas según dónde las he usado</h3>
+        <div id="stack"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- Credenciales y reconocimientos -->
+  <section id="credenciales" class="credenciales">
+    <div class="envoltura">
+      <p class="etiqueta">Certificaciones y reconocimientos</p>
+      <h2>Formación y premios</h2>
+      <div class="rejilla-cred" id="rejilla-cred"></div>
     </div>
   </section>
 </main>
