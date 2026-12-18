@@ -1,419 +1,113 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <!-- Configuración del documento HTML y enlaces a estilos/fuentes -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio | Marcos Soria</title>
-    <link rel="stylesheet" href="portfolio-css.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcos Soria · Sistemas y redes</title>
+<meta name="claude:search" content="Portada del portfolio personal de un técnico de sistemas y redes. Una red viva ocupa la cabecera: paquetes viajan entre nodos y al hacer clic se lanza un ping que se registra en una terminal. Los proyectos se muestran como un panel de parcheo con cables de colores que se conectan al pulsar cada puerto. Estilo cartel amarillo señal con tinta negra.">
+<meta name="description" content="Marcos Soria, técnico en sistemas informáticos y redes. Proyectos, habilidades y contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/portada.css">
 </head>
-
 <body>
 
-    <!-- Sección Hero: Primera vista del usuario con navegación y presentación -->
-    <header class="hero" id="inicio">
-        <img src="hero-bg.png" alt="Fondo tecnológico abstracto" class="fondo" aria-hidden="true">
-        <div class="overlay"></div>
+<header class="barra">
+  <a class="marca" href="#inicio" aria-label="Inicio">ms<span>.</span>es</a>
+  <nav aria-label="Secciones">
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
 
-        <nav class="main-nav">
-            <button id="lang-toggle" class="lang-toggle" aria-label="Cambiar idioma">ES</button>
-            <a href="#inicio" class="logo">
-                <img src="logo batbo.png" alt="Logo de Marcos Soria">
-                <span>Marcos Soria</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="#sobre-mi" data-i18n="nav_about">Sobre mí</a></li>
-                <li><a href="#proyectos" data-i18n="nav_projects">Proyectos</a></li>
-                <li><a href="#habilidades" data-i18n="nav_skills">Habilidades</a></li>
-                <li><a href="#contacto" data-i18n="nav_contact">Contacto</a></li>
-            </ul>
-            <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar tema">
-                🌙
-            </button>
-            <button class="nav-toggle" aria-label="Abrir menú">
-                ☰
-            </button>
-        </nav>
-
-        <div class="banner">
-            <h1>Marcos Soria</h1>
-            <p class="subtitle" data-i18n="hero_subtitle">Técnico en Sistemas Informáticos y Redes</p>
-            <div class="hero-buttons">
-                <a href="#proyectos" class="btn btn-primary" data-i18n="hero_btn_projects">Ver proyectos</a>
-                <a href="#contacto" class="btn btn-outline" data-i18n="hero_btn_contact">Contactar</a>
-            </div>
-        </div>
-    </header>
-
-    <!-- Aviso de Cookies: Se muestra hasta que el usuario acepta -->
-    <div id="cookies" class="cookies hidden">
-        <p data-i18n="cookies_text">
-            Utilizamos cookies para mejorar tu experiencia.
-        </p>
-        <button id="aceptar-cookies" class="btn btn-small" data-i18n="cookies_accept">Aceptar</button>
+<main>
+  <section id="inicio" class="hero">
+    <canvas id="red" aria-hidden="true"></canvas>
+    <div class="hero-texto">
+      <p class="saludo">Hola, soy</p>
+      <h1><span class="linea">Marcos</span><span class="linea">Soria</span></h1>
+      <p class="rol">Técnico en sistemas informáticos y redes. Monto, conecto y arreglo cosas para que todo lo demás funcione.</p>
+      <div class="acciones">
+        <a class="boton" href="#proyectos">Ver proyectos</a>
+        <a class="boton hueco" href="#contacto">Contactar</a>
+      </div>
     </div>
+    <aside class="terminal" aria-live="polite" aria-label="Registro de la red">
+      <div class="term-cab"><i></i><i></i><i></i><span>marcos@msoria:~</span></div>
+      <pre id="log">$ ping msoria.es
+haz clic en la red para lanzar un ping</pre>
+    </aside>
+    <p class="pista">Mueve el ratón: tú también eres un nodo.</p>
+  </section>
 
-    <main>
-        <!-- Sección Sobre Mí: Biografía y objetivos profesionales -->
-        <section id="sobre-mi" class="section">
-            <h2 data-i18n="about_title">Sobre mí</h2>
-            <div class="bio-card">
-                <div class="bio-content">
-                    <p data-i18n="about_text">
-                        Hola, soy <strong>Marcos Soria</strong>. Estudié en el colegio La Purísima Valencia y
-                        actualmente
-                        curso un grado superior de <strong>ASIR (Administración de Sistemas Informáticos en
-                            Red)</strong>.
-                        Estuve durante Junio de 2025 en una empresa de soporte IT, donde pude aprender a resolver
-                        problemas
-                        técnicos y ayudar a personas que requerían soporte técnico.
-                        Me apasiona la informática y ayudar a personas que no tienen tanta experiencia en el campo.
-                    </p>
+  <section id="sobre-mi" class="sobre">
+    <div class="envoltura dos">
+      <div>
+        <h2>Soporte, sistemas y ganas de aprender</h2>
+        <p>Estudié en el colegio La Purísima de Valencia y ahora curso el grado superior de <strong>ASIR</strong> (Administración de Sistemas Informáticos en Red).</p>
+        <p>En junio de 2025 trabajé en una empresa de soporte IT, resolviendo problemas técnicos y ayudando a personas que necesitaban una mano. Me apasiona la informática y, sobre todo, explicarla a quien tiene menos experiencia.</p>
+      </div>
+      <div class="ficha">
+        <h3>Lo que busco</h3>
+        <ul>
+          <li>Primeras oportunidades en soporte IT o sistemas</li>
+          <li>Prácticas en empresas con buen ambiente técnico</li>
+          <li>Proyectos donde pueda seguir mejorando</li>
+        </ul>
+        <dl>
+          <div><dt>Formación</dt><dd>CFGS ASIR, en curso</dd></div>
+          <div><dt>Experiencia</dt><dd>Soporte IT, junio 2025</dd></div>
+          <div><dt>Base</dt><dd>Valencia</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
 
-                    <div class="bio-focus">
-                        <h3 data-i18n="about_focus_title">Lo que busco</h3>
-                        <ul>
-                            <li data-i18n="about_focus_1">Primeras oportunidades en soporte IT o sistemas.</li>
-                            <li data-i18n="about_focus_2">Prácticas en empresas con buen ambiente técnico.</li>
-                            <li data-i18n="about_focus_3">Proyectos donde pueda seguir mejorando.</li>
-                        </ul>
-                    </div>
-                </div>
+  <section id="proyectos" class="proyectos">
+    <div class="envoltura">
+      <h2>Proyectos y logros</h2>
+      <p class="intro">Cada puerto es un trabajo del grado. Conecta uno para ver de qué va.</p>
+      <div class="rack">
+        <div class="panel" role="tablist" aria-label="Proyectos" id="puertos"></div>
+        <article class="detalle" id="detalle" role="tabpanel" aria-live="polite"></article>
+      </div>
+    </div>
+  </section>
 
-                <div class="social-icons-large">
-                    <a href="https://www.linkedin.com/in/marcos-javier-soria-bravo-414134396/?originalSubdomain=es"
-                        target="_blank" class="social-btn linkedin" aria-label="LinkedIn">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="currentColor">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                        <span data-i18n="social_linkedin">LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/batbolita" target="_blank" class="social-btn github"
-                        aria-label="GitHub">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="currentColor">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                        <span data-i18n="social_github">GitHub</span>
-                    </a>
-                    <a href="mailto:marcosjsoria@gmail.com" class="social-btn email" aria-label="Correo">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
-                            fill="currentColor">
-                            <path
-                                d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-11.174l4.623 5.462zm5.377 2.738l-5.364-6.338 5.364-4.548 5.364 4.548-5.364 6.338zm5.377-2.738l4.623-5.462v11.174l-4.623-5.712zm-11.005 6.071l4.444-5.49 1.184 1.4 1.184-1.4 4.444 5.49h-11.256z" />
-                        </svg>
-                        <span data-i18n="social_email">Email</span>
-                    </a>
-                </div>
-            </div>
-        </section>
+  <section id="habilidades" class="habilidades">
+    <div class="envoltura">
+      <h2>Habilidades</h2>
+      <ul class="capas" id="capas"></ul>
+    </div>
+  </section>
 
-        <!-- Sección Proyectos: Galería de trabajos realizados -->
-        <section id="proyectos" class="section section-alt">
-            <h2 data-i18n="projects_title">Proyectos y Logros</h2>
-            <p class="section-intro" data-i18n="projects_intro">Algunos de los trabajos realizados durante la
-                realización de mi grado.</p>
+  <section class="subredes">
+    <div class="envoltura">
+      <h2>Subredes en construcción</h2>
+      <p class="intro">Aquí irán los experimentos, juegos y pruebas que vaya montando.</p>
+      <ul class="lista-sub" id="subredes"></ul>
+    </div>
+  </section>
+</main>
 
-            <div class="gallery">
-                <article class="project-card">
-                    <img src="captura de pantalla 2025-12-02 095556.png" alt="Seguridad en servidores">
-                    <h3 data-i18n="project_1_title">Ganador Hackathon INCIBE 2025</h3>
-                    <p data-i18n="project_1_desc">
-                        Creación de una empresa de protección contra ransomware. Proyecto ganador organizado por INCIBE,
-                        enfocado en ciberseguridad y defensa proactiva.
-                    </p>
-                    <div class="project-tags">
-                        <span data-i18n="tag_cybersecurity">Ciberseguridad</span>
-                        <span>INCIBE</span>
-                        <span>Ransomware</span>
-                    </div>
-                </article>
+<footer id="contacto" class="contacto">
+  <div class="envoltura">
+    <h2>¿Hablamos?</h2>
+    <p class="intro">¿Tienes una propuesta o quieres contactar conmigo? Aquí me encuentras.</p>
+    <button class="ssh" id="copiar" type="button"><code>$ echo marcosjsoria@gmail.com | copiar</code><span id="copiado">Copiar email</span></button>
+    <ul class="redes">
+      <li><a href="https://www.linkedin.com/in/marcos-javier-soria-bravo-414134396/" target="_blank" rel="noopener">LinkedIn</a></li>
+      <li><a href="https://github.com/batbolita" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="mailto:marcosjsoria@gmail.com">marcosjsoria@gmail.com</a></li>
+    </ul>
+    <p class="pie">© <span id="anio">2026</span> Marcos Soria · hecho a mano en HTML, CSS y JS</p>
+  </div>
+</footer>
 
-                <article class="project-card">
-                    <img src="https://img-blog.csdnimg.cn/direct/b19317c62ea04039b767aa457f978178.png"
-                        alt="Administración Windows Server">
-                    <h3 data-i18n="project_2_title">Implementación Windows Server</h3>
-                    <p data-i18n="project_2_desc">
-                        Despliegue y configuración integral de servicios en Windows Server: Active Directory,
-                        DNS, DHCP, GPO y gestión de usuarios.
-                    </p>
-                    <div class="project-tags">
-                        <span>Windows Server</span>
-                        <span>SysAdmin</span>
-                        <span>Active Directory</span>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="https://th.bing.com/th/id/R.ebb1defac9233033d53c8080871234c7?rik=%2fpPH5EYRJOiYZg&riu=http%3a%2f%2fcursosvirtualesgratis.com%2fwp-content%2fuploads%2f2022%2f07%2fcurso-de-visual-studio-code-1024x576.png&ehk=MdALoOV%2bC3YRhKkMRA3kDLrhPdoPlArXfr44PR9%2bF8o%3d&risl=&pid=ImgRaw&r=0"
-                        alt="IA en desarrollo web">
-                    <h3 data-i18n="project_3_title">Desarrollo Web con IA</h3>
-                    <p data-i18n="project_3_desc">
-                        Desarrollo web avanzado potenciado por herramientas de Inteligencia Artificial como
-                        Gemini, OpenAI, Perplexity y Claude para optimización y código eficiente.
-                    </p>
-                    <div class="project-tags">
-                        <span data-i18n="tag_generative_ai">IA Generativa</span>
-                        <span data-i18n="tag_web_dev">Desarrollo Web</span>
-                        <span>Prompt Engineering</span>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="https://tse2.mm.bing.net/th/id/OIP.9WV51VAJQntObnqK9BDkWQAAAA?rs=1&pid=ImgDetMain&o=7&rm=3"
-                        alt="Simulación de redes">
-                    <h3 data-i18n="project_4_title">Diseño de Redes Packet Tracer</h3>
-                    <p data-i18n="project_4_desc">
-                        Diseño, organización y configuración de topologías de red complejas utilizando
-                        Cisco Packet Tracer, incluyendo routing y switching.
-                    </p>
-                    <div class="project-tags">
-                        <span>Cisco</span>
-                        <span>Packet Tracer</span>
-                        <span data-i18n="tag_networks">Redes</span>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="logo.png" alt="Proyecto Cooperativa">
-                    <h3 data-i18n="project_5_title">Proyecto ABP: Cooperativa</h3>
-                    <p data-i18n="project_5_desc">
-                        Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor,
-                        base de datos y diseño de red en Packet Tracer con selección de hardware.
-                    </p>
-                    <div class="project-tags">
-                        <span data-i18n="tag_project_management">Gestión de Proyectos</span>
-                        <span data-i18n="tag_global_infra">Infraestructura Global</span>
-                        <span data-i18n="tag_entrepreneurship">Emprendimiento</span>
-                    </div>
-                </article>
-
-                <article class="project-card">
-                    <img src="image.png" alt="Girls4STEM">
-                    <h3 data-i18n="project_6_title">2º Premio Girls4STEM</h3>
-                    <p data-i18n="project_6_desc">
-                        Actividad de concienciación sobre la poca presencia de mujeres en ámbitos STEM. Realización de
-                        un video para concienciar del problema.
-                    </p>
-                    <div class="project-tags">
-                        <span data-i18n="tag_equality">Igualdad</span>
-                        <span>STEM</span>
-                        <span data-i18n="tag_video_editing">Edición de Video</span>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Sección Habilidades: Lista de competencias técnicas -->
-        <section id="habilidades" class="section">
-            <h2 data-i18n="skills_title">Habilidades</h2>
-            <p class="section-intro" data-i18n="skills_intro">Competencias técnicas y áreas de conocimiento.</p>
-
-            <div class="skills-container">
-                <!-- Card 1: Desarrollo Web -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_web_title">Desarrollo Web</h3>
-                    <p data-i18n="skill_web_desc">HTML5, CSS3 y diseño responsive.</p>
-                </div>
-
-                <!-- Card 2: Hardware -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_hardware_title">Hardware</h3>
-                    <p data-i18n="skill_hardware_desc">Montaje, diagnóstico y reparación de equipos.</p>
-                </div>
-
-                <!-- Card 3: Redes -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_networks_title">Redes</h3>
-                    <p data-i18n="skill_networks_desc">Configuración LAN/WLAN y administración básica.</p>
-                </div>
-
-                <!-- Card 4: Sistemas Operativos -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                            <rect x="9" y="9" width="6" height="6"></rect>
-                            <line x1="9" y1="1" x2="9" y2="4"></line>
-                            <line x1="15" y1="1" x2="15" y2="4"></line>
-                            <line x1="9" y1="20" x2="9" y2="23"></line>
-                            <line x1="15" y1="20" x2="15" y2="23"></line>
-                            <line x1="20" y1="9" x2="23" y2="9"></line>
-                            <line x1="20" y1="14" x2="23" y2="14"></line>
-                            <line x1="1" y1="9" x2="4" y2="9"></line>
-                            <line x1="1" y1="14" x2="4" y2="14"></line>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_os_title">Sistemas Operativos</h3>
-                    <p data-i18n="skill_os_desc">Administración de Windows y Linux.</p>
-                </div>
-
-                <!-- Card 5: Soporte Técnico -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <path
-                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_support_title">Soporte IT</h3>
-                    <p data-i18n="skill_support_desc">Resolución de incidencias y atención al usuario.</p>
-                </div>
-
-                <!-- Card 6: Seguridad -->
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
-                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                        </svg>
-                    </div>
-                    <h3 data-i18n="skill_cyber_title">Ciberseguridad</h3>
-                    <p data-i18n="skill_cyber_desc">Buenas prácticas y seguridad básica.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección Contacto: Enlaces a redes y formulario -->
-        <section id="contacto" class="contact-section">
-            <h2 data-i18n="contact_title">Contacto</h2>
-            <p class="section-intro" data-i18n="contact_intro">¿Tienes alguna propuesta o quieres contactar conmigo?
-                Aquí tienes mis redes.</p>
-
-            <div class="contact-grid">
-                <div class="contact-options-grid">
-                    <a href="mailto:marcosjsoria@gmail.com" class="contact-option-card">
-                        <div class="contact-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-11.174l4.623 5.462zm5.377 2.738l-5.364-6.338 5.364-4.548 5.364 4.548-5.364 6.338zm5.377-2.738l4.623-5.462v11.174l-4.623-5.712zm-11.005 6.071l4.444-5.49 1.184 1.4 1.184-1.4 4.444 5.49h-11.256z" />
-                            </svg>
-                        </div>
-                        <div class="contact-text">
-                            <h3 data-i18n="contact_email">Email</h3>
-                            <p>marcosjsoria@gmail.com</p>
-                        </div>
-                    </a>
-
-                    <a href="https://www.linkedin.com/in/marcos-javier-soria-bravo-414134396/?originalSubdomain=es"
-                        target="_blank" class="contact-option-card">
-                        <div class="contact-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                            </svg>
-                        </div>
-                        <div class="contact-text">
-                            <h3 data-i18n="contact_linkedin">LinkedIn</h3>
-                            <p data-i18n="contact_linkedin_action">Conectar en LinkedIn</p>
-                        </div>
-                    </a>
-
-                    <a href="https://github.com/batbolita" target="_blank" class="contact-option-card">
-                        <div class="contact-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                            </svg>
-                        </div>
-                        <div class="contact-text">
-                            <h3 data-i18n="contact_github">GitHub</h3>
-                            <p data-i18n="contact_github_action">Ver repositorio</p>
-                        </div>
-                    </a>
-
-                    <div class="contact-option-card">
-                        <div class="contact-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"
-                                fill="currentColor">
-                                <path
-                                    d="M12 0c-4.198 0-8 3.403-8 7.602 0 4.198 3.469 9.21 8 16.398 4.531-7.188 8-12.2 8-16.398 0-4.199-3.801-7.602-8-7.602zm0 11c-1.657 0-3-1.343-3-3s1.343-3 3-3 3 1.343 3 3-1.343 3-3 3z" />
-                            </svg>
-                        </div>
-                        <div class="contact-text">
-                            <h3 data-i18n="contact_location">Ubicación</h3>
-                            <p data-i18n="contact_location_val">Valencia, España</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="contact-form-card">
-                    <form id="contact-form" class="contact-form" novalidate>
-                        <div class="form-group">
-                            <label for="nombre" data-i18n="form_name">Nombre</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required
-                                data-i18n-placeholder="form_name_placeholder">
-                            <small class="error-msg"></small>
-                        </div>
-                        <div class="form-group">
-                            <label for="email" data-i18n="form_email">Correo electrónico</label>
-                            <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required
-                                data-i18n-placeholder="form_email_placeholder">
-                            <small class="error-msg"></small>
-                        </div>
-                        <div class="form-group">
-                            <label for="mensaje" data-i18n="form_message">Mensaje</label>
-                            <textarea id="mensaje" name="mensaje" placeholder="¿En qué puedo ayudarte?" required
-                                data-i18n-placeholder="form_message_placeholder"></textarea>
-                            <small class="error-msg"></small>
-                        </div>
-                        <button type="submit" class="btn btn-primary" data-i18n="form_submit">Enviar mensaje</button>
-                        <p class="form-success" hidden data-i18n="form_success">¡Mensaje enviado con éxito! Te
-                            responderé pronto.</p>
-                    </form>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <button id="scroll-top" aria-label="Volver arriba">↑</button>
-
-    <!-- Pie de página -->
-    <footer>
-        <p>© 2026 · Portafolio de Marcos Soria</p>
-    </footer>
-
-    <!-- Script principal para la lógica de la web -->
-    <script src="script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/portada.js"></script>
 </body>
-
 </html>
