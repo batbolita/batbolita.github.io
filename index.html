@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Marcos Soria · Sistemas y redes</title>
-<meta name="claude:search" content="Portfolio de un técnico de sistemas y redes. Una red viva en la cabecera responde al ratón y a los clics con un ping. Incluye un proyecto destacado de infraestructura en AWS con su esquema, un panel de parcheo para recorrer la experiencia técnica por áreas, más proyectos, logros y contacto. Estilo editorial blanco y negro con amarillo señal.">
+<meta name="claude:search" content="Portfolio de un técnico de sistemas y redes. El nombre está escrito con los ocho hilos de un cable de red, que recorre toda la página, se abre en cuatro pares (sistemas, redes, cloud y seguridad) y termina conectado en la sección de contacto. Incluye un proyecto destacado en AWS con un esquema interactivo, montajes de laboratorio, experiencia, formación y premios.">
 <meta name="description" content="Marcos Soria, estudiante de 2.º de ASIR en Valencia. Sistemas, redes, cloud y seguridad. Busca prácticas en sistemas o soporte IT.">
-<meta name="theme-color" content="#ffd23f">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#d3dadd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#182026" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://msoria.es/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -19,199 +21,253 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ubuntu-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/portada.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
 <header class="barra">
-  <a class="marca" href="#inicio" aria-label="Inicio">ms<span>.</span>es</a>
+  <a class="marca" href="#inicio">msoria.es</a>
   <nav id="menu" aria-label="Secciones">
     <a href="#experiencia">Experiencia</a>
     <a href="#destacado">Proyectos</a>
     <a href="#laboratorio">Laboratorio</a>
     <a href="#sobre-mi">Sobre mí</a>
-    <a href="#credenciales">Credenciales</a>
+    <a href="#credenciales">Formación</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <div class="barra-acciones">
-    <button class="icono pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones">
-      <svg class="i-pausa" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
-      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
-    </button>
-    <a class="cv-mini" href="cv/marcos-soria-cv.pdf" download>CV</a>
-    <button class="icono hamburguesa" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-    </button>
-  </div>
+  <a class="cv-mini" href="cv/marcos-soria-cv.pdf" download>Descargar CV</a>
+  <button class="hamburguesa" id="abrir-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+  </button>
 </header>
 
-<main>
-  <!-- Cabecera -->
-  <section id="inicio" class="hero">
-    <canvas id="red" aria-hidden="true"></canvas>
-    <div class="hero-texto">
-      <p class="saludo">Técnico en SMR · Estudiante de 2.º de ASIR</p>
-      <h1><span class="linea">Marcos</span><span class="linea">Soria</span></h1>
-      <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad. <strong>Busco prácticas en sistemas o soporte IT.</strong></p>
-      <div class="acciones">
-        <a class="boton" href="cv/marcos-soria-cv.pdf" download>Descargar CV</a>
-        <a class="boton hueco" href="#destacado">Ver proyectos</a>
-        <a class="boton hueco" href="#contacto">Contactar</a>
-      </div>
-    </div>
-    <aside class="terminal" aria-live="polite" aria-label="Registro de la red">
-      <div class="term-cab"><i></i><i></i><i></i><span>marcos@msoria:~</span></div>
-      <pre id="log">$ ping msoria.es
-haz clic en la red para lanzar un ping</pre>
-    </aside>
-  </section>
+<!-- El cable: lo dibuja js/portada.js midiendo la página -->
+<svg id="cable" aria-hidden="true" focusable="false"></svg>
 
-  <!-- Áreas en una línea -->
-  <section class="cifras" aria-label="Áreas de trabajo">
-    <div class="envoltura rejilla-cifras">
-      <div><b>Sistemas</b><span>Linux, Windows Server y Active Directory</span></div>
-      <div><b>Redes</b><span>VLAN, cortafuegos, NAT y VPN</span></div>
-      <div><b>Cloud</b><span>AWS y servicios en Docker</span></div>
-      <div><b>Seguridad</b><span>Copias inmutables, SIEM y control de acceso</span></div>
-    </div>
-  </section>
-
-  <!-- Premio -->
-  <section class="premio" aria-label="Premio">
-    <div class="envoltura premio-in">
-      <span class="copa" aria-hidden="true">1.º</span>
-      <p><b>Ganador del Hackathon de Ciberseguridad de INCIBE (2025).</b> En equipo, con una propuesta de empresa de protección contra ransomware.</p>
-    </div>
-  </section>
-
-  <!-- Experiencia profesional -->
-  <section id="experiencia" class="experiencia">
-    <div class="envoltura">
-      <p class="etiqueta">Experiencia profesional</p>
-      <h2>También fuera del laboratorio</h2>
-      <div class="puestos" id="puestos"></div>
-    </div>
-  </section>
-
-  <!-- Proyecto destacado -->
-  <section id="destacado" class="destacado">
-    <div class="envoltura">
-      <p class="etiqueta">Proyecto destacado · trabajo en equipo</p>
-      <h2>Sorolla Arcade: una plataforma web desplegada en AWS</h2>
-      <div class="dos">
-        <div>
-          <p>Plataforma de retos diarios con formato de calendario de adviento, con registro, doble factor, puntuación auditable y ranking. La desarrollamos y la pusimos en marcha en un equipo pequeño organizado como una empresa, con usuarios reales durante el proyecto. Yo llevé el rol de <strong>SRE y sistemas</strong>.</p>
-          <p>Me encargué de diseñar y desplegar la infraestructura, del estudio de prevención de pérdida de datos y del plan de copias de seguridad, y comprobé que cada servicio se podía restaurar de verdad.</p>
-        </div>
-        <ul class="logros-lista">
-          <li><b>Infraestructura segmentada</b> Varios servidores en AWS unidos por un túnel WireGuard; solo dos expuestos a Internet.</li>
-          <li><b>Copias inmutables</b> Copias nocturnas con Kopia a S3 con Object Lock y una segunda copia cifrada fuera de AWS.</li>
-          <li><b>Restauraciones probadas</b> Gestor de contraseñas, ERP y base de datos restaurados desde las copias, no solo estimados.</li>
-          <li><b>Acceso controlado</b> Sin SSH abierto: la administración entra por Teleport con MFA, roles y grabación de sesiones.</li>
-        </ul>
-      </div>
-
-      <figure class="esquema" aria-label="Esquema de la infraestructura de Sorolla Arcade">
-        <div class="es-fila es-entradas">
-          <div class="es-caja suave"><b>Usuarios</b><span>navegador o móvil · HTTPS</span></div>
-          <div class="es-caja suave"><b>Administración</b><span>con MFA · Teleport</span></div>
-        </div>
-        <div class="es-fila">
-          <div class="es-caja publica"><b>Servidor web</b><span>Nginx Proxy Manager con HTTPS para todas las webs</span><span>Aplicación (PHP) y MariaDB en red interna</span></div>
-          <div class="es-caja publica"><b>Bastión</b><span>Teleport: único acceso de administración</span><span>MFA, roles y grabación de sesiones</span></div>
-        </div>
-        <div class="es-tunel">Túnel WireGuard en malla entre los servidores</div>
-        <div class="es-fila">
-          <div class="es-caja"><b>Gestión</b><span>Odoo, Vaultwarden, Uptime Kuma y portal</span><span>Sin puertos abiertos a Internet</span></div>
-          <div class="es-caja"><b>Copias</b><span>Kopia y rclone: recoge las copias cada noche</span><span>Sin puertos abiertos a Internet</span></div>
-        </div>
-        <div class="es-fila es-destinos">
-          <div class="es-caja suave"><b>Amazon S3</b><span>con Object Lock</span></div>
-          <div class="es-caja suave"><b>Google Drive</b><span>cifrado con rclone crypt</span></div>
-        </div>
-        <figcaption>Servidores Amazon Linux con Docker en AWS. Solo dos dan la cara a Internet.</figcaption>
-      </figure>
-
-      <ul class="chips" aria-label="Tecnologías">
-        <li>AWS EC2</li><li>WireGuard</li><li>Docker Compose</li><li>Nginx Proxy Manager</li><li>Teleport</li><li>Vaultwarden</li><li>Uptime Kuma</li><li>Odoo</li><li>Kopia</li><li>rclone</li><li>S3 Object Lock</li><li>MariaDB</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Laboratorio -->
-  <section id="laboratorio" class="montajes">
-    <div class="envoltura">
-      <p class="etiqueta">Laboratorio</p>
-      <h2>Seis infraestructuras montadas de principio a fin</h2>
-      <p class="intro">Qué hice en cada una y qué se consigue con ella.</p>
-      <div class="rejilla-montajes" id="rejilla-montajes"></div>
-      <p class="nota">Las prácticas de seguridad se han hecho siempre en entornos controlados y de laboratorio.</p>
-    </div>
-  </section>
-
-  <!-- Más proyectos -->
-  <section id="proyectos" class="abp">
-    <div class="envoltura">
-      <h2>Más proyectos</h2>
-      <div class="tarjetas" id="tarjetas"></div>
-    </div>
-  </section>
-
-  <!-- Sobre mí -->
-  <section id="sobre-mi" class="sobre">
-    <div class="envoltura dos">
+<main id="contenido">
+  <section id="inicio" class="hero envoltura">
+    <h1 class="rotulo" id="rotulo"><span>Marcos Soria</span></h1>
+    <div class="hero-pie">
       <div>
-        <p class="etiqueta">Sobre mí</p>
-        <h2>Entre servidores, redes y personas</h2>
-        <p>Soy técnico en Sistemas Microinformáticos y Redes y estudio 2.º de Administración de Sistemas Informáticos en Red en Valencia. Mis prácticas como auxiliar de TI me enseñaron que la parte técnica es solo la mitad: la otra es ayudar a quien tiene menos experiencia y explicarle qué ha pasado.</p>
+        <p class="rol">Despliego servidores, conecto redes y me aseguro de que las copias se puedan restaurar de verdad.</p>
+        <div class="acciones">
+          <a class="boton" href="cv/marcos-soria-cv.pdf" download>Descargar CV</a>
+          <a class="enlace" href="#contacto">Contactar</a>
+        </div>
+      </div>
+      <dl class="datos">
+        <div><dt>Qué busco</dt><dd>Prácticas en sistemas o soporte IT</dd></div>
+        <div><dt>Qué estudio</dt><dd>2.º de ASIR en Valencia, después de SMR</dd></div>
+        <div><dt>Último premio</dt><dd>Ganador del Hackathon de Ciberseguridad de INCIBE 2025, en equipo</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <div class="cruce solo-movil" id="cruce-0"></div>
+
+  <section class="areas envoltura" aria-labelledby="t-areas">
+    <h2 id="t-areas">Un cable de red lleva cuatro pares. Mi trabajo, también.</h2>
+    <div class="pares" id="pares">
+      <div class="par naranja"><h3>Sistemas</h3><p>Linux, Windows Server y Active Directory</p></div>
+      <div class="par azul"><h3>Redes</h3><p>VLAN, cortafuegos, NAT y VPN</p></div>
+      <div class="par verde"><h3>Cloud</h3><p>AWS y servicios en Docker</p></div>
+      <div class="par marron"><h3>Seguridad</h3><p>Copias inmutables, SIEM y control de acceso</p></div>
+    </div>
+  </section>
+
+  <section id="experiencia" class="envoltura bloque">
+    <h2>También fuera del laboratorio</h2>
+    <div class="puesto">
+      <div>
+        <h3>Auxiliar de TI en ATI Valencia</h3>
+        <p class="suave">Prácticas en modalidad híbrida, de abril a junio de 2025</p>
+      </div>
+      <div>
+        <p>Soporte técnico a usuarios, diagnóstico de averías de hardware, instalación de equipos y componentes y reparación de ordenadores.</p>
+        <p>Aprendí a explicar cada incidencia a quien tiene menos experiencia en informática.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="destacado" class="envoltura bloque">
+    <h2>Sorolla Arcade: una plataforma web desplegada en AWS</h2>
+    <div class="dos">
+      <p class="grande">Retos diarios con formato de calendario de adviento, con registro, doble factor, puntuación auditable y ranking. La pusimos en marcha en un equipo pequeño organizado como una empresa, con usuarios reales. Yo llevé el rol de SRE y sistemas.</p>
+      <p>Me encargué de diseñar y desplegar la infraestructura, del estudio de prevención de pérdida de datos y del plan de copias de seguridad, y comprobé que cada servicio se podía restaurar de verdad.</p>
+    </div>
+
+    <figure class="esquema" id="esquema" data-ruta="copia" aria-label="Esquema de la infraestructura de Sorolla Arcade">
+      <div class="rutas" role="group" aria-label="Elige un recorrido">
+        <button type="button" data-ruta="usuario" aria-pressed="false">Entra un usuario</button>
+        <button type="button" data-ruta="admin" aria-pressed="false">Administro un servidor</button>
+        <button type="button" data-ruta="copia" aria-pressed="true">Se hace la copia nocturna</button>
+      </div>
+      <p class="explica" id="explica" aria-live="polite">Cada noche Kopia recoge las copias y las sube a S3 con Object Lock. rclone deja una segunda copia cifrada fuera de AWS.</p>
+      <div class="plano" id="plano">
+        <svg id="hilos" aria-hidden="true" focusable="false"></svg>
+        <div class="tunel"><span>AWS, con un túnel WireGuard entre los servidores</span></div>
+        <div class="nodo" data-n="usuarios"><b>Usuarios</b><span>Navegador o móvil, por HTTPS</span></div>
+        <div class="nodo" data-n="admin"><b>Administración</b><span>Con doble factor</span></div>
+        <div class="nodo" data-n="web"><b>Servidor web</b><span>Nginx Proxy Manager, la aplicación en PHP y MariaDB en red interna</span><em>Expuesto a Internet</em></div>
+        <div class="nodo" data-n="bastion"><b>Bastión</b><span>Teleport con MFA, roles y grabación de sesiones</span><em>Expuesto a Internet</em></div>
+        <div class="nodo" data-n="gestion"><b>Gestión</b><span>Odoo, Vaultwarden, Uptime Kuma y portal</span><em>Sin puertos abiertos</em></div>
+        <div class="nodo" data-n="copias"><b>Copias</b><span>Kopia y rclone</span><em>Sin puertos abiertos</em></div>
+        <div class="nodo" data-n="s3"><b>Amazon S3</b><span>Con Object Lock</span></div>
+        <div class="nodo" data-n="drive"><b>Google Drive</b><span>Cifrado con rclone crypt</span></div>
+      </div>
+    </figure>
+
+    <dl class="logros">
+      <div><dt>Infraestructura segmentada</dt><dd>Varios servidores Amazon Linux con Docker, unidos por un túnel WireGuard. Solo dos expuestos a Internet.</dd></div>
+      <div><dt>Copias inmutables</dt><dd>Copias nocturnas con Kopia a S3 con Object Lock y una segunda copia cifrada fuera de AWS.</dd></div>
+      <div><dt>Restauraciones probadas</dt><dd>Gestor de contraseñas, ERP y base de datos restaurados desde las copias, no solo estimados.</dd></div>
+      <div><dt>Acceso controlado</dt><dd>Sin SSH abierto: la administración entra por Teleport con MFA, roles y grabación de sesiones.</dd></div>
+    </dl>
+  </section>
+
+  <div class="cruce" id="cruce-1"></div>
+
+  <section id="laboratorio" class="envoltura bloque">
+    <h2>Seis infraestructuras montadas de principio a fin</h2>
+    <div class="toma naranja">
+      <h3>Sistemas</h3>
+      <div>
+        <article>
+          <h4>Dominio Active Directory desde cero</h4>
+          <p class="resultado">Las identidades de toda la red se gestionan desde un único sitio.</p>
+          <p>Controlador de dominio con Samba y con Windows Server Core administrado por PowerShell, clientes Windows y Ubuntu unidos, usuarios, GPO, DHCP y DNS.</p>
+        </article>
+      </div>
+    </div>
+    <div class="toma azul">
+      <h3>Redes</h3>
+      <div>
+        <article>
+          <h4>Red de empresa segmentada con pfSense</h4>
+          <p class="resultado">La DMZ no llega a la red interna y Suricata avisa de los intentos de intrusión.</p>
+          <p>Separé la red en LAN y DMZ, publiqué servicios con NAT, filtré la navegación con un proxy transparente y monté acceso remoto con OpenVPN autenticado por RADIUS y con WireGuard.</p>
+        </article>
+      </div>
+    </div>
+    <div class="toma verde">
+      <h3>Cloud</h3>
+      <div>
+        <article>
+          <h4>Aplicaciones web en AWS</h4>
+          <p class="resultado">Todo se sirve por HTTPS con certificados válidos.</p>
+          <p>Instancias Ubuntu Server en AWS con WordPress, Moodle y otros servicios en Docker, publicados detrás de Nginx Proxy Manager con mi propio dominio.</p>
+        </article>
+      </div>
+    </div>
+    <div class="toma marron">
+      <h3>Seguridad</h3>
+      <div>
+        <article>
+          <h4>Copias que resisten un ransomware</h4>
+          <p class="resultado">Ni siquiera un administrador puede borrar las copias antes de tiempo.</p>
+          <p>Copias nocturnas con Kopia hacia almacenamiento con bloqueo de objetos (S3 Object Lock y MinIO) y una segunda copia cifrada fuera con rclone, con restauraciones probadas de verdad.</p>
+        </article>
+        <article>
+          <h4>Vigilancia centralizada con Wazuh</h4>
+          <p class="resultado">Las alertas de red, archivos y malware llegan a una sola consola.</p>
+          <p>Instalé el servidor de Wazuh y agentes en equipos Ubuntu y Windows, con Suricata integrado, control de integridad de ficheros, reglas YARA y consulta a VirusTotal.</p>
+        </article>
+        <article>
+          <h4>Bastión de administración con Teleport</h4>
+          <p class="resultado">Cada acceso a un servidor queda identificado y registrado.</p>
+          <p>Un único punto de entrada a los servidores, con doble factor, roles y grabación de sesiones, y el puerto SSH cerrado a Internet.</p>
+        </article>
+      </div>
+    </div>
+    <p class="suave nota">Las prácticas de seguridad se han hecho siempre en entornos controlados y de laboratorio.</p>
+  </section>
+
+  <section id="proyectos" class="envoltura bloque">
+    <h2>Dos proyectos más, en equipo</h2>
+    <div class="dos">
+      <article>
+        <h3>Infraestructura para un centro educativo</h3>
+        <p>Diseño completo de la infraestructura de un centro: dominio Windows Server con DNS, DHCP y GPO, recursos compartidos, publicación de servicios con balanceo de carga, RAID 10, virtualización con controlador de dominio de respaldo, VLAN, base de datos académica en MySQL y presupuesto de hardware.</p>
+      </article>
+      <article>
+        <h3>Cooperativa</h3>
+        <p>Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red con selección de hardware.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="cruce" id="cruce-2"></div>
+
+  <section id="sobre-mi" class="envoltura bloque">
+    <h2>Entre servidores, redes y personas</h2>
+    <div class="dos">
+      <div>
+        <p class="grande">Mis prácticas como auxiliar de TI me enseñaron que la parte técnica es solo la mitad: la otra es ayudar a quien tiene menos experiencia y explicarle qué ha pasado.</p>
         <p>Me interesa la infraestructura que no se cae: redes bien segmentadas, accesos controlados y copias que de verdad se pueden restaurar. Ahí es donde quiero seguir creciendo.</p>
       </div>
-      <div class="ficha">
+      <div>
         <h3>Lo que busco</h3>
-        <ul>
+        <ul class="busco">
           <li>Prácticas en sistemas, redes o soporte IT</li>
           <li>Un equipo técnico del que aprender</li>
           <li>Presencial en Valencia, híbrido o remoto</li>
           <li>Proyectos donde pueda seguir mejorando</li>
         </ul>
         <h3>Idiomas</h3>
-        <ul class="idiomas">
-          <li><b>Español</b> nativo</li>
-          <li><b>Valenciano</b> alto</li>
-          <li><b>Inglés</b> intermedio</li>
-        </ul>
-        <h3>Herramientas según dónde las he usado</h3>
-        <div id="stack"></div>
+        <p>Español nativo, valenciano alto e inglés intermedio.</p>
       </div>
     </div>
+    <h3 class="sub">Herramientas, según dónde las he usado</h3>
+    <dl class="stack">
+      <div><dt>En un proyecto real en AWS</dt><dd>AWS EC2, Docker Compose, WireGuard, Teleport, Nginx Proxy Manager, Kopia, rclone, S3 Object Lock, MariaDB, Odoo, Vaultwarden, Uptime Kuma</dd></div>
+      <div><dt>En el laboratorio</dt><dd>Windows Server, Active Directory, Samba, PowerShell, Ubuntu Server, Debian, pfSense, OpenVPN, Wazuh, Suricata, Apache, Nginx, MySQL, PostgreSQL, Nextcloud, GLPI, Cisco Packet Tracer</dd></div>
+      <div><dt>En soporte</dt><dd>Atención al usuario, Windows, diagnóstico de hardware, montaje y reparación de equipos</dd></div>
+    </dl>
   </section>
 
-  <!-- Credenciales y reconocimientos -->
-  <section id="credenciales" class="credenciales">
-    <div class="envoltura">
-      <p class="etiqueta">Certificaciones y reconocimientos</p>
-      <h2>Formación y premios</h2>
-      <div class="rejilla-cred" id="rejilla-cred"></div>
+  <section id="credenciales" class="envoltura bloque">
+    <h2>Formación y premios</h2>
+    <div class="dos">
+      <article class="premio">
+        <h3>Ganador del Hackathon de Ciberseguridad de INCIBE</h3>
+        <p>2025, en equipo. La propuesta ganadora fue una empresa de protección contra ransomware.</p>
+      </article>
+      <article class="premio">
+        <h3>Segundo premio del concurso Girls4STEM</h3>
+        <p>2023. Vídeo de concienciación sobre la poca presencia de mujeres en STEM.</p>
+      </article>
     </div>
+    <dl class="stack">
+      <div><dt>Desde 2025</dt><dd>Administración de Sistemas Informáticos en Red (ASIR), Enseñanzas Profesionales Sorolla</dd></div>
+      <div><dt>De 2023 a 2025</dt><dd>Sistemas Microinformáticos y Redes (SMR), Enseñanzas Profesionales Sorolla</dd></div>
+      <div><dt>Certificación</dt><dd>Computer Hardware Basics, Cisco Networking Academy</dd></div>
+    </dl>
   </section>
+
+  <div class="cruce" id="cruce-3"></div>
 </main>
 
-<footer id="contacto" class="contacto">
-  <div class="envoltura">
+<footer id="contacto" class="envoltura">
+  <div class="equipo">
+    <div class="puerto" id="puerto"><i></i><span id="estado">Sin enlace</span></div>
     <h2>¿Hablamos?</h2>
-    <p class="intro">¿Tienes una propuesta o quieres contactar conmigo? Aquí me encuentras.</p>
-    <button class="ssh" id="copiar" type="button"><code>$ echo marcosjsoria@gmail.com | copiar</code><span id="copiado">Copiar email</span></button>
-    <ul class="redes">
+    <p>Si tienes una propuesta de prácticas o quieres preguntarme algo, escríbeme.</p>
+    <div class="correo">
+      <a href="mailto:marcosjsoria@gmail.com">marcosjsoria@gmail.com</a>
+      <button id="copiar" type="button" aria-live="polite">Copiar email</button>
+    </div>
+    <ul>
       <li><a href="https://www.linkedin.com/in/marcos-javier-soria-bravo-414134396/" target="_blank" rel="noopener">LinkedIn</a></li>
       <li><a href="https://github.com/batbolita" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="mailto:marcosjsoria@gmail.com">marcosjsoria@gmail.com</a></li>
+      <li><a href="cv/marcos-soria-cv.pdf" download>Descargar CV</a></li>
     </ul>
-    <p class="pie">© <span id="anio">2026</span> Marcos Soria · hecho a mano en HTML, CSS y JS</p>
   </div>
+  <p class="pie">© <span id="anio">2026</span> Marcos Soria. Hecho a mano en HTML, CSS y JS.</p>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="js/portada.js"></script>
 </body>
 </html>

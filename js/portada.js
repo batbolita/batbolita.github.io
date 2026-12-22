@@ -1,93 +1,16 @@
-/* Portfolio msoria.es: red viva en la cabecera y contenido */
+/* Portfolio msoria.es: el cable que recorre la página, el esquema interactivo y los detalles de la barra */
 {
   const $ = (s) => document.querySelector(s);
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const chips = (l) => `<ul class="chips">${l.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>`;
-
-  /* ---------- Datos ---------- */
-
-  const proyectos = [
-    { tipo: 'Proyecto en equipo', titulo: 'Infraestructura para un centro educativo',
-      texto: 'Diseño completo de la infraestructura de un centro: dominio Windows Server con DNS, DHCP y GPO, recursos compartidos, publicación de servicios con balanceo de carga, RAID 10, virtualización con controlador de dominio de respaldo, VLAN, base de datos académica y presupuesto de hardware.',
-      tags: ['Windows Server', 'Active Directory', 'Packet Tracer', 'MySQL', 'RAID 10'] },
-    { tipo: 'Proyecto en equipo', titulo: 'Cooperativa',
-      texto: 'Creación integral de una cooperativa: desarrollo web, presupuesto, administración de servidor, base de datos y diseño de red con selección de hardware.',
-      tags: ['Infraestructura', 'Redes', 'Desarrollo web', 'Presupuesto'] },
-  ];
-
-  const puestos = [
-    { fecha: 'Abril a junio de 2025', empresa: 'ATI Valencia · Prácticas · Híbrido', puesto: 'Auxiliar de TI',
-      texto: 'Soporte técnico a usuarios, diagnóstico de averías de hardware, instalación de equipos y componentes y reparación de ordenadores. Aprendí a explicar cada incidencia a quien tiene menos experiencia en informática.',
-      tags: ['Soporte técnico', 'Diagnóstico de hardware', 'Instalación de hardware', 'Reparación de equipos'] },
-  ];
-
-  const montajes = [
-    { area: 'Redes y seguridad', color: '#18a058', titulo: 'Red de empresa segmentada con pfSense',
-      texto: 'Separé la red en LAN y DMZ, publiqué servicios con NAT, filtré la navegación con un proxy transparente y monté acceso remoto con OpenVPN autenticado por RADIUS y con WireGuard.',
-      resultado: 'La DMZ no llega a la red interna y Suricata avisa de los intentos de intrusión.',
-      tags: ['pfSense', 'Suricata', 'OpenVPN', 'RADIUS'] },
-    { area: 'Detección', color: '#e8341c', titulo: 'Vigilancia centralizada con Wazuh',
-      texto: 'Instalé el servidor de Wazuh y agentes en equipos Ubuntu y Windows, con Suricata integrado, control de integridad de ficheros, reglas YARA y consulta a VirusTotal.',
-      resultado: 'Las alertas de red, archivos y malware llegan a una sola consola.',
-      tags: ['Wazuh', 'Suricata', 'YARA', 'VirusTotal'] },
-    { area: 'Continuidad', color: '#ff8a00', titulo: 'Copias que resisten un ransomware',
-      texto: 'Copias nocturnas con Kopia hacia almacenamiento con bloqueo de objetos (S3 Object Lock y MinIO) y una segunda copia cifrada fuera, con restauraciones probadas de verdad.',
-      resultado: 'Ni siquiera un administrador puede borrar las copias antes de tiempo.',
-      tags: ['Kopia', 'S3 Object Lock', 'MinIO', 'rclone'] },
-    { area: 'Sistemas', color: '#1f5eff', titulo: 'Dominio Active Directory desde cero',
-      texto: 'Controlador de dominio con Samba y con Windows Server Core administrado por PowerShell, clientes Windows y Ubuntu unidos, usuarios, GPO, DHCP y DNS.',
-      resultado: 'Las identidades de toda la red se gestionan desde un único sitio.',
-      tags: ['Active Directory', 'Samba', 'PowerShell', 'GPO'] },
-    { area: 'Accesos', color: '#7a3cff', titulo: 'Bastión de administración con Teleport',
-      texto: 'Un único punto de entrada a los servidores, con doble factor, roles y grabación de sesiones, y el puerto SSH cerrado a Internet.',
-      resultado: 'Cada acceso a un servidor queda identificado y registrado.',
-      tags: ['Teleport', 'MFA', 'SSH'] },
-    { area: 'Cloud', color: '#9aa0a6', titulo: 'Aplicaciones web en AWS',
-      texto: 'Instancias Ubuntu Server en AWS con WordPress, Moodle y otros servicios en Docker, publicados detrás de Nginx Proxy Manager con mi propio dominio.',
-      resultado: 'Todo se sirve por HTTPS con certificados válidos.',
-      tags: ['AWS EC2', 'Docker', 'Nginx Proxy Manager', 'HTTPS'] },
-  ];
-
-  const credenciales = [
-    { tipo: 'Certificación', org: 'Cisco Networking Academy', titulo: 'Computer Hardware Basics', texto: 'Hardware, mantenimiento preventivo y trabajo seguro con equipos.' },
-    { tipo: 'Ganador · 2025', org: 'INCIBE', titulo: 'Hackathon de Ciberseguridad', texto: 'Propuesta ganadora en equipo: una empresa de protección contra ransomware.' },
-    { tipo: '2.º premio', org: 'Girls4STEM', titulo: 'Concurso Girls4STEM', texto: 'Vídeo de concienciación sobre la poca presencia de mujeres en STEM.' },
-  ];
-
-  const stack = [
-    { donde: 'En un proyecto real en AWS', l: ['AWS EC2', 'Docker Compose', 'WireGuard', 'Teleport', 'Nginx Proxy Manager', 'Kopia', 'rclone', 'S3 Object Lock', 'MariaDB', 'Odoo', 'Vaultwarden', 'Uptime Kuma'] },
-    { donde: 'En el laboratorio', l: ['Windows Server', 'Active Directory', 'Samba', 'PowerShell', 'Ubuntu Server', 'Debian', 'pfSense', 'OpenVPN', 'Wazuh', 'Suricata', 'Apache', 'Nginx', 'MySQL', 'PostgreSQL', 'Nextcloud', 'GLPI', 'Cisco Packet Tracer'] },
-    { donde: 'En soporte', l: ['Atención al usuario', 'Windows', 'Diagnóstico de hardware', 'Montaje y reparación de equipos'] },
-  ];
-
-  /* ---------- Render ---------- */
-  $('#tarjetas').innerHTML = proyectos.map((p) => `
-    <article><p class="tipo">${esc(p.tipo)}</p><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p>${chips(p.tags)}</article>`).join('');
-
-  $('#stack').innerHTML = stack.map((g) => `<p class="donde">${esc(g.donde)}</p>${chips(g.l)}`).join('');
-  $('#puestos').innerHTML = puestos.map((p) => `
-    <article class="puesto"><time>${esc(p.fecha)}</time><div><h3>${esc(p.puesto)}</h3><p class="empresa">${esc(p.empresa)}</p><p>${esc(p.texto)}</p>${chips(p.tags)}</div></article>`).join('');
-  $('#rejilla-montajes').innerHTML = montajes.map((m) => `
-    <article><span class="franja" style="background:${m.color}"></span><p class="tipo">${esc(m.area)}</p><h3>${esc(m.titulo)}</h3><p>${esc(m.texto)}</p><p class="resultado">${esc(m.resultado)}</p>${chips(m.tags)}</article>`).join('');
-  $('#rejilla-cred').innerHTML = credenciales.map((c) => `
-    <article><p class="tipo">${esc(c.tipo)}</p><h3>${esc(c.titulo)}</h3><p class="org">${esc(c.org)}</p><p>${esc(c.texto)}</p></article>`).join('');
-
-  /* ---------- Pausar animaciones ---------- */
-  // Con «reducir movimiento» activado en el sistema, la web arranca en pausa sola.
+  const ancha = matchMedia('(min-width: 960px)');
   const raiz = document.documentElement;
-  const botonPausa = $('#pausa');
-  const ponerPausa = (on, guardar = true) => {
-    raiz.classList.toggle('pausado', on);
-    botonPausa.setAttribute('aria-pressed', on);
-    const txt = on ? 'Reanudar animaciones' : 'Pausar animaciones';
-    botonPausa.setAttribute('aria-label', txt); botonPausa.title = txt;
-    if (guardar) try { localStorage.setItem('ms-pausa', on ? '1' : '0'); } catch {}
+  const NS = 'http://www.w3.org/2000/svg';
+  const nodo = (tipo, attrs = {}, padre) => {
+    const n = document.createElementNS(NS, tipo);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (padre) padre.append(n);
+    return n;
   };
-  botonPausa.addEventListener('click', () => ponerPausa(!raiz.classList.contains('pausado')));
-  let guardada = null;
-  try { guardada = localStorage.getItem('ms-pausa'); } catch {}
-  if (guardada === '1' || (guardada === null && quieto)) ponerPausa(true, false);
 
   /* ---------- Menú en móvil ---------- */
   const botonMenu = $('#abrir-menu');
@@ -103,199 +26,369 @@
   document.addEventListener('click', (e) => { if (!e.target.closest('.barra')) abrirMenu(false); });
 
   /* ---------- Copiar email ---------- */
-  $('#copiar').addEventListener('click', async () => {
-    const aviso = $('#copiado');
-    try { await navigator.clipboard.writeText('marcosjsoria@gmail.com'); aviso.textContent = '¡Copiado!'; }
-    catch { aviso.textContent = 'Cópialo a mano'; }
-    setTimeout(() => (aviso.textContent = 'Copiar email'), 2000);
+  $('#copiar').addEventListener('click', async (e) => {
+    const b = e.currentTarget;
+    try { await navigator.clipboard.writeText('marcosjsoria@gmail.com'); b.textContent = 'Email copiado'; }
+    catch { b.textContent = 'Cópialo a mano'; }
+    setTimeout(() => (b.textContent = 'Copiar email'), 2000);
   });
   $('#anio').textContent = new Date().getFullYear();
 
-  /* ---------- Red viva en el hero ---------- */
-  const lienzo = $('#red');
-  const ctx = lienzo.getContext('2d');
-  const hero = $('.hero');
-  const log = $('#log');
-  const coloresPaquete = ['#1f5eff', '#e8341c', '#18a058', '#7a3cff'];
-  let W = 0, H = 0, dpr = 1, nodos = [], enlaces = [], paquetes = [], ondas = [];
-  const raton = { x: -999, y: -999, activo: false };
-  let tinta = '#111';
-  let seq = 0;
+  /* ---------- Hilos ---------- */
+  // Los ocho hilos en orden T568B. El verde va separado a ambos lados del azul, como en un conector real.
+  const T568B = [['naranja', 1], ['naranja', 0], ['verde', 1], ['azul', 0], ['azul', 1], ['verde', 0], ['marron', 1], ['marron', 0]];
+  const PASO = 5;                                  // separación entre hilos, en unidades del rótulo
+  const desvio = (i) => (3.5 - i) * PASO;          // el hilo 1 queda en el lado positivo
 
-  const ip = () => `10.0.${1 + Math.floor(Math.random() * 9)}.${2 + Math.floor(Math.random() * 250)}`;
+  // Recorrido con esquinas redondeadas, desplazado «off» hacia la derecha del sentido de avance.
+  // Así los ocho hilos giran en paralelo, cada uno con su radio.
+  function pista(pts, radio, off) {
+    const dir = pts.slice(1).map((p, i) => {
+      const dx = p[0] - pts[i][0], dy = p[1] - pts[i][1], l = Math.hypot(dx, dy) || 1;
+      return [dx / l, dy / l];
+    });
+    const f = (n) => n.toFixed(2);
+    let d = `M${f(pts[0][0] - dir[0][1] * off)} ${f(pts[0][1] + dir[0][0] * off)}`;
+    for (let i = 1; i < pts.length - 1; i++) {
+      const a = dir[i - 1], b = dir[i];
+      const giro = Math.sign(a[0] * b[1] - a[1] * b[0]);
+      const px = pts[i][0] - (a[1] + b[1]) * off, py = pts[i][1] + (a[0] + b[0]) * off;
+      const r = Math.max(radio - off * giro, .1);
+      d += `L${f(px - a[0] * r)} ${f(py - a[1] * r)}A${f(r)} ${f(r)} 0 0 ${giro > 0 ? 1 : 0} ${f(px + b[0] * r)} ${f(py + b[1] * r)}`;
+    }
+    const u = pts.at(-1), v = dir.at(-1);
+    return d + `L${f(u[0] - v[1] * off)} ${f(u[1] + v[0] * off)}`;
+  }
+
+  const trazo = (padre, d, color, ancho) => {
+    const p = nodo('path', { d, 'stroke-width': ancho, pathLength: 1 }, padre);
+    p.style.stroke = `var(--${color})`;
+    return p;
+  };
+  // Un hilo: separación del fondo, color y, si es de los blancos, su raya
+  function hilo(padre, d, i, paso) {
+    const [color, blanco] = T568B[i];
+    const l = [trazo(padre, d, 'funda', paso * 1.04), trazo(padre, d, blanco ? 'hilo-blanco' : color, paso * .9)];
+    if (blanco) l.push(trazo(padre, d, color, paso * .32));
+    return l;
+  }
+  const revelar = (trazos, p) => trazos.forEach((t) => {
+    t.style.visibility = p <= 0 ? 'hidden' : '';
+    if (p >= 1) { t.removeAttribute('stroke-dasharray'); t.removeAttribute('stroke-dashoffset'); }
+    else { t.setAttribute('stroke-dasharray', '1 1.1'); t.setAttribute('stroke-dashoffset', 1 - p); }
+  });
+
+  /* ---------- Rótulo ---------- */
+  // Todas las letras de «marcos soria» caben en la altura de la x: H es la altura entre ejes.
+  const H = 112, B = H + 20, T = -20;
+  const LETRAS = {
+    m: { w: 132, t: [[[0, B], [0, 0], [66, 0], [66, B]], [[66, B], [66, 0], [132, 0], [132, B]]] },
+    a: { w: 78, t: [[[78, 0], [0, 0], [0, H], [78, H]], [[78, T], [78, B]]] },
+    r: { w: 46, t: [[[0, B], [0, 0], [54, 0]]] },
+    c: { w: 68, t: [[[72, 0], [0, 0], [0, H], [72, H]]] },
+    o: { w: 78, t: [[[39, 0], [78, 0], [78, H], [0, H], [0, 0], [39, 0]]] },
+    s: { w: 68, r: 27, t: [[[72, 0], [0, 0], [0, H / 2], [68, H / 2], [68, H], [-4, H]]] },
+    i: { w: 0, t: [[[0, B], [0, T]]] },
+    // la última a no termina: su trazo de abajo es el cable que sigue por la página
+    A: { w: 78, t: [[[78, 0], [0, 0], [0, H], [98, H]], [[78, T], [78, H - 20]]] },
+  };
+  const LINEAS = ['marcos', 'soriA'];
+  const AIRE = 13, SALTO = B + 74;
+  const ANCHO = [...LINEAS[0]].reduce((s, l) => s + LETRAS[l].w + 40 + AIRE, -AIRE);
+  const ALTO = SALTO + B + 20;
+
+  const svg = $('#cable');
+  const rotulo = $('#rotulo');
+  let tramos = [], letras = [], avance = 0, meta = 0, cuadro = 0, entrada = false, enchufar = () => {};
+
+  function medidas() {
+    const vw = raiz.clientWidth, vh = innerHeight;
+    const e = ancha.matches
+      ? Math.max(.72, Math.min(1.5, (vw - 136) / (ANCHO + 80), (vh - 420) / ALTO))
+      : Math.min(1, (vw - 40) / ANCHO);
+    // en tabletas el rótulo puede ser grande sin que el cable se coma el margen
+    const esc = ancha.matches ? e : Math.min(e, .8);
+    raiz.style.setProperty('--cinta', `${(40 * esc).toFixed(2)}px`);
+    raiz.style.setProperty('--rotulo-an', `${(ANCHO * esc).toFixed(1)}px`);
+    raiz.style.setProperty('--rotulo-al', `${(ALTO * esc).toFixed(1)}px`);
+    return esc;
+  }
 
   function montar() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    W = hero.clientWidth; H = hero.clientHeight;
-    lienzo.width = W * dpr; lienzo.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    tinta = getComputedStyle(hero).color;
-    const total = Math.round(Math.min(70, Math.max(22, (W * H) / 22000)));
-    nodos = Array.from({ length: total }, () => ({
-      x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - .5) * .15, vy: (Math.random() - .5) * .15,
-      r: Math.random() < .15 ? 6 : 3, ip: ip(), brillo: 0,
-    }));
-    enlaces = [];
-    nodos.forEach((a, i) => {
-      nodos.map((b, j) => ({ j, d: (a.x - b.x) ** 2 + (a.y - b.y) ** 2 }))
-        .filter((o) => o.j !== i).sort((p, q) => p.d - q.d).slice(0, 2)
-        .forEach(({ j }) => { if (!enlaces.some(([p, q]) => (p === j && q === i))) enlaces.push([i, j]); });
-    });
-    paquetes = [];
-  }
+    const esc = medidas();
+    const paso = PASO * esc, cinta = 40 * esc, radio = 38 * esc;
+    const vw = raiz.clientWidth;
+    const y0 = scrollY;
+    const caja = (s) => { const r = $(s).getBoundingClientRect(); return { x: r.left, y: r.top + y0, w: r.width, h: r.height, d: r.right, b: r.bottom + y0 }; };
+    const env = caja('#destacado');
+    const xI = ancha.matches ? env.x + 24 + cinta / 2 : 8 + cinta / 2;
+    const xD = ancha.matches ? env.d - 24 - cinta / 2 : vw - 10 - cinta / 2;
+    const rot = caja('#rotulo');
+    const puerto = caja('#puerto');
 
-  function vecinos(i) {
-    return enlaces.filter(([a, b]) => a === i || b === i).map(([a, b]) => (a === i ? b : a));
-  }
+    svg.replaceChildren();
+    svg.setAttribute('width', vw);
+    svg.setAttribute('height', Math.round(puerto.y + 40));
+    tramos = []; letras = [];
 
-  function nuevoPaquete() {
-    const [a, b] = enlaces[Math.floor(Math.random() * enlaces.length)] || [];
-    if (a === undefined) return;
-    paquetes.push({ de: a, a: b, t: 0, v: .006 + Math.random() * .01, c: coloresPaquete[Math.floor(Math.random() * 4)], saltos: 3 + Math.floor(Math.random() * 4) });
-  }
-
-  function escribir(linea) {
-    const lineas = log.textContent.split('\n').concat(linea).slice(-6);
-    log.textContent = lineas.join('\n');
-  }
-
-  function cercano(x, y) {
-    let mejor = 0, dm = Infinity;
-    nodos.forEach((n, i) => { const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < dm) { dm = d; mejor = i; } });
-    return mejor;
-  }
-
-  function ping(x, y) {
-    const origen = cercano(x, y);
-    ondas.push({ x, y, r: 0 });
-    // Recorrido en anchura: cada salto se ilumina un poco más tarde
-    const dist = new Map([[origen, 0]]);
-    const cola = [origen];
-    while (cola.length) {
-      const i = cola.shift();
-      vecinos(i).forEach((v) => { if (!dist.has(v)) { dist.set(v, dist.get(i) + 1); cola.push(v); } });
-    }
-    dist.forEach((d, i) => setTimeout(() => { nodos[i].brillo = 1; }, d * 90));
-    const lejanos = [...dist.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
-    if (seq === 0) log.textContent = `$ ping ${nodos[origen].ip}`;
-    lejanos.forEach(([i, d], k) => setTimeout(() => {
-      seq++;
-      escribir(`64 bytes de ${nodos[i].ip}: icmp_seq=${seq} ttl=${64 - d} tiempo=${(d * 1.7 + Math.random()).toFixed(1)} ms`);
-    }, 250 + k * 220));
-    for (let k = 0; k < 4; k++) nuevoPaquete();
-  }
-
-  function dibujar() {
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineWidth = 1.2;
-    ctx.strokeStyle = tinta;
-    ctx.globalAlpha = .28;
-    ctx.beginPath();
-    enlaces.forEach(([a, b]) => { ctx.moveTo(nodos[a].x, nodos[a].y); ctx.lineTo(nodos[b].x, nodos[b].y); });
-    ctx.stroke();
-
-    // El ratón se conecta a los nodos cercanos
-    if (raton.activo) {
-      ctx.globalAlpha = .7;
-      ctx.setLineDash([4, 5]);
-      ctx.beginPath();
-      nodos.forEach((n) => { if ((n.x - raton.x) ** 2 + (n.y - raton.y) ** 2 < 160 ** 2) { ctx.moveTo(raton.x, raton.y); ctx.lineTo(n.x, n.y); } });
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    ctx.globalAlpha = 1;
-    nodos.forEach((n) => {
-      ctx.fillStyle = tinta;
-      if (n.r > 4) ctx.fillRect(n.x - n.r, n.y - n.r, n.r * 2, n.r * 2);
-      else { ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 7); ctx.fill(); }
-      if (n.brillo > .02) {
-        ctx.globalAlpha = n.brillo;
-        ctx.strokeStyle = '#e8341c'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(n.x, n.y, n.r + 6 + (1 - n.brillo) * 10, 0, 7); ctx.stroke();
-        ctx.globalAlpha = 1; ctx.strokeStyle = tinta; ctx.lineWidth = 1.2;
+    /* Rótulo */
+    const gRot = nodo('g', { transform: `translate(${(rot.x + 20 * esc).toFixed(2)} ${(rot.y + 20 * esc).toFixed(2)}) scale(${esc.toFixed(4)})` }, svg);
+    let salida = [0, 0], led;
+    LINEAS.forEach((linea, k) => {
+      let x = 0;
+      for (const l of linea) {
+        const def = LETRAS[l], y = k * SALTO;
+        const g = nodo('g', { class: 'letra' }, gRot);
+        const trazosLetra = def.t.map((pts) => {
+          const mov = pts.map(([a, b]) => [a + x, b + y]);
+          return T568B.map((_, i) => hilo(g, pista(mov, def.r || 33, desvio(i)), i, PASO));
+        });
+        letras.push({ g, trazos: trazosLetra });
+        if (l === 'i') led = nodo('rect', { x: x - 20, y: y - 56, width: 40, height: 24, rx: 4, fill: 'var(--tinta)' }, gRot);
+        if (l === 'A') salida = [rot.x + (20 + x + 96) * esc, rot.y + (20 + y + H) * esc];
+        x += def.w + 40 + AIRE;
       }
     });
+    letras.led = led;
 
-    paquetes.forEach((p) => {
-      const a = nodos[p.de], b = nodos[p.a];
-      const x = a.x + (b.x - a.x) * p.t, y = a.y + (b.y - a.y) * p.t;
-      ctx.fillStyle = p.c;
-      ctx.fillRect(x - 4, y - 4, 8, 8);
-    });
+    /* Tramos del cable por la página */
+    const recto = (pts, largo) => {
+      const g = nodo('g', {}, svg);
+      const t = T568B.flatMap((_, i) => hilo(g, pista(pts, radio, desvio(i) * esc), i, paso));
+      const l = pts.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
+      tramos.push({ y0: pts[0][1], y1: pts.at(-1)[1], largo: largo || l, pon: (p) => revelar(t, p) });
+    };
+    const R = Math.ceil(radio * 1.02);
+    let x = xD, y = Math.round(salida[1]) + R;
+    recto([salida, [xD, salida[1]], [xD, y]]);
+    const baja = (hasta) => { if (hasta > y + 1) { recto([[x, y - 1.5], [x, hasta]]); y = hasta; } };
+    const cruza = (id, destino) => {
+      const c = caja(id), yc = Math.round(c.y + c.h / 2);
+      baja(yc - R);
+      recto([[x, y - 1.5], [x, yc], [destino, yc], [destino, yc + R]]);
+      x = destino; y = yc + R;
+    };
 
-    ondas.forEach((o) => {
-      ctx.globalAlpha = Math.max(0, 1 - o.r / 260);
-      ctx.strokeStyle = tinta; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, 7); ctx.stroke();
-    });
-    ctx.globalAlpha = 1;
+    if (ancha.matches) {
+      pares(caja('#pares'));
+      cruza('#cruce-1', xD);
+      cruza('#cruce-2', xI);
+    } else cruza('#cruce-0', xI);
 
-    if (raton.activo) {
-      ctx.fillStyle = '#e8341c';
-      ctx.fillRect(raton.x - 5, raton.y - 5, 10, 10);
-      ctx.font = '12px "JetBrains Mono", monospace';
-      ctx.fillStyle = tinta;
-      ctx.fillText('tú · 10.0.0.1', raton.x + 12, raton.y - 10);
+    // Final: hasta el puerto del equipo de contacto
+    const px = puerto.x + puerto.w / 2;
+    cruza('#cruce-3', px);
+    baja(puerto.y - cinta);
+    enchufar = conector(px, puerto.y, cinta, paso);
+
+    /* El cable se abre en pares, uno por área, y se vuelve a juntar */
+    function pares(c) {
+      const yE = Math.round(c.y + cinta / 2), yS = Math.round(c.b - cinta / 2);
+      const cols = [...document.querySelectorAll('.par')].map((n) => n.getBoundingClientRect().left + cinta * .4);
+      const columna = { naranja: 0, azul: 1, verde: 2, marron: 3 };
+      const amp = paso * 1.5, rp = cinta * .5;
+      const yT = Math.round(yE + cinta / 2 + rp + 4), yF = Math.round(yS - cinta / 2 - rp - 4);
+      baja(yE - R);
+      const g1 = nodo('g', {}, svg), g2 = nodo('g', {}, svg), g3 = nodo('g', {}, svg);
+      const ent = [], sal = [];
+      const f = (n) => n.toFixed(2);
+      T568B.forEach(([color], i) => {
+        const o = desvio(i) * esc;
+        const cx = cols[columna[color]];
+        const primero = T568B.findIndex((h) => h[0] === color) === i;     // el de arriba baja por la izquierda
+        const xw = cx + (primero ? -amp : amp);
+        const r1 = radio - o, r2 = primero ? rp + amp : rp - amp;
+        ent.push(...hilo(g1, `M${f(xD - o)} ${f(y - 1.5)}L${f(xD - o)} ${f(yE - o - r1)}A${f(r1)} ${f(r1)} 0 0 1 ${f(xD - o - r1)} ${f(yE - o)}L${f(xw + r2)} ${f(yE - o)}A${f(r2)} ${f(r2)} 0 0 0 ${f(xw)} ${f(yE - o + r2)}L${f(xw)} ${f(yT)}`, i, paso));
+        const r3 = primero ? rp - amp : rp + amp, r4 = radio + o;
+        sal.push(...hilo(g3, `M${f(xw)} ${f(yF)}L${f(xw)} ${f(yS - o - r3)}A${f(r3)} ${f(r3)} 0 0 1 ${f(xw - r3)} ${f(yS - o)}L${f(xI - o + r4)} ${f(yS - o)}A${f(r4)} ${f(r4)} 0 0 0 ${f(xI - o)} ${f(yS - o + r4)}L${f(xI - o)} ${f(yS + R)}`, i, paso));
+      });
+      // Trenzado: dos ondas opuestas que se turnan por encima
+      const vueltas = 2 * Math.max(1, Math.round((yF - yT) / (paso * 15)));
+      const onda = (cx, s, a, b) => {
+        let d = '';
+        const n = Math.max(6, Math.round((b - a) * 14));
+        for (let k = 0; k <= n; k++) {
+          const u = a + (b - a) * k / n;
+          d += `${k ? 'L' : 'M'}${f(cx + s * amp * Math.cos(u * Math.PI))} ${f(yT - 1 + (yF - yT + 2) * u / vueltas)}`;
+        }
+        return d;
+      };
+      Object.entries(columna).forEach(([color, k]) => {
+        const [a, b] = T568B.map((h, i) => (h[0] === color ? i : -1)).filter((i) => i >= 0);
+        hilo(g2, onda(cols[k], -1, 0, vueltas), a, paso);
+        hilo(g2, onda(cols[k], 1, 0, vueltas), b, paso);
+        for (let v = 0; v < vueltas; v += 2) hilo(g2, onda(cols[k], -1, v + .14, v + .86), a, paso);
+      });
+      const clip = nodo('clipPath', { id: 'corte' }, svg);
+      const rect = nodo('rect', { x: 0, y: yT - 2, width: vw, height: 0 }, clip);
+      g2.setAttribute('clip-path', 'url(#corte)');
+      tramos.push({ y0: y, y1: yT, largo: 1200, pon: (p) => revelar(ent, p) });
+      tramos.push({ y0: yT, y1: yF, largo: yF - yT, pon: (p) => rect.setAttribute('height', (yF - yT + 4) * p) });
+      tramos.push({ y0: yF, y1: yS + R, largo: 1200, pon: (p) => revelar(sal, p) });
+      x = xI; y = yS + R;
     }
+
+    tramos.total = tramos.reduce((s, t) => s + t.largo, 0);
+    if (quieto) { avance = meta = tramos.total; }
+    else if (avance > 0) avance = objetivo();       // al cambiar de tamaño no se vuelve a dibujar desde cero
+    meta = Math.max(avance, entrada ? objetivo() : 0);
+    pintar();
+    arrancar();
   }
 
+  /* Conector RJ45, transparente para que se vean los hilos */
+  function conector(px, py, c, paso) {
+    const w = c * 1.36, h = c * 1.75, x = px - w / 2;
+    const g = nodo('g', {}, svg);
+    const pieza = (a) => { const r = nodo('rect', a, g); return r; };
+    pieza({ x: px - c * .24, y: py - h - c * .2, width: c * .48, height: c * .5, rx: c * .06, fill: 'var(--placa)', stroke: 'var(--tinta)', 'stroke-width': c * .045 });
+    pieza({ x, y: py - h, width: w, height: h + 4, rx: c * .1, fill: 'var(--placa)', stroke: 'var(--tinta)', 'stroke-width': c * .045 });
+    T568B.forEach((_, i) => hilo(g, `M${px - desvio(i) / PASO * paso} ${py - h + c * .2}V${py - c * .46}`, i, paso));
+    T568B.forEach((_, i) => pieza({ x: px - desvio(i) / PASO * paso - paso * .32, y: py - c * .5, width: paso * .64, height: c * .5, fill: '#d9a520' }));
+    pieza({ x: x + c * .1, y: py - h * .56, width: w - c * .2, height: c * .13, fill: 'var(--tinta)', opacity: .22 });
+    g.style.transition = 'transform .28s cubic-bezier(.5, 0, .2, 1.35)';
+    return (on) => {
+      g.style.transform = on ? `translateY(${c * .12}px)` : `translateY(${-c * .22}px)`;
+      document.querySelector('.equipo').classList.toggle('enlazado', on);
+      $('#estado').textContent = on ? 'Enlace activo' : 'Sin enlace';
+    };
+  }
+
+  /* ---------- Avance con el desplazamiento ---------- */
+  function objetivo() {
+    const punta = scrollY + innerHeight * .8;
+    if (scrollY + innerHeight >= raiz.scrollHeight - 8) return tramos.total;
+    let s = 0;
+    for (const t of tramos) {
+      const p = Math.min(1, Math.max(0, (punta - t.y0) / Math.max(1, t.y1 - t.y0)));
+      s += t.largo * p;
+      if (p < 1) break;
+    }
+    return s;
+  }
+  function pintar() {
+    let s = avance;
+    for (const t of tramos) {
+      const p = Math.min(1, Math.max(0, s / t.largo));
+      if (p !== t.p) { t.pon(p); t.p = p; }
+      s -= t.largo;
+    }
+    enchufar(avance >= tramos.total - 1);
+  }
   function paso() {
-    nodos.forEach((n) => {
-      n.x += n.vx; n.y += n.vy;
-      if (n.x < 0 || n.x > W) n.vx *= -1;
-      if (n.y < 0 || n.y > H) n.vy *= -1;
-      n.brillo *= .95;
-    });
-    paquetes.forEach((p) => {
-      p.t += p.v;
-      if (p.t >= 1) {
-        p.saltos--;
-        const opciones = vecinos(p.a).filter((v) => v !== p.de);
-        if (p.saltos > 0 && opciones.length) { p.de = p.a; p.a = opciones[Math.floor(Math.random() * opciones.length)]; p.t = 0; }
-        else p.fin = true;
-      }
-    });
-    paquetes = paquetes.filter((p) => !p.fin);
-    ondas.forEach((o) => (o.r += 6));
-    ondas = ondas.filter((o) => o.r < 260);
-    if (paquetes.length < 12 && Math.random() < .05) nuevoPaquete();
+    cuadro = 0;
+    const falta = meta - avance;
+    if (falta <= 0) return;
+    avance = falta < 2 ? meta : avance + Math.max(2, falta * .085);
+    pintar();
+    arrancar();
   }
-
-  let visible = true;
-  function bucle() {
-    if (visible && !document.documentElement.classList.contains('pausado')) { paso(); dibujar(); }
-    requestAnimationFrame(bucle);
+  function arrancar() { if (!cuadro && meta > avance) cuadro = requestAnimationFrame(paso); }
+  function seguir() {
+    if (!entrada || quieto) return;
+    meta = Math.max(meta, objetivo());               // el cable no se recoge al subir
+    arrancar();
   }
+  addEventListener('scroll', seguir, { passive: true });
 
-  const vigia = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
-  vigia.observe(hero);
-
-  hero.addEventListener('pointermove', (e) => {
-    const r = hero.getBoundingClientRect();
-    raton.x = e.clientX - r.left; raton.y = e.clientY - r.top; raton.activo = e.pointerType === 'mouse';
-    if (raiz.classList.contains('pausado')) dibujar();
+  /* ---------- Entrada: el nombre se cablea letra a letra ---------- */
+  const animarLetra = (l, espera, dura) => l.trazos.flat(2).forEach((t) => {
+    const parte = l.trazos.findIndex((tr) => tr.flat().includes(t));
+    const i = l.trazos[parte].findIndex((h) => h.includes(t));
+    t.setAttribute('stroke-dasharray', '1 1.1');
+    const a = t.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: dura, delay: espera + parte * dura * .35 + i * 22, easing: 'cubic-bezier(.5, 0, .2, 1)', fill: 'backwards' });
+    a.onfinish = () => t.removeAttribute('stroke-dasharray');
   });
-  hero.addEventListener('pointerleave', () => { raton.activo = false; if (raiz.classList.contains('pausado')) dibujar(); });
-  lienzo.addEventListener('click', (e) => {
-    const r = hero.getBoundingClientRect();
-    ping(e.clientX - r.left, e.clientY - r.top);
-    if (raiz.classList.contains('pausado')) { nodos.forEach((n) => (n.brillo = 0)); dibujar(); }
+  function entrar() {
+    const fin = letras.length * 85 + 620;
+    letras.forEach((l, k) => animarLetra(l, k * 85, 560));
+    setTimeout(() => {
+      entrada = true;
+      letras.led.style.transition = 'none';
+      letras.led.animate(
+        [{ fill: 'var(--enlace)' }, { fill: 'var(--tinta)' }], { duration: 170, iterations: 4, easing: 'steps(2, jump-none)' },
+      ).onfinish = () => letras.led.setAttribute('fill', 'var(--enlace)');
+      seguir();
+    }, fin);
+  }
+  // Al pasar el ratón por una letra, sus hilos se vuelven a tender
+  svg.addEventListener('pointerover', (e) => {
+    const g = e.target.closest('.letra');
+    if (!g || quieto || !entrada || g.contains(e.relatedTarget)) return;
+    const l = letras.find((o) => o.g === g);
+    if (l && !l.ocupada) { l.ocupada = true; animarLetra(l, 0, 480); setTimeout(() => (l.ocupada = false), 1000); }
   });
-
-  let espera;
-  const medidor = new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(() => { montar(); dibujar(); }, 120); });
-  medidor.observe(hero);
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { tinta = getComputedStyle(hero).color; });
-  new MutationObserver(() => { tinta = getComputedStyle(hero).color; }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
   montar();
-  dibujar();
-  for (let k = 0; k < 6; k++) nuevoPaquete();
-  bucle();
-  if (window.gsap && !raiz.classList.contains('pausado')) {
-    gsap.from('.hero h1 .linea', { yPercent: 40, duration: .7, stagger: .1, ease: 'power3.out' });
-    gsap.from('.terminal', { y: 20, opacity: 0, duration: .6, delay: .35 });
+  if (quieto || scrollY > innerHeight / 2) { entrada = true; letras.led.setAttribute('fill', 'var(--enlace)'); seguir(); }
+  else entrar();
+
+  // Se vuelve a medir si cambia el ancho o la altura del contenido (fuentes, giro de pantalla…)
+  let espera, previo = '';
+  const huella = () => `${raiz.clientWidth}x${document.body.offsetHeight}`;
+  previo = huella();
+  const remedir = () => {
+    clearTimeout(espera);
+    espera = setTimeout(() => {
+      if (huella() === previo) return;
+      montar();
+      if (entrada) letras.led.setAttribute('fill', 'var(--enlace)');
+      previo = huella();
+    }, 120);
+  };
+  new ResizeObserver(remedir).observe(document.body);
+  addEventListener('resize', remedir);
+
+  /* ---------- Esquema de Sorolla Arcade ---------- */
+  const esquema = $('#esquema');
+  const plano = $('#plano');
+  const planoAncho = matchMedia('(min-width: 1180px)');
+  const hilos = $('#hilos');
+  const RUTAS = {
+    usuario: { texto: 'El navegador llega por HTTPS a Nginx Proxy Manager, que lo pasa a la aplicación. La base de datos se queda en una red interna.', saltos: [['usuarios', 'web']] },
+    admin: { texto: 'No hay SSH abierto. Entro por Teleport con doble factor y desde el bastión llego a cada servidor por el túnel, con la sesión grabada.', saltos: [['admin', 'bastion'], ['bastion', 'web'], ['bastion', 'gestion'], ['bastion', 'copias']] },
+    copia: { texto: 'Cada noche Kopia recoge las copias y las sube a S3 con Object Lock. rclone deja una segunda copia cifrada fuera de AWS.', saltos: [['web', 'copias'], ['gestion', 'copias'], ['copias', 's3'], ['copias', 'drive']] },
+  };
+  function trazarRuta(animar) {
+    const ruta = RUTAS[esquema.dataset.ruta];
+    const base = plano.getBoundingClientRect();
+    const c = (n) => { const r = plano.querySelector(`[data-n=${n}]`).getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
+    const activos = new Set(ruta.saltos.flat());
+    plano.querySelectorAll('.nodo').forEach((n) => n.classList.toggle('activo', activos.has(n.dataset.n)));
+    hilos.replaceChildren();
+    let origen;
+    ruta.saltos.forEach(([de, a]) => {
+      const p = c(de), q = c(a);
+      const horizontal = q.x > p.x + p.w || q.x + q.w < p.x;
+      const vertical = q.y > p.y + p.h - 2 || q.y + q.h < p.y + 2;
+      let d;
+      if (horizontal && (!vertical || planoAncho.matches)) {
+        const s = q.x > p.x ? 1 : -1;
+        const x1 = s > 0 ? p.x + p.w : p.x, x2 = s > 0 ? q.x : q.x + q.w, m = (x1 + x2) / 2;
+        const y1 = p.y + p.h / 2, y2 = q.y + q.h / 2;
+        d = `M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;
+      } else {
+        const s = q.y > p.y ? 1 : -1;
+        const y1 = s > 0 ? p.y + p.h : p.y, y2 = s > 0 ? q.y : q.y + q.h, m = (y1 + y2) / 2;
+        const x1 = p.x + p.w / 2, x2 = q.x + q.w / 2;
+        d = `M${x1} ${y1}C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;
+      }
+      origen ??= de;
+      const t = nodo('path', { d, pathLength: 1, 'stroke-width': 5 }, hilos);
+      t.style.stroke = 'var(--ruta)';
+      if (animar && !quieto) {
+        t.setAttribute('stroke-dasharray', '1 1.1');
+        const segundo = ['bastion', 'copias'].includes(de);
+        t.animate([{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 420, delay: segundo ? 380 : 0, easing: 'ease-in-out', fill: 'backwards' })
+          .onfinish = () => t.removeAttribute('stroke-dasharray');
+      }
+    });
   }
+  esquema.querySelectorAll('.rutas button').forEach((b) => b.addEventListener('click', () => {
+    esquema.dataset.ruta = b.dataset.ruta;
+    esquema.querySelectorAll('.rutas button').forEach((o) => o.setAttribute('aria-pressed', o === b));
+    $('#explica').textContent = RUTAS[b.dataset.ruta].texto;
+    trazarRuta(true);
+  }));
+  new ResizeObserver(() => trazarRuta(false)).observe(plano);
 }
