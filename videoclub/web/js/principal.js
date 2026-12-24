@@ -1,6 +1,7 @@
-import { colocar, elegirFavoritas, existeOrden, filtrar, indexar, textoNota, ultimaVez } from "./almacen.js";
+import { colocar, elegirFavoritas, existeOrden, filtrar, indexar, laUltima, textoNota, ultimaVez } from "./almacen.js";
 import { aspectoDelLomo, dibujarGato, gometDe } from "./dibujos.js";
 import { crear, crearCaratula, crearNota, fechaLarga } from "./piezas.js";
+import { montarCalle } from "./calle.js";
 import { prepararFicha, sacar } from "./ficha.js";
 
 const $ = (id) => document.getElementById(id);
@@ -9,12 +10,13 @@ const estanterias = $("estanterias");
 // ---------- Lo que se recuerda entre visitas ----------
 
 const CAJON = "videoclub";
-const gustos = { orden: "nota", reves: false, lista: false };
+const gustos = { orden: "nota", reves: false, lista: false, lluvia: !matchMedia("(prefers-reduced-motion: reduce)").matches };
 try {
   const guardado = JSON.parse(localStorage.getItem(CAJON)) ?? {};
   if (existeOrden(guardado.orden)) gustos.orden = guardado.orden;
   gustos.reves = guardado.reves === true;
   gustos.lista = guardado.lista === true;
+  if (typeof guardado.lluvia === "boolean") gustos.lluvia = guardado.lluvia;
 } catch { /* sin guardado también se puede curiosear */ }
 
 function recordar() {
@@ -26,6 +28,9 @@ function recordar() {
 let peliculas = [];
 let enOrden = []; // las cintas a la vista, en el orden en que están colocadas
 let botones = new Map(); // id de la peli -> su botón
+const ANCHO_LOMO = 36; // el mismo que --ancho en la hoja de estilos
+let piezas = []; // carteles, cintas y gato, en orden y con los huecos que ocupan
+let huecos = 0; // los que caben en una balda
 let fuera = null; // la cinta que está sacada
 let favoritas = [];
 const botonesVitrina = new Map();
@@ -34,9 +39,22 @@ let enVitrina = false; // si la cinta sacada sale de la vitrina y no de una bald
 // ---------- Estanterías ----------
 
 /** En el lomo caben dos líneas; lo que sobra se corta por una palabra entera. */
-const recortar = (titulo) => (titulo.length <= 32 ? titulo : `${titulo.slice(0, 31).replace(/[\s,;:.]+\S*$/, "")}…`);
+const recortar = (titulo) => (titulo.length <= 30 ? titulo : `${titulo.slice(0, 29).replace(/[\s,;:.]+\S*$/, "")}…`);
 
-const tallaDeCartel = ({ length: n }) => (n > 19 ? "muy-largo" : n > 16 ? "largo" : n > 12 ? "medio" : null);
+/** El cartel de una sección: lo importante en grande y el resto en pequeño. */
+function crearCartel({ rotulo, grande, cintas }, i) {
+  const titulo = crear("h2", { class: /\S{10}/.test(rotulo) ? "partir" : null }); // «Documental» no cabe entero
+  if (grande) {
+    const [antes, despues] = rotulo.split(grande);
+    titulo.append(antes, crear("b", { class: grande.length > 3 ? "medio" : null }, grande), despues);
+  } else titulo.append(rotulo);
+  const n = cintas.length;
+  return crear("li", { class: "cartel", id: `seccion-${i}` },
+    crear("div", {},
+      gustos.orden === "genero" && crear("i", { style: `--gomet:${gometDe(rotulo)}` }),
+      titulo,
+      crear("p", {}, n === 1 ? "1 cinta" : `${n} cintas`)));
+}
 
 function crearLomo(peli) {
   const { fondo, letra, detalle, modelo, alto } = aspectoDelLomo(peli);
@@ -46,23 +64,44 @@ function crearLomo(peli) {
     type: "button", class: "lomo", tabindex: "-1", "data-id": peli.id, "data-modelo": modelo, "data-alto": alto,
     "aria-label": etiqueta, title: peli.titulo,
     style: `--fondo:${fondo};--letra:${letra};--detalle:${detalle};--gomet:${gometDe(peli.generos?.[0])}`,
-  }, crear("span", { class: largo > 15 ? "largo" : largo > 12 ? "medio" : null }, recortar(peli.titulo)));
+  }, crear("span", { class: largo <= 8 ? "corto" : null }, recortar(peli.titulo)));
   botones.set(peli.id, boton);
   return crear("li", {}, boton);
 }
 
 function pintarEstanterias(secciones) {
-  const mueble = crear("ul", { class: "mueble", "aria-label": "Estanterías", "aria-describedby": "ayuda" });
-  secciones.forEach((seccion, i) => {
-    mueble.append(crear("li", { class: "separador", id: `seccion-${i}`, "data-color": i % 3 },
-      crear("h2", { class: tallaDeCartel(seccion.rotulo) }, seccion.rotulo),
-      crear("span", { "aria-label": `${seccion.cintas.length} cintas` }, String(seccion.cintas.length))));
-    mueble.append(...seccion.cintas.map(crearLomo));
-  });
-  mueble.append(crear("li", { class: "gato", "aria-hidden": "true" }, dibujarGato()));
-  estanterias.replaceChildren(crear("div", { class: "armazon" }, mueble));
-  mueble.querySelector(".lomo").tabIndex = 0;
+  piezas = secciones.flatMap((seccion, i) => [
+    { ocupa: 2, el: crearCartel(seccion, i) },
+    ...seccion.cintas.map((p) => ({ ocupa: 1, el: crearLomo(p) })),
+  ]);
+  piezas.push({ ocupa: 3, el: crear("li", { class: "gato", "aria-hidden": "true" }, dibujarGato()) });
+  repartir();
+  estanterias.querySelector(".lomo").tabIndex = 0;
 }
+
+/** Llena las baldas de izquierda a derecha. Que sean elementos sueltos deja al navegador saltarse las que no se ven. */
+function repartir() {
+  huecos = Math.max(3, Math.floor(estanterias.clientWidth / ANCHO_LOMO));
+  const baldas = [];
+  let libres = 0;
+  for (const { ocupa, el } of piezas) {
+    if (ocupa > libres) {
+      baldas.push(crear("ul", { class: "balda", "aria-label": `Balda ${baldas.length + 1}`, "aria-describedby": "ayuda" }));
+      libres = huecos;
+    }
+    baldas.at(-1).append(el);
+    libres -= ocupa;
+  }
+  estanterias.replaceChildren(crear("div", { class: "mueble" }, ...baldas));
+}
+
+new ResizeObserver(() => {
+  if (gustos.lista || !piezas.length || !enOrden.length) return;
+  if (Math.max(3, Math.floor(estanterias.clientWidth / ANCHO_LOMO)) === huecos) return;
+  const conFoco = document.activeElement;
+  repartir();
+  if (botones.get(conFoco?.dataset?.id) === conFoco) conFoco.focus();
+}).observe(estanterias);
 
 // Las estanterías son una sola parada del tabulador; dentro se anda con las flechas.
 estanterias.addEventListener("keydown", (e) => {
@@ -73,8 +112,8 @@ estanterias.addEventListener("keydown", (e) => {
   const destino = {
     ArrowRight: () => todos[i + 1],
     ArrowLeft: () => todos[i - 1],
-    ArrowDown: () => vecinoDeBalda(todos, lomo, 1),
-    ArrowUp: () => vecinoDeBalda(todos, lomo, -1),
+    ArrowDown: () => vecinoDeBalda(lomo, 1),
+    ArrowUp: () => vecinoDeBalda(lomo, -1),
     Home: () => todos[0],
     End: () => todos.at(-1),
   }[e.key];
@@ -89,19 +128,12 @@ estanterias.addEventListener("focusin", (e) => {
 });
 
 /** La cinta más cercana de la balda de arriba o de abajo. */
-function vecinoDeBalda(todos, lomo, paso) {
-  const sitio = lomo.parentElement;
-  let mejor = null;
-  let balda = null;
-  for (let i = todos.indexOf(lomo) + paso; todos[i]; i += paso) {
-    const otro = todos[i].parentElement;
-    if (otro.offsetTop === sitio.offsetTop) continue;
-    balda ??= otro.offsetTop;
-    if (otro.offsetTop !== balda) break;
-    const distancia = Math.abs(otro.offsetLeft - sitio.offsetLeft);
-    if (!mejor || distancia < mejor.distancia) mejor = { boton: todos[i], distancia };
-  }
-  return mejor?.boton;
+function vecinoDeBalda(lomo, paso) {
+  const balda = lomo.closest(".balda");
+  const otra = paso > 0 ? balda.nextElementSibling : balda.previousElementSibling;
+  const x = lomo.getBoundingClientRect().left;
+  const lejos = (el) => Math.abs(el.getBoundingClientRect().left - x);
+  return [...(otra?.querySelectorAll(".lomo") ?? [])].sort((a, b) => lejos(a) - lejos(b))[0];
 }
 
 // ---------- Lista ----------
@@ -159,7 +191,6 @@ function pintar() {
 
 function pintarVitrina() {
   favoritas = elegirFavoritas(peliculas);
-  if (!favoritas.length) return;
   $("favoritas").replaceChildren(...favoritas.map((p) => {
     const boton = crear("button", { type: "button", "aria-label": [p.titulo, p.anio].filter(Boolean).join(", ") }, crearCaratula(p));
     boton.addEventListener("click", () => {
@@ -169,7 +200,19 @@ function pintarVitrina() {
     botonesVitrina.set(p.id, boton);
     return crear("li", {}, boton, crearNota(p.nota));
   }));
-  $("vitrina").hidden = false;
+  const ultima = laUltima(peliculas);
+  if (ultima) {
+    const boton = crear("button", { type: "button" }, crear("span", { class: "pantalla" }, crearCaratula(ultima)), crear("span", { class: "pie-tele" }, "Lo último que he visto"));
+    boton.setAttribute("aria-label", `Lo último que he visto: ${ultima.titulo}`);
+    boton.addEventListener("click", () => {
+      enVitrina = true;
+      sacar(ultima, [ultima]);
+    });
+    if (!botonesVitrina.has(ultima.id)) botonesVitrina.set(ultima.id, boton);
+    $("tele").replaceChildren(boton);
+  }
+  calle.redibujar();
+  if (favoritas.length || ultima) $("vitrina").classList.add("abierto"); // sube la persiana
 }
 
 // ---------- Mandos ----------
@@ -200,12 +243,21 @@ estanterias.addEventListener("click", (e) => {
   sacar(enOrden.find((p) => p.id === boton.dataset.id), enOrden);
 });
 
+function ponerTiempo() {
+  $("tiempo").textContent = gustos.lluvia ? "Parar la lluvia" : "Que llueva";
+  calle.llover(gustos.lluvia);
+}
+$("tiempo").addEventListener("click", () => { gustos.lluvia = !gustos.lluvia; recordar(); ponerTiempo(); });
+
 // El mostrador se queda pegado arriba: al saltar o moverse con el teclado, que no tape las cintas.
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--mostrador", `${$("mostrador").offsetHeight}px`);
 }).observe($("mostrador"));
 
 // ---------- Abrir ----------
+
+const calle = montarCalle();
+ponerTiempo();
 
 async function abrir() {
   const respuesta = await fetch("datos/peliculas.json");

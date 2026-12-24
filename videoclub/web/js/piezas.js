@@ -30,8 +30,11 @@ export function crearCaratula(peli, tamano = "w342") {
   };
   if (!peli.poster) dibujar();
   else {
-    const img = crear("img", { alt: "", width: 342, height: 513, loading: "lazy", decoding: "async" });
-    img.addEventListener("error", dibujar, { once: true });
+    // Si el póster tarda, mientras tanto se ve la carátula dibujada.
+    const tarda = setTimeout(dibujar, 800);
+    const img = crear("img", { alt: "", width: 342, height: 513, decoding: "async" });
+    img.addEventListener("load", () => { clearTimeout(tarda); caja.replaceChildren(img); }, { once: true });
+    img.addEventListener("error", () => { clearTimeout(tarda); dibujar(); }, { once: true });
     img.src = `https://image.tmdb.org/t/p/${tamano}${peli.poster}`;
     caja.append(img);
   }

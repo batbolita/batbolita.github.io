@@ -73,7 +73,7 @@ function rellenarCarton(peli) {
 
   const veces = peli.vistas.length;
   return [
-    crear("h2", { id: "ficha-titulo" }, peli.titulo),
+    crear("h2", { id: "ficha-titulo", class: peli.titulo.length > 18 ? "largo" : null }, peli.titulo),
     peli.otroTitulo && crear("p", { class: "otro-titulo" }, peli.otroTitulo),
     crear("div", { class: "mi-nota" }, crearNota(peli.nota), peli.nota && crear("b", { "aria-hidden": "true" }, textoNota(peli.nota))),
     crear("h3", {}, veces > 1 ? `La he visto ${veces} veces` : "Cuándo la vi"),

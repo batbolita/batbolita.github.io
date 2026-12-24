@@ -61,15 +61,18 @@ TMDB no deja guardar sus datos más de 6 meses. El guion los reutiliza durante 9
 | `guion/muestra.mjs` | Vuelve a poner las cintas de muestra |
 | `web/js/almacen.js` | Ordenar, agrupar y buscar |
 | `web/js/dibujos.js` | Colores de los lomos, carátulas sin póster y el gato |
+| `web/js/calle.js` | La fachada, la noche, la acera mojada y la lluvia |
 | `web/js/ficha.js` | Sacar y devolver una cinta |
 | `web/js/principal.js` | Estanterías, lista, vitrina y mostrador |
 
 Pruebas del guion: `npm test`.
 
+El dibujo va en píxeles de 3 × 3. La letra Jersey 10 solo cae clavada en ellos a 18,667, 37,333 y 56 px (o múltiplos), así que conviene no usar otros tamaños.
+
 ## Falta
 
 - Cifras, «¿Qué nota le puse?» y torneo de favoritas.
-- Novedades, pendientes, dependiente y ambiente (neón, tele y lluvia).
+- El expositor de novedades (la tele ya enseña la última vista), pendientes, dependiente y sonido.
 - Actualización automática con el RSS.
 
 ## Créditos

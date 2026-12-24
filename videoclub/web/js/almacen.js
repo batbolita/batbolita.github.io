@@ -13,17 +13,18 @@ export const normalizar = (texto) =>
 
 /**
  * Cada orden dice en qué sección va una cinta y cómo se colocan dentro.
+ * `grande` es la parte del rótulo que se escribe en grande en el cartel.
  * Una sección sin `valor` (sin nota, sin fecha…) va siempre al final.
  */
 const ORDENES = {
   nota: {
-    seccion: (p) => (p.nota ? { valor: -p.nota, rotulo: p.nota === 1 ? "1 estrella" : `${textoNota(p.nota)} estrellas` } : { rotulo: "Sin nota" }),
+    seccion: (p) => (p.nota ? { valor: -p.nota, rotulo: p.nota === 1 ? "1 estrella" : `${textoNota(p.nota)} estrellas`, grande: textoNota(p.nota) } : { rotulo: "Sin nota" }),
     dentro: masReciente,
   },
   fecha: {
     seccion: (p) => {
       const anio = ultimaVez(p).slice(0, 4);
-      return anio ? { valor: -anio, rotulo: `Vistas en ${anio}` } : { rotulo: "Sin fecha" };
+      return anio ? { valor: -anio, rotulo: `Vistas en ${anio}`, grande: anio } : { rotulo: "Sin fecha" };
     },
     dentro: masReciente,
   },
@@ -31,7 +32,8 @@ const ORDENES = {
     seccion: (p) => {
       if (!p.anio) return { rotulo: "Sin año" };
       const decada = Math.floor(p.anio / 10) * 10;
-      return { valor: -decada, rotulo: decada < 2000 ? `Años ${decada % 100}` : `De ${decada} a ${decada + 9}` };
+      const grande = String(decada < 2000 ? decada % 100 : decada);
+      return { valor: -decada, rotulo: `Años ${grande}`, grande };
     },
     dentro: (a, b) => b.anio - a.anio || porTitulo(a, b),
   },
@@ -61,14 +63,14 @@ const ORDENES = {
 };
 export const existeOrden = (orden) => Object.hasOwn(ORDENES, orden);
 
-/** Devuelve [{ rotulo, cintas }] según el orden elegido. */
+/** Devuelve [{ rotulo, grande, cintas }] según el orden elegido. */
 export function colocar(peliculas, orden, alReves = false) {
   const { preparar, seccion, dentro } = ORDENES[orden];
   const contexto = preparar?.(peliculas);
   const secciones = new Map();
   for (const p of peliculas) {
-    const { valor, rotulo } = seccion(p, contexto);
-    if (!secciones.has(rotulo)) secciones.set(rotulo, { valor, rotulo, cintas: [] });
+    const { valor, rotulo, grande } = seccion(p, contexto);
+    if (!secciones.has(rotulo)) secciones.set(rotulo, { valor, rotulo, grande, cintas: [] });
     secciones.get(rotulo).cintas.push(p);
   }
   const conValor = [...secciones.values()].filter((s) => s.valor !== undefined);
@@ -95,6 +97,9 @@ export function filtrar(peliculas, texto) {
   const palabras = normalizar(texto).split(" ").filter(Boolean);
   return palabras.length ? peliculas.filter((p) => palabras.every((palabra) => p.buscable.includes(palabra))) : peliculas;
 }
+
+/** La última cinta que entró por la puerta. */
+export const laUltima = (peliculas) => peliculas.filter(ultimaVez).sort(masReciente)[0];
 
 /** Las favoritas del perfil; si no hay, las cuatro mejor puntuadas más recientes. */
 export function elegirFavoritas(peliculas) {

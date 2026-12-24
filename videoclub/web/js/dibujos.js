@@ -11,13 +11,12 @@ export function semillaDe(texto) {
 
 // fondo, letra, detalle
 const COLORES_LOMO = [
-  ["#c0303c", "#ffffff", "#f7d84a"], ["#1f4e8c", "#ffffff", "#ff8f3d"], ["#f2c230", "#2b1830", "#c0303c"],
-  ["#2b1830", "#f6f0e4", "#ff5d8f"], ["#f3ead7", "#2b1830", "#1f4e8c"], ["#28704a", "#ffffff", "#f2c230"],
-  ["#ee8344", "#2b1830", "#f3ead7"], ["#6a3d8f", "#ffffff", "#8fe0d0"], ["#16283f", "#a9ece0", "#c0303c"],
-  ["#ee84a2", "#2b1830", "#ffffff"], ["#7fb8d8", "#2b1830", "#ffffff"], ["#c3bcb2", "#2b1830", "#c0303c"],
-  ["#5a2a1e", "#f7d84a", "#ee8344"], ["#0b6e72", "#ffffff", "#f7d84a"],
+  ["#a92c3a", "#fff4dc", "#f2c14e"], ["#22457c", "#fff4dc", "#e9774a"], ["#e3a93a", "#2f1a33", "#a92c3a"],
+  ["#efe3cb", "#2f1a33", "#a92c3a"], ["#efe3cb", "#2f1a33", "#22457c"], ["#2c6b4f", "#fff4dc", "#f2c14e"],
+  ["#d9693f", "#1d1226", "#efe3cb"], ["#54397c", "#fff4dc", "#e58aa0"], ["#1c1830", "#efe3cb", "#d9693f"],
+  ["#1c1830", "#8fd6c4", "#a92c3a"], ["#74a9bf", "#1d1226", "#efe3cb"], ["#176468", "#fff4dc", "#e3a93a"],
 ];
-const MODELOS_DE_LOMO = 6;
+const MODELOS_DE_LOMO = 4;
 
 export function aspectoDelLomo(peli) {
   const s = semillaDe(peli.id + peli.titulo);
