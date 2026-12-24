@@ -13,11 +13,21 @@ import { crearCliente, casar, pedirFicha, recorrer } from "./tmdb.mjs";
 
 const RAIZ = new URL("../", import.meta.url);
 const DIAS_DE_CACHE = 90; // TMDB no deja guardar sus datos más de 6 meses; aquí se renuevan a los 3
-const LIMITE_TMDB = 180;
-const DIA = 24 * 60 * 60 * 1000;
+export const LIMITE_TMDB = 180;
+export const DIA = 24 * 60 * 60 * 1000;
 
 const leerJson = (ruta, siNoEsta) => (existsSync(ruta) ? JSON.parse(readFileSync(ruta, "utf8")) : siNoEsta);
-const soloFecha = (ms) => new Date(ms).toISOString().slice(0, 10);
+export const soloFecha = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+/** Pasa los datos de TMDB a la peli; el título en español manda y el de Letterboxd queda debajo. */
+export function ponerFicha(peli, { tituloEs, ...datos }) {
+  const original = peli.otroTitulo ?? peli.titulo;
+  if (tituloEs && tituloEs !== original) {
+    peli.otroTitulo = original;
+    peli.titulo = tituloEs;
+  }
+  Object.assign(peli, datos);
+}
 
 export async function convertir({
   exportacion,
@@ -76,12 +86,8 @@ export async function convertir({
         };
       }
       masAntiguo = Math.min(masAntiguo ?? Infinity, guardada.pedida);
-      const { tituloEs, ...datos } = guardada.ficha;
-      if (tituloEs && tituloEs !== peli.titulo) {
-        peli.otroTitulo = peli.titulo;
-        peli.titulo = tituloEs;
-      }
-      Object.assign(peli, datos);
+      peli.tmdb = guardada.ref; // para reconocerla cuando llegue por el RSS
+      ponerFicha(peli, guardada.ficha);
     }, alAvanzar);
   }
 

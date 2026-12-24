@@ -101,9 +101,9 @@ export function filtrar(peliculas, texto) {
 /** La última cinta que entró por la puerta. */
 export const laUltima = (peliculas) => peliculas.filter(ultimaVez).sort(masReciente)[0];
 
-/** Las favoritas del perfil; si no hay, las cuatro mejor puntuadas más recientes. */
+/** Las favoritas del perfil; si no hay, las cuatro mejor puntuadas. */
 export function elegirFavoritas(peliculas) {
   const elegidas = peliculas.filter((p) => p.favorita).sort((a, b) => a.favorita - b.favorita);
   if (elegidas.length) return elegidas;
-  return peliculas.filter((p) => p.nota >= 4).sort((a, b) => b.nota - a.nota || masReciente(a, b)).slice(0, 4);
+  return peliculas.filter((p) => p.nota).sort((a, b) => b.nota - a.nota || masReciente(a, b)).slice(0, 4);
 }

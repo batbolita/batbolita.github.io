@@ -191,6 +191,7 @@ function pintar() {
 
 function pintarVitrina() {
   favoritas = elegirFavoritas(peliculas);
+  if (favoritas.length && !favoritas[0].favorita) $("titulo-vitrina").textContent = "Las que más me han gustado";
   $("favoritas").replaceChildren(...favoritas.map((p) => {
     const boton = crear("button", { type: "button", "aria-label": [p.titulo, p.anio].filter(Boolean).join(", ") }, crearCaratula(p));
     boton.addEventListener("click", () => {
@@ -266,7 +267,11 @@ async function abrir() {
   peliculas = datos.peliculas;
   indexar(peliculas);
 
-  $("aviso-muestra").hidden = !datos.muestra;
+  const aviso = datos.muestra
+    ? "Ahora hay cintas de muestra: las pelis existen, pero las notas y las fechas son inventadas."
+    : datos.parcial ? "De momento solo han llegado las últimas que he apuntado. Las demás están en camino." : "";
+  $("aviso").textContent = aviso;
+  $("aviso").hidden = !aviso;
   if (!datos.muestra) $("actualizado").textContent = `Puestas al día el ${fechaLarga(datos.generado)}.`;
   $("credito-tmdb").hidden = !datos.tmdbHasta;
 

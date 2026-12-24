@@ -231,6 +231,7 @@ main { min-height: 480px; outline: none; }
 .mueble {
   --balda: 210px;
   --ancho: 36px;
+  min-height: calc(var(--balda) * 2 + 9px);
   border-top: 9px solid var(--madera);
   box-shadow: 0 calc(var(--p) * -1) 0 var(--tinta);
   background:

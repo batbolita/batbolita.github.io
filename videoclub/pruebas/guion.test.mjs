@@ -5,7 +5,8 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { leerCsv } from "../guion/csv.mjs";
-import { convertir, escribirJson } from "../guion/convertir.mjs";
+import { convertir, escribirJson, ponerFicha } from "../guion/convertir.mjs";
+import { leerRss, anadirEntradas } from "../guion/rss.mjs";
 
 // --- Una exportación de mentira, con las mismas columnas que la de Letterboxd ---
 
@@ -192,3 +193,41 @@ test("si TMDB no acepta la clave, lo dice claro", () =>
     const pedir = async () => new Response("{}", { status: 401 });
     await assert.rejects(convertir({ exportacion, clave: "mala", pedir }), /TMDB_CLAVE/);
   }));
+
+const entradaRss = (titulo, anio, fecha, nota, tmdb, rewatch = "No") => `<item><title>x</title>
+  <link>https://letterboxd.com/alguien/film/${titulo.toLowerCase()}/1/</link>
+  <letterboxd:watchedDate>${fecha}</letterboxd:watchedDate><letterboxd:rewatch>${rewatch}</letterboxd:rewatch>
+  <letterboxd:filmTitle>${titulo}</letterboxd:filmTitle><letterboxd:filmYear>${anio}</letterboxd:filmYear>
+  ${nota ? `<letterboxd:memberRating>${nota}</letterboxd:memberRating>` : ""}<tmdb:movieId>${tmdb}</tmdb:movieId>
+  <description><![CDATA[<p>Una reseña que no debe salir</p>]]></description></item>`;
+
+test("el RSS añade lo nuevo sin repetir y sin arrastrar reseñas ni listas", () => {
+  const xml = "<rss><channel><item><title>Una lista</title><link>x</link></item>" +
+    entradaRss("Jaws", 1975, "2026-05-02", "5.0", 578, "Yes") + entradaRss("Tom &amp; Jerry", 2021, "2026-05-01", "", 9) + "</channel></rss>";
+  const entradas = leerRss(xml);
+  assert.equal(entradas.length, 2);
+  assert.equal(entradas[1].titulo, "Tom & Jerry");
+
+  const peliculas = [{ id: "aaa", titulo: "Tiburón", otroTitulo: "Jaws", anio: 1975, nota: 4.5, vistas: [{ fecha: "2020-12-31", nota: 4 }] }];
+  assert.deepEqual(anadirEntradas(peliculas, entradas), { peliculas: 1, vistas: 2 });
+  assert.equal(peliculas[0].nota, 5);
+  assert.equal(peliculas[0].tmdb, "movie/578");
+  assert.deepEqual(peliculas[0].vistas[1], { fecha: "2026-05-02", nota: 5, repetida: true });
+  assert.equal(peliculas[1].nota, null);
+  assert.ok(!JSON.stringify(peliculas).includes("reseña"));
+  assert.deepEqual(anadirEntradas(peliculas, entradas), { peliculas: 0, vistas: 0 }, "la segunda vez no cambia nada");
+});
+
+test("una vista antigua que llega tarde no pisa la nota de ahora", () => {
+  const peliculas = [{ id: "a", titulo: "Jaws", anio: 1975, nota: 5, vistas: [{ fecha: "2026-05-02" }] }];
+  anadirEntradas(peliculas, leerRss(entradaRss("Jaws", 1975, "2019-01-01", "2.0", 578)));
+  assert.equal(peliculas[0].nota, 5);
+  assert.equal(peliculas[0].vistas.length, 2);
+});
+
+test("poner la ficha dos veces no pierde el título de Letterboxd", () => {
+  const peli = { titulo: "Jaws" };
+  ponerFicha(peli, { tituloEs: "Tiburón" });
+  ponerFicha(peli, { tituloEs: "Tiburón" });
+  assert.deepEqual(peli, { titulo: "Tiburón", otroTitulo: "Jaws" });
+});

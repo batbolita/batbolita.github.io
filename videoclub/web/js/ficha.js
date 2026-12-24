@@ -61,6 +61,9 @@ const nombrePais = (codigo) => {
   try { return antiguos[codigo] ?? PAISES.of(codigo); } catch { return codigo; }
 };
 
+/** Las de la exportación traen un código corto; las del RSS, el nombre de su página. */
+const enlaceDe = ({ id }) => (id.startsWith("film/") ? `https://letterboxd.com/${encodeURI(id)}/` : `https://boxd.it/${encodeURIComponent(id)}`);
+
 function rellenarCarton(peli) {
   const datos = [
     ["Año", peli.anio],
@@ -85,7 +88,7 @@ function rellenarCarton(peli) {
     peli.resena && crear("h3", {}, "Lo que escribí"),
     peli.resena && crear("p", { class: "resena" }, peli.resena),
     datos.length && crear("dl", {}, ...datos.map(([nombre, valor]) => crear("div", {}, crear("dt", {}, nombre), crear("dd", {}, valor)))),
-    !esMuestra && crear("p", {}, crear("a", { href: `https://boxd.it/${encodeURIComponent(peli.id)}` }, "Ver en Letterboxd")),
+    !esMuestra && crear("p", {}, crear("a", { href: enlaceDe(peli) }, "Ver en Letterboxd")),
   ].filter(Boolean);
 }
 

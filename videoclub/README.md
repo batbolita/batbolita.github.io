@@ -12,7 +12,7 @@ Hace falta Node 20.6 o superior.
 npm run ver
 ```
 
-Y se abre en <http://localhost:8080>. De entrada trae **cintas de muestra**: las películas existen, pero las notas y las fechas son inventadas, y la propia web lo avisa.
+Y se abre en <http://localhost:8080>. Ahora trae solo las últimas entradas de mi diario, sacadas del RSS, hasta que se pase la exportación completa. Para probar con más, `node guion/muestra.mjs` pone cintas de muestra con notas y fechas inventadas.
 
 ## Poner mis películas
 
@@ -31,6 +31,14 @@ El guion escribe `web/datos/peliculas.json` y dice el total y la nota media, par
 |---|---|
 | `--con-resenas` | Publica también las reseñas. Sin ella no salen. |
 | `--sin-tmdb` | No consulta TMDB: las cintas van sin póster, dirección, género ni duración. |
+
+### Añadir lo último sin exportar otra vez
+
+```
+node --env-file=.env guion/actualizar.mjs batbolita
+```
+
+Lee el RSS del perfil y añade lo nuevo sin repetir. El RSS solo trae las entradas más recientes y no incluye las pelis marcadas como vistas sin fecha, así que conviene pasar la exportación completa cada pocos meses.
 
 ### Las que no casan
 
@@ -57,8 +65,9 @@ TMDB no deja guardar sus datos más de 6 meses. El guion los reutiliza durante 9
 
 | Archivo | Qué hay |
 |---|---|
-| `guion/convertir.mjs` | El guion. Se apoya en `zip`, `csv`, `letterboxd` y `tmdb` |
-| `guion/muestra.mjs` | Vuelve a poner las cintas de muestra |
+| `guion/convertir.mjs` | El que lo pone todo. Se apoya en `zip`, `csv`, `letterboxd` y `tmdb` |
+| `guion/actualizar.mjs` | Añade lo último del diario con el RSS (`rss.mjs`) |
+| `guion/muestra.mjs` | Pone las cintas de muestra |
 | `web/js/almacen.js` | Ordenar, agrupar y buscar |
 | `web/js/dibujos.js` | Colores de los lomos, carátulas sin póster y el gato |
 | `web/js/calle.js` | La fachada, la noche, la acera mojada y la lluvia |
@@ -73,7 +82,7 @@ El dibujo va en píxeles de 3 × 3. La letra Jersey 10 solo cae clavada en ellos
 
 - Cifras, «¿Qué nota le puse?» y torneo de favoritas.
 - El expositor de novedades (la tele ya enseña la última vista), pendientes, dependiente y sonido.
-- Actualización automática con el RSS.
+- Que el RSS se lea solo cada día (GitHub Action).
 
 ## Créditos
 
