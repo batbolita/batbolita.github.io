@@ -68,7 +68,6 @@ Pruebas del guion: `npm test`.
 
 ## Falta
 
-- El logo de TMDB en el pie, que es obligatorio en cuanto se usen sus datos.
 - Cifras, «¿Qué nota le puse?» y torneo de favoritas.
 - Novedades, pendientes, dependiente y ambiente (neón, tele y lluvia).
 - Actualización automática con el RSS.
@@ -77,4 +76,4 @@ Pruebas del guion: `npm test`.
 
 - Letra: [Jersey](https://github.com/scfried/soft-type-jersey), licencia OFL (`web/fuentes/LICENCIA-OFL.txt`).
 - Dibujos: propios.
-- Datos y pósters de las películas: TMDB. *This product uses the TMDB API but is not endorsed or certified by TMDB.*
+- Datos, pósters y logo (`web/img/tmdb.svg`): TMDB. *This product uses the TMDB API but is not endorsed or certified by TMDB.*
