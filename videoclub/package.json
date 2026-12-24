@@ -1,0 +1,10 @@
+{
+  "name": "videoclub",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "ver": "node guion/servir.mjs",
+    "test": "node --test pruebas/guion.test.mjs"
+  }
+}

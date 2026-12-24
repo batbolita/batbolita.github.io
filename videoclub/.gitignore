@@ -1,0 +1,14 @@
+# La exportación de Letterboxd lleva datos de la cuenta: no se sube nunca.
+*.zip
+*.csv
+letterboxd-*/
+
+# La clave de TMDB
+.env
+.env.*
+!.env.ejemplo
+
+# Lo que genera el guion para trabajar
+guion/.cache-tmdb.json
+guion/sin-casar.json
+node_modules/

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El videoclub</title>
+  <meta name="claude:search" content="Un videoclub en pixel art con todas las películas vistas por una persona, cada una en su cinta VHS. Se ordenan las estanterías, se busca una cinta y al sacarla aparece la carátula y una ficha con la nota y las fechas.">
+  <meta name="description" content="Todas las pelis que he visto, en cinta y en su estantería. Saca una y mira cuándo la vi y qué nota le puse.">
+  <meta name="theme-color" content="#3b1f3a">
+  <link rel="icon" href="img/cinta.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/jersey-10.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <a class="salto" href="#cintas">Ir a las cintas</a>
+
+  <header class="local">
+    <div class="techo" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="pared">
+      <div class="entrada">
+        <h1 class="rotulo">El videoclub</h1>
+        <p class="lema">Todas las pelis que he visto, cada una en su cinta. Saca la que quieras y te digo cuándo la vi y qué nota le puse.</p>
+        <p class="aviso" id="aviso-muestra" hidden>Estas cintas son de muestra. Las pelis existen, pero las notas y las fechas son inventadas.</p>
+      </div>
+      <section class="vitrina" id="vitrina" aria-labelledby="titulo-vitrina" hidden>
+        <h2 id="titulo-vitrina">Mis favoritas</h2>
+        <ol id="favoritas"></ol>
+      </section>
+    </div>
+  </header>
+
+  <form class="mostrador" id="mostrador" role="search">
+    <div class="mando buscador">
+      <label for="buscar">Buscar</label>
+      <input id="buscar" type="search" placeholder="Título, director, año o género" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="mando">
+      <label for="orden">Ordenar por</label>
+      <select id="orden">
+        <option value="nota">Nota</option>
+        <option value="fecha">Fecha en que la vi</option>
+        <option value="anio">Año de estreno</option>
+        <option value="director">Director</option>
+        <option value="genero">Género</option>
+      </select>
+    </div>
+    <button type="button" id="reves" class="boton" aria-pressed="false">Al revés</button>
+    <div class="mando">
+      <label for="ir">Ir a</label>
+      <select id="ir"></select>
+    </div>
+  </form>
+
+  <main id="cintas" tabindex="-1">
+    <div class="cabecera">
+      <p class="cuenta" id="cuenta" role="status">Abriendo el videoclub…</p>
+      <button type="button" class="boton" id="vista" aria-pressed="false">Ver como lista</button>
+    </div>
+    <p class="solo-lectores" id="ayuda">Con las flechas te mueves por las cintas y con Intro sacas una.</p>
+    <div id="estanterias"></div>
+    <noscript><p class="cuenta">El videoclub necesita JavaScript para colocar las cintas.</p></noscript>
+  </main>
+
+  <footer class="suelo">
+    <p>Apunto lo que veo en <a href="https://letterboxd.com/">Letterboxd</a> y de ahí salen las cintas. <span id="actualizado"></span></p>
+    <p id="credito-tmdb" hidden>Los pósters y los datos de las películas vienen de <a href="https://www.themoviedb.org/">TMDB</a>. <span lang="en">This product uses the TMDB API but is not endorsed or certified by TMDB.</span></p>
+    <p>El local, las carátulas dibujadas y el gato son propios. La letra es <a href="fuentes/LICENCIA-OFL.txt">Jersey</a>, con licencia libre OFL.</p>
+  </footer>
+
+  <dialog id="ficha" aria-labelledby="ficha-titulo">
+    <div class="mesa">
+      <div class="escena"><div class="caja" id="caja"></div></div>
+      <article class="carton" id="carton"></article>
+      <div class="botones">
+        <button type="button" id="anterior" class="boton">Anterior</button>
+        <button type="button" id="siguiente" class="boton">Siguiente</button>
+        <button type="button" id="devolver" class="boton principal">Devolver</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/principal.js"></script>
+</body>
+</html>

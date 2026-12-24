@@ -1,0 +1,10 @@
+{
+  "name": "videoclub",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": false,
+  "preview_urls": false,
+  // Solo se publica la carpeta web: ni el guion ni las correcciones.
+  "assets": {
+    "directory": "./web"
+  }
+}

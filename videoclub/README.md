@@ -1,0 +1,80 @@
+# El videoclub
+
+Mis películas de Letterboxd convertidas en un videoclub en pixel art. Cada peli vista es una cinta: la sacas de la estantería y ves cuándo la vi y qué nota le puse.
+
+Web estática, sin dependencias ni paso de compilación. Lo que se publica es la carpeta `web`.
+
+## Verla en local
+
+Hace falta Node 20.6 o superior.
+
+```
+npm run ver
+```
+
+Y se abre en <http://localhost:8080>. De entrada trae **cintas de muestra**: las películas existen, pero las notas y las fechas son inventadas, y la propia web lo avisa.
+
+## Poner mis películas
+
+1. En la web de Letterboxd: **Settings → Data → Export your data**. Se descarga un ZIP.
+2. En themoviedb.org: **Ajustes → API**, y se pide una clave gratuita para uso no comercial.
+3. Se copia `.env.ejemplo` como `.env` y se pega la clave.
+4. Se pasa el guion:
+
+```
+node --env-file=.env guion/convertir.mjs letterboxd-export.zip
+```
+
+El guion escribe `web/datos/peliculas.json` y dice el total y la nota media, para compararlos con el perfil. Opciones:
+
+| Opción | Qué hace |
+|---|---|
+| `--con-resenas` | Publica también las reseñas. Sin ella no salen. |
+| `--sin-tmdb` | No consulta TMDB: las cintas van sin póster, dirección, género ni duración. |
+
+### Las que no casan
+
+Las que no coinciden por título y año salen al final y en `guion/sin-casar.json`, con candidatas. Se arreglan en `correcciones.json` y se vuelve a pasar el guion:
+
+```json
+{
+  "Título en Letterboxd (2015)": { "tmdb": 12345 },
+  "Una miniserie (2019)": { "tmdb": "tv/6789" },
+  "Un corto que no está (2020)": { "tmdb": null },
+  "Otra (2001)": { "titulo": "El título que quiero que salga" }
+}
+```
+
+## Lo que no se sube
+
+El ZIP y sus CSV llevan datos de la cuenta, correo incluido. Están en `.gitignore`, igual que `.env`, la caché de TMDB y la lista de las que no casan. Del perfil, el guion lee solo las favoritas.
+
+## Los datos de TMDB caducan
+
+TMDB no deja guardar sus datos más de 6 meses. El guion los reutiliza durante 90 días y, al terminar, dice la fecha límite para volver a pasarlo.
+
+## Cómo está hecho
+
+| Archivo | Qué hay |
+|---|---|
+| `guion/convertir.mjs` | El guion. Se apoya en `zip`, `csv`, `letterboxd` y `tmdb` |
+| `guion/muestra.mjs` | Vuelve a poner las cintas de muestra |
+| `web/js/almacen.js` | Ordenar, agrupar y buscar |
+| `web/js/dibujos.js` | Colores de los lomos, carátulas sin póster y el gato |
+| `web/js/ficha.js` | Sacar y devolver una cinta |
+| `web/js/principal.js` | Estanterías, lista, vitrina y mostrador |
+
+Pruebas del guion: `npm test`.
+
+## Falta
+
+- El logo de TMDB en el pie, que es obligatorio en cuanto se usen sus datos.
+- Cifras, «¿Qué nota le puse?» y torneo de favoritas.
+- Novedades, pendientes, dependiente y ambiente (neón, tele y lluvia).
+- Actualización automática con el RSS.
+
+## Créditos
+
+- Letra: [Jersey](https://github.com/scfried/soft-type-jersey), licencia OFL (`web/fuentes/LICENCIA-OFL.txt`).
+- Dibujos: propios.
+- Datos y pósters de las películas: TMDB. *This product uses the TMDB API but is not endorsed or certified by TMDB.*
