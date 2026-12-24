@@ -255,8 +255,10 @@ export function dibujarCaratula(peli) {
   lienzo.width = ANCHO;
   lienzo.height = ALTO;
   lienzo.setAttribute("aria-hidden", "true");
-  const [escena, paletas] = PORTADA_DE[peli.generos?.[0]] ?? ["bobina", VIVOS];
   let s = semillaDe(peli.id + peli.titulo);
+  // Si no se sabe el género, le toca una escena cualquiera, pero siempre la misma.
+  const todas = Object.values(PORTADA_DE);
+  const [escena, paletas] = PORTADA_DE[peli.generos?.[0]] ?? (peli.generos ? ["bobina", VIVOS] : todas[(s >>> 4) % todas.length]);
   const paleta = paletas[s % paletas.length];
   const azar = () => (s = (Math.imul(s, 1103515245) + 12345) >>> 0) / 4294967296;
   ESCENAS[escena](crearLapiz(lienzo.getContext("2d")), azar, paleta);

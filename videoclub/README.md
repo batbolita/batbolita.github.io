@@ -12,7 +12,7 @@ Hace falta Node 20.6 o superior.
 npm run ver
 ```
 
-Y se abre en <http://localhost:8080>. Ahora trae solo las últimas entradas de mi diario, sacadas del RSS, hasta que se pase la exportación completa. Para probar con más, `node guion/muestra.mjs` pone cintas de muestra con notas y fechas inventadas.
+Y se abre en <http://localhost:8080>. Ahora trae todas mis películas, pero sin los datos de TMDB: faltan pósters, títulos en español, dirección, género y duración. Hasta que se pase el guion con la clave, la web esconde esos órdenes. Para probar con más, `node guion/muestra.mjs` pone cintas de muestra con notas y fechas inventadas.
 
 ## Poner mis películas
 

@@ -63,7 +63,7 @@ function crearLomo(peli) {
   const boton = crear("button", {
     type: "button", class: "lomo", tabindex: "-1", "data-id": peli.id, "data-modelo": modelo, "data-alto": alto,
     "aria-label": etiqueta, title: peli.titulo,
-    style: `--fondo:${fondo};--letra:${letra};--detalle:${detalle};--gomet:${gometDe(peli.generos?.[0])}`,
+    style: `--fondo:${fondo};--letra:${letra};--detalle:${detalle};--gomet:${peli.generos?.length ? gometDe(peli.generos[0]) : "transparent"}`,
   }, crear("span", { class: largo <= 8 ? "corto" : null }, recortar(peli.titulo)));
   botones.set(peli.id, boton);
   return crear("li", {}, boton);
@@ -179,7 +179,7 @@ function pintar() {
   const cuantas = n === 1 ? "1 cinta" : `${n.toLocaleString("es-ES")} cintas`;
   if (!n) {
     $("cuenta").textContent = texto
-      ? `No tengo nada con «${texto}». Prueba con otro título, un director, un año o un género.`
+      ? `No tengo nada con «${texto}». Prueba con otra cosa: ${$("buscar").placeholder.toLowerCase()}.`
       : "Las estanterías están vacías: falta pasar el guion con la exportación de Letterboxd.";
     estanterias.replaceChildren();
     return;
@@ -274,6 +274,14 @@ async function abrir() {
   $("aviso").hidden = !aviso;
   if (!datos.muestra) $("actualizado").textContent = `Puestas al día el ${fechaLarga(datos.generado)}.`;
   $("credito-tmdb").hidden = !datos.tmdbHasta;
+
+  // Sin los datos de TMDB no hay director ni género por los que ordenar o buscar.
+  const hayFichas = peliculas.some((p) => p.directores?.length || p.generos?.length);
+  if (!hayFichas) {
+    for (const orden of ["director", "genero"]) $("orden").querySelector(`[value="${orden}"]`).remove();
+    if (["director", "genero"].includes(gustos.orden)) gustos.orden = "nota";
+    $("buscar").placeholder = "Título o año";
+  }
 
   prepararFicha({
     muestra: Boolean(datos.muestra),
