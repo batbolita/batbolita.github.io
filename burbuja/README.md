@@ -27,6 +27,8 @@ Pecera, escritorio con ventanas, juego de burbujas e isla. Falta: reproductor, r
 | `js/pecera.js` | Cómo se mueven peces, comida y delfines |
 | `js/mundo.js` | Especies de peces y lista de lo que va apareciendo en la isla |
 | `js/guardado.js` | Lo que se guarda en `localStorage` y las reglas de gotas y crecimiento |
+| `js/juego-explosiones.js` | Las explosiones del juego: qué suelta cada bola y cómo se mueve |
+| `js/juego-pintor.js` | Cómo se pinta el tablero: cristal, luces y ondas (sin WebGL 2, con imágenes) |
 | `js/ventanas.js` | Abrir, mover, apilar y cerrar ventanas |
 | `js/app-*.js` | El contenido de cada ventana |
 | `js/efectos.js`, `gotas.js`, `sonido.js`, `avisos.js` | Lo que indica su nombre |
@@ -47,6 +49,7 @@ python fondo_marino.py renders 1 128
 python isla.py modelos renders 1 64
 python empaquetar.py renders ../img
 python objetos.py modelos ../img --muestras 128
+python juego.py modelos ../img --muestras 28
 node retratos.js http://localhost:8000 ..     # con la web servida y Playwright instalado
 ```
 

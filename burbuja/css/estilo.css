@@ -191,7 +191,19 @@ nav .con-gotas::after { /* hay gotas para regar */
 .juego { flex-direction: row; gap: 13px; }
 .tablero { position: relative; flex: none; --alto-tablero: min(520px, 100dvh - 112px); width: calc(var(--alto-tablero) * .7575); }
 .tablero canvas { display: block; width: 100%; aspect-ratio: 360 / 474.410; border-radius: 13px; touch-action: none; cursor: crosshair; box-shadow: 0 0 0 1px #fff, 0 0 0 2px rgba(3, 80, 140, .4); }
-.fin { position: absolute; inset: 24% 7% auto; padding: 22px 18px; display: grid; justify-items: center; gap: 10px; text-align: center; box-shadow: 0 14px 40px rgba(1, 20, 60, .6); }
+/* Puntos y nivel que saltan sobre el tablero */
+.letreros { position: absolute; inset: 0; overflow: hidden; border-radius: 13px; pointer-events: none; }
+.letreros span {
+  position: absolute; translate: -50% -50%; font-weight: 800; font-size: 27px; line-height: 1; color: #fff; white-space: nowrap;
+  text-shadow: 0 0 2px #043a78, 0 1px 3px #043a78, 0 2px 12px rgba(2, 40, 100, .9);
+  animation: saltar 1s cubic-bezier(.2, .9, .3, 1) forwards;
+}
+.letreros .menudo { font-size: 17px; }
+.letreros .gordo { font-size: 42px; animation-duration: 1.25s; }
+.letreros .nivel { font-size: 52px; letter-spacing: -.02em; animation: anunciar 1.9s ease-out forwards; }
+@keyframes saltar { from { opacity: 0; transform: scale(.3); } 18% { opacity: 1; transform: scale(1.18); } 32% { transform: scale(1); } 65% { opacity: 1; } to { opacity: 0; transform: translateY(-44px); } }
+@keyframes anunciar { from { opacity: 0; transform: scale(1.7); } 16% { opacity: 1; transform: scale(.94); } 24%, 78% { opacity: 1; transform: none; } to { opacity: 0; transform: scale(1.06); } }
+.fin { animation: abrir .32s cubic-bezier(.2, 1.35, .45, 1);  position: absolute; inset: 24% 7% auto; padding: 22px 18px; display: grid; justify-items: center; gap: 10px; text-align: center; box-shadow: 0 14px 40px rgba(1, 20, 60, .6); }
 .puntazo { font-size: 30px; line-height: 1.1; font-weight: 800; }
 .lateral { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .lateral dt { font-size: 14px; line-height: 1.2; text-shadow: 0 0 6px #fff, 0 0 10px #fff; }

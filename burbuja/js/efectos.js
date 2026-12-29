@@ -32,13 +32,6 @@ export function deshacerEnPompas(caja) {
   }
 }
 
-export function pompitas(x, y, n = 6, r = 7) {
-  if (calma.matches) return;
-  for (let i = 0; i < n; i++) {
-    cosas.push({ tipo: 'pompa', r: r * (0.4 + Math.random()), x, y, vx: (Math.random() - 0.5) * 120, vy: -20 - Math.random() * 90, t: 0, dura: 0.4 + Math.random() * 0.4 });
-  }
-}
-
 // Una gota viaja desde (x, y) hasta el contador. alLlegar se llama siempre.
 export function gotaAlContador(x, y, alLlegar) {
   const d = document.getElementById('contador').getBoundingClientRect();
@@ -48,7 +41,7 @@ export function gotaAlContador(x, y, alLlegar) {
 
 export function pintarEfectos(dt) {
   if (!cosas.length && !sucio) return;
-  c.clearRect(0, 0, lienzo.width, lienzo.height);
+  c.clearRect(0, 0, innerWidth + 1, innerHeight + 1); // en píxeles CSS: la escala puede ser menor que 1
   sucio = cosas.length > 0;
   const quedan = [];
   const llegadas = [];
