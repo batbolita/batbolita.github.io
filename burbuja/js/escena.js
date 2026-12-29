@@ -297,7 +297,7 @@ void main() {                  // una burbuja de aire: desvía la luz y en el bo
 // Qué imagen toca según las gotas. Los tres primeros pasos crecen poco a poco.
 const ETAPAS = [['gris', 0], ['hierba', 4], ['prado', 14], ['flores', 24], ['arboles', 50], ['molino', 72], ['bosque', 128], ['paneles', 165], ['molinos', 255]];
 const BUJES = [ // en fracciones de la imagen de la isla
-  { x: 0.35938, y: 0.04265, etapa: 5 }, { x: 0.6568, y: 0.12993, etapa: 8 }, { x: 0.52136, y: 0.27104, etapa: 8 },
+  { x: 0.35938, y: 0.06687, etapa: 5 }, { x: 0.6568, y: 0.14778, etapa: 8 }, { x: 0.52136, y: 0.17148, etapa: 8 },
 ];
 const PALA = 0.0887;
 const GLOBOS = [['rojo', -0.33, 0.300, 0.075, 0], ['azul', 0.30, 0.335, 0.095, 2.1], ['verde', 0.07, 0.385, 0.055, 4.4]];

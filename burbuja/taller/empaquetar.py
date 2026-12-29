@@ -12,7 +12,7 @@ for f in ent.glob('isla-*.png'):
     if im.width < 2000:
         continue
     im.resize((1920, 720), Image.LANCZOS).save(sal / f'{f.stem}.webp', quality=80, method=6, alpha_quality=85)
-    if f.stem in ('isla-bosque', 'isla-prado') and not (f.stem == 'isla-prado' and (ent / 'isla-bosque.png').exists()):
+    if f.stem == 'isla-arboles':   # los islotes del horizonte
         im.resize((640, 240), Image.LANCZOS).save(sal / 'isla-lejos.webp', quality=78, method=6)
 for f in sorted(sal.glob('*.webp')):
     print(f.name, f.stat().st_size // 1024, 'KB')
