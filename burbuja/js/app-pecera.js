@@ -1,9 +1,8 @@
 // Ventana «Pecera»: tus peces, uno a uno, y el bote de comida.
 
 import { registrar, pequena, cerrar } from './ventanas.js';
-import { estado, guardar, alCambiar, tieneHambre, edad, crecido, talla } from './guardado.js';
-import { ESPECIES, dibujarPez } from './dibujos.js';
-import { HITOS } from './isla.js';
+import { estado, guardar, alCambiar, tieneHambre, edad, crecido } from './guardado.js';
+import { ESPECIES, HITOS } from './mundo.js';
 import { echarComida, hayHambre, proximaComida } from './pecera.js';
 import { avisar } from './avisos.js';
 
@@ -58,15 +57,13 @@ function alCambiarMientras(f) {
 function crearFila(lista, p) {
   const li = document.createElement('li');
   li.innerHTML = `
-    <canvas width="176" height="128" aria-hidden="true"></canvas>
+    <img src="peces/${p.especie}-mini.webp" width="96" height="70" alt="">
     <div>
       <input type="text" maxlength="16" autocomplete="off" spellcheck="false">
       <p></p>
       <div class="barrita" role="img"><i></i></div>
     </div>`;
   lista.append(li);
-  const lienzo = li.querySelector('canvas');
-  const c = lienzo.getContext('2d');
   const nombre = li.querySelector('input');
   nombre.id = `nombre-${p.id}`;
   nombre.setAttribute('aria-label', `Nombre del pez ${ESPECIES[p.especie].nombre.toLowerCase()}`);
@@ -83,11 +80,5 @@ function crearFila(lista, p) {
     const pct = Math.round(8 + crecido(p) * 92);
     li.querySelector('i').style.width = `${pct}%`;
     li.querySelector('.barrita').setAttribute('aria-label', `Ha crecido un ${Math.round(crecido(p) * 100)} %`);
-    c.setTransform(1, 0, 0, 1, 0, 0);
-    c.clearRect(0, 0, 176, 128);
-    const e = ESPECIES[p.especie];
-    const L = Math.min(118, 104 * (0.8 + 0.25 * talla(p)));
-    c.translate(e.cola === 'velo' ? 104 : 94, 64);
-    dibujarPez(c, p.especie, e.cola === 'velo' ? L * 0.9 : L, 1.2, 0.8);
   };
 }

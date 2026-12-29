@@ -12,13 +12,14 @@
 </head>
 <body>
   <canvas id="fondo" aria-hidden="true"></canvas>
-  <canvas id="vida" aria-hidden="true"></canvas>
+  <div id="vida" aria-hidden="true"></div>
+  <div id="cartel" aria-hidden="true"><b></b><span></span></div>
 
   <header>
     <h1>Burbuja</h1>
     <div class="capsula">
       <button id="contador" type="button" data-abre="mundo">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#c9f7ff"/><stop offset=".5" stop-color="#2fb4ff"/><stop offset="1" stop-color="#0a5fd6"/></linearGradient></defs><path d="M12 2C13 7 19 10 19 15.5a7 7 0 0 1-14 0C5 10 11 7 12 2z" fill="url(#g)" stroke="#fff" stroke-width="1.4"/><ellipse cx="9" cy="15" rx="1.4" ry="2.6" fill="#fff" opacity=".9" transform="rotate(18 9 15)"/></svg>
+        <img src="img/gota.webp" width="22" height="30" alt="">
         <b>0</b>
       </button>
       <button id="sonido" type="button" aria-label="Silenciar" aria-pressed="false">
@@ -28,9 +29,9 @@
   </header>
 
   <nav aria-label="Escritorio">
-    <button type="button" data-abre="pecera"><canvas width="168" height="168" aria-hidden="true"></canvas><span>Pecera</span></button>
-    <button type="button" data-abre="burbujas"><canvas width="168" height="168" aria-hidden="true"></canvas><span>Burbujas</span></button>
-    <button type="button" data-abre="mundo"><canvas width="168" height="168" aria-hidden="true"></canvas><span>El mundo limpio</span></button>
+    <button type="button" data-abre="pecera"><img src="img/icono-pecera.webp" width="92" height="92" alt=""><span>Pecera</span></button>
+    <button type="button" data-abre="burbujas"><img src="img/icono-burbujas.webp" width="92" height="92" alt=""><span>Burbujas</span></button>
+    <button type="button" data-abre="mundo"><img src="img/icono-mundo.webp" width="92" height="92" alt=""><span>El mundo limpio</span></button>
   </nav>
 
   <main id="ventanas"></main>

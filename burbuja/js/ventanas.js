@@ -47,7 +47,7 @@ export function abrir(id, { enfocar = true, sonido = true } = {}) {
   v.addEventListener('pointerdown', () => alFrente(id, false), true);
   v.addEventListener('focusin', () => alFrente(id, false));
   v.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(id); });
-  pieza.vigia = new ResizeObserver(() => { rocio(v); ajustar(id); });
+  pieza.vigia = new ResizeObserver(() => { v.gotas = null; ajustar(id); });
   pieza.vigia.observe(v);
   alFrente(id, enfocar);
   if (sonido) sonar.abrir();
@@ -141,47 +141,85 @@ function moverConRaton(id, barra) {
   });
 }
 
-export function pintarVentanas(t, dt) {
-  for (const p of abiertas.values()) p.alCuadro?.(t, dt);
+export function pintarVentanas(t, dt, v) {
+  for (const p of abiertas.values()) p.alCuadro?.(t, dt, v);
 }
 
-// ---------- Gotas de rocío en el marco ----------
+// ---------- Gotas de agua en el marco ----------
+// Son lentes: cada una enseña, del revés, el trozo de escena que tiene detrás.
 
-function rocio(v) {
-  const l = v.querySelector('.rocio');
+const M = 16; // ancho del marco: las gotas no pisan el contenido
+const foto = document.createElement('canvas');
+const f = foto.getContext('2d', { alpha: false });
+
+function repartir(v) {
   const w = v.offsetWidth, h = v.offsetHeight, d = Math.min(2, devicePixelRatio || 1);
-  if (l.dataset.t === `${w}x${h}`) return;
-  l.dataset.t = `${w}x${h}`;
+  const l = v.querySelector('.rocio');
   l.width = w * d;
   l.height = h * d;
-  const c = l.getContext('2d');
-  c.scale(d, d);
-  const M = 15; // ancho del marco: las gotas no pisan el contenido
-  const gota = (x, y, r) => {
-    const forma = new Path2D();
-    forma.ellipse(x, y, r, r * 1.08, 0, 0, Math.PI * 2);
-    c.save();
-    c.shadowColor = 'rgba(0,50,100,.5)';
-    c.shadowBlur = r * 0.7;
-    c.shadowOffsetY = r * 0.35 * d;
-    const g = c.createLinearGradient(x, y - r, x, y + r);
-    g.addColorStop(0, 'rgba(70,150,195,.62)');
-    g.addColorStop(0.5, 'rgba(185,232,248,.55)');
-    g.addColorStop(1, 'rgba(255,255,255,.98)');
-    c.fillStyle = g;
-    c.fill(forma);
-    c.restore();
-    c.fillStyle = 'rgba(255,255,255,.96)';
-    c.beginPath();
-    c.ellipse(x - r * 0.32, y - r * 0.4, r * 0.27, r * 0.19, -0.6, 0, Math.PI * 2);
-    c.fill();
-  };
+  l.getContext('2d').setTransform(d, 0, 0, d, 0, 0);
   const azar = (n) => { const s = Math.sin(n * 91.7 + w) * 43758.5; return s - Math.floor(s); };
-  for (let i = 0; i < 26; i++) {
-    const r = 1.4 + 4.6 * azar(i) ** 2;
-    const a = azar(i + 50) ** 1.7;
-    if (i % 2) gota(w - 16 - a * w * 0.5, h - M / 2 + (azar(i + 9) - 0.5) * 3, r);
-    else if (i % 4) gota(w - M / 2 + (azar(i + 9) - 0.5) * 3, h - 16 - a * h * 0.5, r);
-    else gota(M / 2 + (azar(i + 9) - 0.5) * 3, h - 14 - a * h * 0.4, r * 0.8);
+  const gotas = [];
+  for (let i = 0; i < 44; i++) {
+    const r = 1.3 + 6 * azar(i) ** 2.4;
+    const a = azar(i + 50) ** 1.6, b = (azar(i + 9) - 0.5) * (M - r);
+    let x, y;
+    if (i % 5 < 2) { x = w - 14 - a * w * 0.62; y = h - M / 2 + b; }
+    else if (i % 5 < 4) { x = w - M / 2 + b; y = h - 14 - a * h * 0.6; }
+    else { x = M / 2 + b; y = h - 14 - a * h * 0.5; }
+    // Contorno algo irregular, y más pesada por abajo
+    const borde = new Path2D();
+    for (let k = 0; k < 24; k++) {
+      const g = (k / 24) * Math.PI * 2;
+      const q = r * (1 + 0.09 * Math.sin(g * 2 + i) + 0.05 * Math.sin(g * 3 + i * 2) + 0.08 * Math.max(0, Math.sin(g)));
+      borde.lineTo(x + Math.cos(g) * q, y + Math.sin(g) * q);
+    }
+    borde.closePath();
+    if (gotas.every((o) => Math.hypot(o.x - x, o.y - y) > (o.r + r) * 0.95)) gotas.push({ x, y, r, borde });
+  }
+  return gotas;
+}
+
+export function mojarVentanas(escena) {
+  if (!abiertas.size) return;
+  const an = 360, al = Math.round((an * innerHeight) / innerWidth);
+  if (foto.width !== an || foto.height !== al) { foto.width = an; foto.height = al; }
+  f.drawImage(escena, 0, 0, an, al);
+  const e = an / innerWidth;
+  for (const { v } of abiertas.values()) {
+    const caja = v.getBoundingClientRect();
+    v.gotas ||= repartir(v);
+    const c = v.querySelector('.rocio').getContext('2d');
+    c.clearRect(0, 0, caja.width + 2, caja.height + 2);
+    for (const { x, y, r, borde } of v.gotas) {
+      c.save();
+      c.shadowColor = 'rgba(0,25,60,.55)';
+      c.shadowBlur = r * 1.1;
+      c.shadowOffsetY = r * 0.5;
+      c.fillStyle = '#5fa9cf';
+      c.fill(borde);
+      c.restore();
+      c.save();
+      c.clip(borde);
+      const campo = 40 + r * 9; // cuánta escena cabe en la gota
+      const cx = Math.min(innerWidth - campo, Math.max(campo, caja.left + x)), cy = Math.min(innerHeight - campo, Math.max(campo, caja.top + y));
+      c.translate(x, y);
+      c.scale(-1, -1);
+      c.drawImage(foto, (cx - campo) * e, (cy - campo) * e, campo * 2 * e, campo * 2 * e, -r * 1.2, -r * 1.2, r * 2.4, r * 2.4);
+      c.scale(-1, -1);
+      let g = c.createRadialGradient(0, r * 0.25, r * 0.35, 0, 0, r * 1.15);
+      g.addColorStop(0, 'rgba(0,30,60,0)');
+      g.addColorStop(1, 'rgba(0,30,60,.55)');
+      c.fillStyle = g;
+      c.fillRect(-r * 1.3, -r * 1.3, r * 2.6, r * 2.6);
+      g = c.createLinearGradient(0, r * 0.2, 0, r * 1.05);
+      g.addColorStop(0, 'rgba(255,255,255,0)');
+      g.addColorStop(1, 'rgba(255,255,255,.75)');
+      c.fillStyle = g;
+      c.beginPath(); c.ellipse(0, r * 0.55, r * 0.72, r * 0.42, 0, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.95)';
+      c.beginPath(); c.ellipse(-r * 0.3, -r * 0.45, r * 0.24, r * 0.15, -0.5, 0, Math.PI * 2); c.fill();
+      c.restore();
+    }
   }
 }

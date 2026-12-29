@@ -1,7 +1,11 @@
 // Pompas y gotas que pasan por delante de las ventanas. El lienzo solo trabaja
 // mientras haya algo volando.
 
-import { dibujarPompa, dibujarGota } from './dibujos.js';
+const imagen = (nombre) => Object.assign(new Image(), { src: `img/${nombre}.webp` });
+const pompa = imagen('pompa');
+const gota = imagen('gota');
+const dibujarPompa = (c, x, y, r) => { if (pompa.complete && pompa.naturalWidth) c.drawImage(pompa, x - r, y - r, r * 2, r * 2); };
+const dibujarGota = (c, x, y, r) => { if (gota.complete && gota.naturalWidth) c.drawImage(gota, x - r, y - r * 1.4, r * 2, r * 2.75); };
 
 const lienzo = document.getElementById('efectos');
 const c = lienzo.getContext('2d');

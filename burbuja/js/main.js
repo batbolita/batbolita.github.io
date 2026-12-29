@@ -1,32 +1,38 @@
 // Arranque y bucle principal.
 
 import { cargar, estado, guardar, fichar, enPrueba, alCambiar } from './guardado.js';
-import { crearFondo } from './fondo.js';
-import { escena, medirPecera, iniciarPecera, pintarPecera, sincronizar, tocar, vista } from './pecera.js';
+import { crearEscena } from './escena.js';
+import { escena, medirPecera, iniciarPecera, avanzarPecera, sincronizar, tocar } from './pecera.js';
 import { medirEfectos, pintarEfectos, calma } from './efectos.js';
-import { abrir, ajustarTodas, pintarVentanas, pequena } from './ventanas.js';
+import { abrir, ajustarTodas, pintarVentanas, mojarVentanas, pequena } from './ventanas.js';
 import { ganarGotas, poner as ponerGotas } from './gotas.js';
 import { avisar } from './avisos.js';
 import { despertarSonido, sonar } from './sonido.js';
-import { pintarIconos } from './iconos.js';
 import './app-pecera.js';
 import './app-burbujas.js';
 import './app-mundo.js';
 
 cargar();
-const fondo = crearFondo(document.getElementById('fondo'));
+const lienzo = document.getElementById('fondo');
+const motor = crearEscena(lienzo); // null si no hay WebGL 2: queda la foto fija del CSS
+if (!motor) lienzo.hidden = true;
+motor?.listo().then(() => lienzo.classList.add('listo'));
+// Algunos móviles sueltan la gráfica al cambiar de aplicación. Como todo está guardado, basta con recargar.
+lienzo.addEventListener('webglcontextlost', (e) => e.preventDefault());
+lienzo.addEventListener('webglcontextrestored', () => location.reload());
 
 // ---------- Calidad ----------
 // 2: todo. 1: menos resolución y menos desenfoque. 0: cristal sin desenfoque.
-const CALIDADES = [{ escala: 0.4, cada: 3 }, { escala: 0.5, cada: 2 }, { escala: 0.75, cada: 1 }];
+const CALIDADES = [{ dpr: 1, detalle: 0.5, cada: 3 }, { dpr: 2, detalle: 0.85, cada: 2 }, { dpr: 2, detalle: 1.5, cada: 1 }];
 const pedida = /[?&]calidad=([012])/.exec(location.search);
 let calidad = pedida ? Number(pedida[1]) : pequena.matches ? 1 : 2;
 
 function medir() {
   const w = innerWidth, h = innerHeight;
-  const dpr = Math.min(devicePixelRatio || 1, calidad === 2 ? 2 : calidad === 1 ? 1.75 : 1.25);
-  fondo.medir(w, h, CALIDADES[calidad].escala * Math.min(devicePixelRatio || 1, 1.5));
-  medirPecera(w, h, dpr);
+  const q = CALIDADES[calidad];
+  const dpr = Math.min(devicePixelRatio || 1, q.dpr);
+  motor?.medir(w, h, dpr, Math.min(devicePixelRatio || 1, q.detalle));
+  medirPecera(w, h);
   medirEfectos(w, h, dpr);
   document.documentElement.dataset.calidad = calidad;
   ajustarTodas();
@@ -52,11 +58,11 @@ function paso(ahora) {
   vigilarRitmo(ms);
   const dt = Math.min(0.05, ms / 1000);
   reloj += dt;
-  if (cuadro++ % CALIDADES[calidad].cada === 0) {
-    fondo.pintar(40 + reloj * (calma.matches ? 0.2 : 1), escena, Math.max(0, 1 - vista.regadas / 60));
-  }
-  pintarPecera(reloj, dt);
-  pintarVentanas(reloj, dt);
+  const v = avanzarPecera(reloj, dt);
+  motor?.pintar(escena, reloj * (calma.matches ? 0.25 : 1), v, cuadro % CALIDADES[calidad].cada === 0);
+  if (motor && cuadro % 10 === 0) mojarVentanas(lienzo);
+  cuadro += 1;
+  pintarVentanas(reloj, dt, v);
   pintarEfectos(dt);
 }
 
@@ -105,8 +111,6 @@ medir();
 iniciarPecera(ganarGotas);
 ponerGotas();
 ponerSonido();
-document.fonts.ready.then(pintarIconos);
-pintarIconos();
 if (estado.peces.some((p) => p.dias > 0)) pista.classList.add('fuera');
 if (!pequena.matches) abrir('pecera', { enfocar: false, sonido: false });
 requestAnimationFrame((t) => { antes = t; paso(t); });

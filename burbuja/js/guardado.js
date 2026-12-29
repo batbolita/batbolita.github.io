@@ -1,7 +1,7 @@
 // Lo que se recuerda entre visitas. Vive en localStorage; si falla, la web
 // funciona igual, solo que al recargar se empieza de cero.
 
-import { HITOS } from './isla.js';
+import { HITOS } from './mundo.js';
 
 const CLAVE = 'burbuja:v1';
 export const HORAS_SACIADO = 3;

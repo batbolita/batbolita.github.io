@@ -3,7 +3,6 @@
 
 import { registrar } from './ventanas.js';
 import { estado, alCambiar, apuntarPartida } from './guardado.js';
-import { dibujarOrbe, dibujarPompa } from './dibujos.js';
 import { pompitas, calma } from './efectos.js';
 import { ganarGotas } from './gotas.js';
 import { sonar } from './sonido.js';
@@ -18,41 +17,13 @@ const VELOCIDAD = 820;
 const FALLOS = 5; // fallos seguidos antes de que baje una fila
 const PUNTOS_POR_GOTA = 200, TOPE_GOTAS = 15;
 
-// Cada color lleva su dibujo, para no depender solo del color.
-const COLORES = [
-  { nombre: 'azul', c: ['#a6f4ff', '#2ea6ff', '#0a56d6'], dibujo: gotita },
-  { nombre: 'verde', c: ['#e4ff8a', '#6ad82a', '#128a1e'], dibujo: hoja },
-  { nombre: 'naranja', c: ['#ffe98a', '#ff9d1f', '#e0560a'], dibujo: sol },
-  { nombre: 'rosa', c: ['#ffd3ea', '#ff5fa8', '#cc1469'], dibujo: flor },
-  { nombre: 'morada', c: ['#ecd6ff', '#a06bff', '#5a24c4'], dibujo: luna },
-  { nombre: 'blanca', c: ['#ffffff', '#c9dbe8', '#7795ad'], dibujo: rombo },
-];
-
-function gotita(c, r) { c.moveTo(0, -r * 1.15); c.bezierCurveTo(r * 0.2, -r * 0.6, r * 0.75, -r * 0.1, r * 0.75, r * 0.3); c.arc(0, r * 0.3, r * 0.75, 0, Math.PI); c.bezierCurveTo(-r * 0.75, -r * 0.1, -r * 0.2, -r * 0.6, 0, -r * 1.15); }
-function hoja(c, r) { c.moveTo(-r * 0.85, r * 0.85); c.quadraticCurveTo(-r * 1.1, -r * 0.9, r * 0.95, -r * 0.95); c.quadraticCurveTo(r * 1.05, r * 1.05, -r * 0.85, r * 0.85); }
-function sol(c, r) { for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, k = i % 2 ? r * 0.62 : r * 1.1; c.lineTo(Math.cos(a) * k, Math.sin(a) * k); } c.closePath(); }
-function flor(c, r) { for (let i = 0; i < 5; i++) { const a = (i * Math.PI * 2) / 5 - Math.PI / 2; c.moveTo(Math.cos(a) * r * 0.55 + r * 0.45, Math.sin(a) * r * 0.55); c.arc(Math.cos(a) * r * 0.55, Math.sin(a) * r * 0.55, r * 0.45, 0, Math.PI * 2); } }
-function luna(c, r) { c.arc(0, 0, r, 0.6, Math.PI * 1.75); c.quadraticCurveTo(-r * 0.35, r * 0.05, Math.cos(0.6) * r, Math.sin(0.6) * r); }
-function rombo(c, r) { c.moveTo(0, -r * 1.1); c.lineTo(r * 0.85, 0); c.lineTo(0, r * 1.1); c.lineTo(-r * 0.85, 0); c.closePath(); }
-
-const sellos = COLORES.map(({ c: [claro, medio, oscuro], dibujo }) => {
-  const l = document.createElement('canvas');
-  l.width = l.height = 96;
-  const c = l.getContext('2d');
-  c.translate(48, 48);
-  dibujarOrbe(c, 45, claro, medio, oscuro, (k, r) => {
-    k.save();
-    k.translate(0, r * 0.24);
-    k.fillStyle = 'rgba(255,255,255,.94)';
-    k.shadowColor = oscuro;
-    k.shadowBlur = 5;
-    k.beginPath();
-    dibujo(k, r * 0.38);
-    k.fill();
-    k.restore();
-  });
-  return l;
-});
+// Cada color lleva su dibujo, para no depender solo del color:
+// gota, hoja, sol, flor, luna y rombo.
+const imagen = (nombre) => Object.assign(new Image(), { src: `img/${nombre}.webp` });
+const COLORES = ['azul', 'verde', 'naranja', 'rosa', 'morada', 'blanca'].map((n) => imagen(`bola-${n}`));
+const POMPA = imagen('pompa');
+const AGUA = imagen('fondo-juego');
+const pintar = (c, im, x, y, r) => { if (im.complete && im.naturalWidth) c.drawImage(im, x - r, y - r, r * 2, r * 2); };
 
 // La partida sigue viva aunque se cierre la ventana.
 let partida = null;
@@ -323,7 +294,7 @@ registrar('burbujas', {
 
     // ----- Dibujo -----
 
-    const bola = (color, x, y, r = R) => c.drawImage(sellos[color], x - r, y - r, r * 2, r * 2);
+    const bola = (color, x, y, r = R) => pintar(c, COLORES[color], x, y, r * 1.02);
 
     function guia() {
       let x = BOCA.x, y = BOCA.y, vx = Math.sin(partida.angulo) * 5;
@@ -354,8 +325,8 @@ registrar('burbujas', {
         if (p.tiro) avanzarTiro(dt);
 
         c.setTransform(1, 0, 0, 1, 0, 0);
-        fondo ??= pintarFondo(lienzo.width, lienzo.height);
-        c.drawImage(fondo, 0, 0);
+        if (AGUA.complete) fondo ??= pintarFondo(lienzo.width, lienzo.height);
+        if (fondo) c.drawImage(fondo, 0, 0);
         c.setTransform(escala, 0, 0, escala, 0, 0);
 
         c.fillStyle = '#fff';
@@ -378,7 +349,7 @@ registrar('burbujas', {
         if (p.tiro) bola(p.tiro.color, p.tiro.x, p.tiro.y);
 
         // Lanzador: la pompa lista, la siguiente y los fallos que quedan.
-        dibujarPompa(c, BOCA.x, BOCA.y, R * 1.42);
+        pintar(c, POMPA, BOCA.x, BOCA.y, R * 1.45);
         if (!p.acabada) bola(p.actual, BOCA.x, BOCA.y);
         bola(p.otra, BOCA.x - 74, BOCA.y + 8, R * 0.66);
         for (let i = 0; i < FALLOS; i++) {
@@ -408,19 +379,12 @@ function pintarFondo(w, h) {
   l.width = w;
   l.height = h;
   const c = l.getContext('2d');
-  const g = c.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, '#0f86d2');
-  g.addColorStop(0.55, '#0a57ad');
-  g.addColorStop(1, '#06317c');
-  c.fillStyle = g;
-  c.fillRect(0, 0, w, h);
-  for (let i = 0; i < 5; i++) { // rayos de luz
-    const x = w * (0.1 + i * 0.22), a = w * (0.05 + 0.03 * (i % 3));
-    const r = c.createLinearGradient(0, 0, 0, h * 0.9);
-    r.addColorStop(0, 'rgba(170,255,250,.2)');
-    r.addColorStop(1, 'rgba(170,255,250,0)');
-    c.fillStyle = r;
-    c.beginPath(); c.moveTo(x, 0); c.lineTo(x + a, 0); c.lineTo(x + a * 1.6 - w * 0.16, h); c.lineTo(x - a - w * 0.16, h); c.fill();
+  if (AGUA.naturalWidth) {
+    const k = Math.max(w / AGUA.naturalWidth, h / AGUA.naturalHeight);
+    c.drawImage(AGUA, (w - AGUA.naturalWidth * k) / 2, h - AGUA.naturalHeight * k, AGUA.naturalWidth * k, AGUA.naturalHeight * k);
+  } else {
+    c.fillStyle = '#0a5f9e';
+    c.fillRect(0, 0, w, h);
   }
   // Raya a la que no deben llegar
   const y = ((LIMITE - R * 0.2) / ALTO) * h;
