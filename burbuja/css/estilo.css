@@ -88,9 +88,9 @@ nav .con-gotas::after { /* hay gotas para regar */
   display: flex; flex-direction: column; padding: 0 15px 15px; border-radius: 24px;
   background:
     linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, .34) 24%, rgba(255, 255, 255, .06) 37%, transparent 38%, transparent 55%, rgba(255, 255, 255, .22) 60%, transparent 71%),
-    linear-gradient(rgba(240, 251, 255, .7), rgba(206, 239, 253, .42) 60px, rgba(186, 232, 250, .3) 50%, rgba(214, 248, 255, .5));
-  -webkit-backdrop-filter: blur(var(--cristal)) saturate(1.7) brightness(1.1);
-  backdrop-filter: blur(var(--cristal)) saturate(1.7) brightness(1.1);
+    linear-gradient(rgba(243, 251, 255, .76), rgba(222, 243, 253, .6) 60px, rgba(210, 239, 252, .53) 50%, rgba(224, 248, 255, .6));
+  -webkit-backdrop-filter: blur(var(--cristal)) saturate(1.35) brightness(1.12);
+  backdrop-filter: blur(var(--cristal)) saturate(1.35) brightness(1.12);
   border: 1px solid rgba(255, 255, 255, .95);
   box-shadow:
     0 0 0 1px rgba(3, 62, 120, .42),
