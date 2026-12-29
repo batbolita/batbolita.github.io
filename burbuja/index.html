@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Burbuja</title>
+  <meta name="description" content="Un escritorio vivo con peces que crecen en días reales, un juego de pompas y una isla gris que reverdece.">
+  <meta name="theme-color" content="#0a58c4">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/mplus-rounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <canvas id="fondo" aria-hidden="true"></canvas>
+  <canvas id="vida" aria-hidden="true"></canvas>
+
+  <header>
+    <h1>Burbuja</h1>
+    <div class="capsula">
+      <button id="contador" type="button" data-abre="mundo">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#c9f7ff"/><stop offset=".5" stop-color="#2fb4ff"/><stop offset="1" stop-color="#0a5fd6"/></linearGradient></defs><path d="M12 2C13 7 19 10 19 15.5a7 7 0 0 1-14 0C5 10 11 7 12 2z" fill="url(#g)" stroke="#fff" stroke-width="1.4"/><ellipse cx="9" cy="15" rx="1.4" ry="2.6" fill="#fff" opacity=".9" transform="rotate(18 9 15)"/></svg>
+        <b>0</b>
+      </button>
+      <button id="sonido" type="button" aria-label="Silenciar" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="ondas" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.500a7.8 7.8 0 0 1 0 11"/><path class="cruz" d="M15.5 9.500l5 5m0-5l-5 5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <nav aria-label="Escritorio">
+    <button type="button" data-abre="pecera"><canvas width="168" height="168" aria-hidden="true"></canvas><span>Pecera</span></button>
+    <button type="button" data-abre="burbujas"><canvas width="168" height="168" aria-hidden="true"></canvas><span>Burbujas</span></button>
+    <button type="button" data-abre="mundo"><canvas width="168" height="168" aria-hidden="true"></canvas><span>El mundo limpio</span></button>
+  </nav>
+
+  <main id="ventanas"></main>
+
+  <p id="pista">Toca el agua para dar de comer</p>
+  <p id="avisos" role="status"></p>
+  <canvas id="efectos" aria-hidden="true"></canvas>
+  <noscript><p id="sin-js">Burbuja necesita JavaScript para que naden los peces.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
