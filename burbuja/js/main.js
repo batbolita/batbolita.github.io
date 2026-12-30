@@ -100,7 +100,7 @@ function entra(i) {
   for (const [k, l] of [['a', 0], ['b', 1]]) { const b = $(`#botones [data-b=${k}]`); b.hidden = !j.botones?.[l] || (['desliza', 'toque', 'cursor'].includes(j.mando)) || (k === 'a' && (j.mando === 'apunta' || j.id === 'salida')); b.querySelector('span').textContent = j.botones?.[l] || ''; }
   cristal.setAttribute('aria-label', `${j.nombre}. ${instrucciones(j, mandos.tactil).join(' ')} Flechas para moverte, espacio para el botón principal, X para el segundo, P para la pausa y Escape para salir.`);
   colocaPantalla(); viaje = 1; desde = v.dentro; hasta = 1; cristal.focus({ preventScroll: true });
-  if (location.hash.slice(1) !== j.id) location.hash = j.id;
+  try { if (location.hash.slice(1) !== j.id) location.hash = j.id; } catch { /* marco sin dirección propia */ }
 }
 function sal() {
   if (!maquina) return;
@@ -108,7 +108,7 @@ function sal() {
   cuerpo.dataset.modo = 'sala'; puesto.hidden = true; $('#salir').hidden = $('#pausa').hidden = true; $('#todas').hidden = false;
   viaje = 1; desde = v.dentro; hasta = 0; nombra(); elige(v.activa); ve(v.activa, false);
   maquinas[v.activa].focus({ preventScroll: true });
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch { /* igual */ }
 }
 addEventListener('hashchange', () => { const i = JUEGOS.findIndex((j) => j.id === location.hash.slice(1)); if (i < 0) sal(); else if (maquina?.juego.id !== JUEGOS[i].id) { sal(); entra(i); } });
 $('#salir').onclick = sal;
