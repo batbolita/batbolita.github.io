@@ -1,10 +1,10 @@
-// Utilidades mínimas de WebGL 2 y trozos de sombreador compartidos.
+// Lo mínimo de WebGL 2 y de matrices.
 
 export function programa(gl, vertices, pixeles) {
   const p = gl.createProgram();
   for (const [tipo, texto] of [[gl.VERTEX_SHADER, vertices], [gl.FRAGMENT_SHADER, pixeles]]) {
     const s = gl.createShader(tipo);
-    gl.shaderSource(s, `#version 300 es\nprecision highp float;\n${texto}`);
+    gl.shaderSource(s, `#version 300 es\nprecision highp float;\nprecision highp int;\n${texto}`);
     gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
     gl.attachShader(p, s);
@@ -19,36 +19,17 @@ export function programa(gl, vertices, pixeles) {
   return { p, u };
 }
 
-// Empieza siendo un píxel del color dado y se cambia por la imagen al llegar.
-export function textura(gl, url, { color = [0, 0, 0, 0], repetir = false, mapas = true, premultiplicar = false } = {}) {
+export function textura(gl, lienzo, { pixel = false } = {}) {
   const t = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, t);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(color));
-  t.lista = !url ? Promise.resolve(t) : new Promise((bien) => {
-    const im = new Image();
-    im.onload = () => {
-      gl.bindTexture(gl.TEXTURE_2D, t);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiplicar);
-      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im);
-      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-      const borde = repetir ? gl.REPEAT : gl.CLAMP_TO_EDGE;
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, borde);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, borde);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mapas ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
-      if (mapas) {
-        gl.generateMipmap(gl.TEXTURE_2D);
-        const nitidez = gl.getExtension('EXT_texture_filter_anisotropic');
-        if (nitidez) gl.texParameterf(gl.TEXTURE_2D, nitidez.TEXTURE_MAX_ANISOTROPY_EXT, 4);
-      }
-      t.ancho = im.naturalWidth;
-      t.alto = im.naturalHeight;
-      bien(t);
-    };
-    im.onerror = () => { console.warn('Burbuja: no se ha podido cargar', url); bien(null); };
-    im.src = url;
-  });
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, lienzo);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, pixel ? gl.NEAREST : gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+  const n = gl.getExtension('EXT_texture_filter_anisotropic');
+  if (n) gl.texParameterf(gl.TEXTURE_2D, n.TEXTURE_MAX_ANISOTROPY_EXT, 4);
+  gl.generateMipmap(gl.TEXTURE_2D);
   return t;
 }
 
@@ -58,26 +39,21 @@ export function usar(gl, unidad, tex, sitio) {
   gl.uniform1i(sitio, unidad);
 }
 
-export const RUIDO = `
-float azar(vec2 p) {
-  p = fract(p * vec2(127.13, 311.71));
-  p += dot(p, p + 34.45);
-  return fract(p.x * p.y);
+export const V = {
+  suma: (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k],
+  mezcla: (a, b, f) => a.map((v, i) => v + (b[i] - v) * f),
+  cruz: (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]],
+  norma: (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); },
+};
+
+// Cámara en `ojo`, mirando hacia `mira`; tan es la tangente de medio ángulo
+// vertical y (sx, sy) desplaza la imagen sin girar la cámara.
+export function camara(ojo, mira, arriba, tan, aspecto, sx = 0, sy = 0) {
+  const z = V.norma(mira.map((v) => -v)), x = V.norma(V.cruz(arriba, z)), y = V.cruz(z, x), n = 0.05, f = 40;
+  const d = (a) => -(a[0] * ojo[0] + a[1] * ojo[1] + a[2] * ojo[2]);
+  const v = [x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, d(x), d(y), d(z), 1];
+  const p = [1 / (tan * aspecto), 0, 0, 0, 0, 1 / tan, 0, 0, -sx, -sy, (f + n) / (n - f), -1, 0, 0, (2 * f * n) / (n - f), 0];
+  const r = new Float32Array(16);
+  for (let c = 0; c < 4; c++) for (let i = 0; i < 4; i++) for (let k = 0; k < 4; k++) r[c * 4 + i] += p[k * 4 + i] * v[c * 4 + k];
+  return r;
 }
-float ruido(vec2 p) {
-  vec2 i = floor(p), f = fract(p);
-  f = f * f * (3.0 - 2.0 * f);
-  return mix(mix(azar(i), azar(i + vec2(1, 0)), f.x),
-             mix(azar(i + vec2(0, 1)), azar(i + vec2(1, 1)), f.x), f.y);
-}
-// Red de luz que dibuja la superficie del agua sobre lo que hay debajo.
-float red(vec2 p, float t) {
-  vec2 q = p + 0.35 * vec2(ruido(p * 1.3 + t * 0.3), ruido(p * 1.3 - t * 0.25 + 9.0));
-  float a = abs(ruido(q + vec2(t * 0.22, 0.0)) - ruido(q * 1.12 + vec2(5.2, -t * 0.26)));
-  float b = abs(ruido(q * 1.7 - vec2(0.0, t * 0.3)) - ruido(q * 1.55 + vec2(t * 0.24, 7.1)));
-  return pow(1.0 - a, 9.0) * 0.75 + pow(1.0 - b, 11.0) * 0.45;
-}
-// Curva de película: evita que los blancos se quemen de golpe.
-vec3 pelicula(vec3 x) {
-  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
-}`;

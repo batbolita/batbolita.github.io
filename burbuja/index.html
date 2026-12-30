@@ -3,43 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Burbuja</title>
-  <meta name="description" content="Un escritorio vivo con peces que crecen en días reales, un juego de pompas y una isla gris que reverdece.">
-  <meta name="theme-color" content="#0a58c4">
+  <title>Recreativos Burbuja</title>
+  <meta name="description" content="Una sala de máquinas de los 80 con dieciocho juegos propios. Gratis, en el navegador y sin registrarse.">
+  <meta name="theme-color" content="#0c0a10">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/mplus-rounded-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jersey-20.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
-<body>
-  <canvas id="fondo" aria-hidden="true"></canvas>
-  <div id="vida" aria-hidden="true"></div>
-  <div id="cartel" aria-hidden="true"><b></b><span></span></div>
+<body data-modo="sala">
+  <canvas id="sala" aria-hidden="true"></canvas>
+  <h1 class="oculto">Recreativos Burbuja</h1>
+
+  <main id="pasillo" aria-label="Máquinas" tabindex="-1"><ol></ol></main>
+
+  <section id="ficha" aria-live="polite">
+    <div class="texto"><h2></h2><p></p></div>
+    <div class="acciones">
+      <button type="button" class="redondo" id="antes" aria-label="Máquina anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3v2H8v2H6v2h2v2h2v2h2V3z"/></svg></button>
+      <button type="button" id="jugar">Jugar</button>
+      <button type="button" class="redondo" id="despues" aria-label="Máquina siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3v2h2v2h2v2H8v2H6v2H4V3z"/></svg></button>
+    </div>
+  </section>
+
+  <section id="puesto" hidden aria-label="Partida">
+    <div id="cristal" tabindex="0" role="application"></div>
+    <div id="direccion">
+      <div class="pad" aria-hidden="true"><i data-b="arr"></i><i data-b="izq"></i><i data-b="der"></i><i data-b="aba"></i></div>
+      <button type="button" class="flecha" data-b="izq" aria-label="Izquierda"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3v2H8v2H6v2h2v2h2v2h2V3z"/></svg></button>
+      <button type="button" class="flecha" data-b="der" aria-label="Derecha"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3v2h2v2h2v2H8v2H6v2H4V3z"/></svg></button>
+    </div>
+    <div id="botones">
+      <button type="button" data-b="b"><i></i><span></span></button>
+      <button type="button" data-b="a"><i></i><span></span></button>
+    </div>
+  </section>
 
   <header>
-    <h1>Burbuja</h1>
-    <div class="capsula">
-      <button id="contador" type="button" data-abre="mundo">
-        <img src="img/gota.webp" width="22" height="30" alt="">
-        <b>0</b>
-      </button>
-      <button id="sonido" type="button" aria-label="Silenciar" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="ondas" d="M15 9a4.2 4.2 0 0 1 0 6M17.6 6.500a7.8 7.8 0 0 1 0 11"/><path class="cruz" d="M15.5 9.500l5 5m0-5l-5 5"/></svg>
-      </button>
-    </div>
+    <button type="button" id="salir" hidden>Salir</button>
+    <button type="button" id="todas">Todas las máquinas</button>
+    <span></span>
+    <button type="button" id="pausa" hidden>Pausa</button>
+    <button type="button" id="sonido" aria-pressed="false">Sonido</button>
   </header>
 
-  <nav aria-label="Escritorio">
-    <button type="button" data-abre="pecera"><img src="img/icono-pecera.webp" width="92" height="92" alt=""><span>Pecera</span></button>
-    <button type="button" data-abre="burbujas"><img src="img/icono-burbujas.webp" width="92" height="92" alt=""><span>Burbujas</span></button>
-    <button type="button" data-abre="mundo"><img src="img/icono-mundo.webp" width="92" height="92" alt=""><span>El mundo limpio</span></button>
-  </nav>
-
-  <main id="ventanas"></main>
-
-  <p id="pista">Toca el agua para dar de comer</p>
-  <p id="avisos" role="status"></p>
-  <canvas id="efectos" aria-hidden="true"></canvas>
-  <noscript><p id="sin-js">Burbuja necesita JavaScript para que naden los peces.</p></noscript>
+  <dialog id="lista" aria-labelledby="titulo-lista">
+    <form method="dialog"><h2 id="titulo-lista">Todas las máquinas</h2><button type="submit">Cerrar</button></form>
+    <ul></ul>
+  </dialog>
+  <p id="avisos" class="oculto" role="status"></p>
+  <noscript><p id="sin-js">Los juegos necesitan JavaScript. Actívalo y recarga la página.</p></noscript>
   <script type="module" src="js/main.js"></script>
 </body>
 </html>
